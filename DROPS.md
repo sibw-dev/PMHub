@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
-> **最終更新**: 2026-12-09  
-> **最新 Drop**: **Drop 160**（2026-12-09 完了）  
-> **次期予定 Drop**: **Drop 161**（Track [Core-Policy-Filter]: 「重要政策会議のみ」クイック絞り込み機能、または Track [Search]）  
+> **最終更新**: 2026-12-13  
+> **最新 Drop**: **Drop 161**（2026-12-13 完了）  
+> **次期予定 Drop**: **Drop 162**（Track [Core-Policy-Filter]: 「重要政策会議のみ」クイック絞り込み機能、または Track [Search]）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -305,6 +305,7 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 158** | **会議体直リンクURL（`?council={ID}`）の単一会議体表示モード実装** | **会議体「URLをコピー」から開くURLを一覧スクロールから専用単一会議体表示ビューへ刷新**<br>1. **`?council={ID}` の単一会議体専用化（`docs/app.js`）**: 通常一覧でアコーディオンを開閉しても `?council=` をアドレスバーへ付与しないよう `serializeStateToSearchParams()` および `toggleCouncilAccordion()` を変更し、`?council={ID}` 開封時は統計ストリップ・モード切替・検索/フィルターバーを隠して該当会議体カード1件（常時展開）のみを描画。<br>2. **一覧戻り導線・アーカイブ優先読込・開催回直リンク対応（`docs/index.html`, `docs/styles.css`, `docs/app.js`）**: 「← すべての会議体一覧に戻る」バー（`#singleCouncilBar`）、ロゴ・タブ切替での一覧復帰、`?council={ID}` 時の `data_archive.json` 優先ロードによる全開催回表示、`?council={ID}&meeting={MID}` の単一会議体背景＋モーダル表示、未存在ID時の案内カード（「指定された会議体が見つかりませんでした」）を実装。<br>3. **単体・ランタイム検証追加（`testing/app.test.js`, `testing/test_js_runtime.js`）**。 | **単一会議体表示・未存在案内・一覧復帰対応、U1 (58テスト) / ケース3 / 統合10ケース＋単体14種完全合格** |
 | **Drop 159** | **Cloudflare Pages カスタムサブドメイン（`https://pmhub.sibw.dev`）公開対応** | **ルートパス（`/`）基準統一・OGP/canonical更新・`sibw.dev` 戻り導線・`*.pages.dev` インデックス防止設定**<br>1. **ルートパス基準統一（`docs/index.html`, `docs/app.js`）**: アセット参照（`/favicon.svg`, `/styles.css?v=20261209`, `/app.js?v=20261209`）および JSON 取得（`/data.json`, `/data_archive.json`）をルート `/` 基準へ統一。<br>2. **OGP / canonical / OGP画像更新（`docs/index.html`, `scripts/generate_ogp.py`, `docs/ogp.png`）**: `canonical`, `og:url`, `og:image`, `twitter:image` を `https://pmhub.sibw.dev/` 基準へ変更し、`docs/ogp.png`（1200×630px）の URL 表記を `pmhub.sibw.dev` に再生成。<br>3. **ポータル導線 & `*.pages.dev` インデックス防止（`docs/index.html`, `docs/_headers`）**: フッターに `sibw.dev`（`https://sibw.dev`）リンクを追加し、`docs/_headers` へ `https://*.pages.dev/*` 向け `X-Robots-Tag: noindex, nofollow` を新設。 | **ルート配信全7ファイル200 OK、統合10/10ケース＋単体14/14種完全合格（60.20s）** |
 | **Drop 160** | **アーカイブ JSON のシャード分割による Cloudflare Pages 25 MiB 上限対応** | **30.85 MiB 超の `docs/data_archive.json` を 10 MiB 単位のシャード JSON へ自動分割**<br>1. **シャード出力（`admin/db/export_data.py`）**: `MAX_ARCHIVE_SHARD_BYTES = 10 MiB` で minify 出力した `docs/data_archive_1.json` 〜 `data_archive_3.json` へ自動分割し、`docs/data.json` に `archiveFiles` を出力（旧 `docs/data_archive.json`・余剰シャードは自動削除）。<br>2. **フロント・同期・CI・テスト対応（`docs/app.js`, `sync_from_json.py`, `seed_db.py`, `automation_report.py`, `crawl.yml`, `zap-dast.yml`, `run_test_suite.py`, `test_js_runtime.js`）**: `Promise.all` 並列シャード読込、単一ファイル互換維持のシャード読込、および公開ファイル 25 MiB 未満自動検査ガードを実装。 | **アーカイブ3分割（10.00/10.00/3.71 MiB）、25 MiB未満ガード完備、統合10/10ケース＋単体14/14種完全合格（87.05s）** |
+| **Drop 161** | **GitHub Organization（`sibw-dev`）へのリポジトリ移管・ドキュメント更新・旧 GitHub Pages 廃止・Cloudflare Pages 再連携** | **個人アカウント `m03k0103/PMHub` から `sibw-dev/PMHub` への移管に伴う一元整合対応**<br>1. **ローカル環境・ドキュメント更新（`README.md`, `admin/db/export_data.py`, `guide/security-scan.md`）**: `origin` リモートを `https://github.com/sibw-dev/PMHub.git` へ更新し、公開 URL（`https://pmhub.sibw.dev/`）およびリポジトリ参照（`https://github.com/sibw-dev/PMHub`）を新オーナー基準へ統一（制作者導線 `https://github.com/m03k0103`・過去履歴は維持）。<br>2. **旧 GitHub Pages 廃止 & Cloudflare Pages 再構築**: 旧 `m03k0103.github.io/PMHub/` 用 GitHub Pages 設定を廃止し、`sibw-dev/PMHub` 接続の Cloudflare Pages プロジェクトを新規作成して `https://pmhub.sibw.dev/` の自動デプロイ・疎通を再確立。 | **リモート・ドキュメント・Cloudflare 連携を `sibw-dev/PMHub` 基準へ完全移行（旧 GitHub Pages 廃止・自動デプロイ疎通確認）** |
 
 ---
 
@@ -5404,3 +5405,24 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
 #### 4. 次回クロール時の挙動・影響とネクストアクション
 - 手動登録データ（`manualLock`）および `local_docs/` への影響はなく、次回定時クロール以降も `export_data.py` と `crawl.yml` が 10 MiB 単位シャードを自動再生成・コミットするため 25 MiB 上限に抵触しない。
 - `main` マージ・push 後、Cloudflare Pages の再デプロイ完了と `https://pmhub.sibw.dev/` の本番疎通を確認する。
+
+### Drop 161: GitHub Organization（`sibw-dev`）へのリポジトリ移管・ドキュメント更新・旧 GitHub Pages 廃止・Cloudflare Pages 再連携 (2026-12-13 完了)
+
+#### 1. 背景と目的
+- **Organization `sibw-dev` への移管に伴う参照・CI・Cloudflare 連携の整合**:
+  個人アカウント `m03k0103/PMHub` から Organization `sibw-dev/PMHub` への移管に伴い、ローカルリモート・ドキュメントの URL 参照更新、不要となった旧 GitHub Pages の廃止、および旧オーナー向きのまま自動デプロイが停止する Cloudflare Pages 連携の再構築を一貫して実施した。
+
+#### 2. 主要な施策・修正内容
+1. **ローカルリモートおよびドキュメント・注記更新（`README.md`, `admin/db/export_data.py`, `guide/security-scan.md`）**:
+   - `git remote set-url origin https://github.com/sibw-dev/PMHub.git` へ更新し、リモートの自動クロール差分（`a33a626..7080b28`）をローカル DB へ同期。
+   - `README.md` の公開 URL を `https://pmhub.sibw.dev/` へ更新して `https://github.com/sibw-dev/PMHub` を明記。`export_data.py` および `guide/security-scan.md` の `GitHub Pages` 表記を `Cloudflare Pages` へ統一（制作者導線 `https://github.com/m03k0103` や過去 Drop 履歴は維持）。
+2. **旧 GitHub Pages の廃止**:
+   - Cloudflare Pages（`https://pmhub.sibw.dev/`）への一本化に伴い、`repos/sibw-dev/PMHub/pages` を無効化。
+3. **Cloudflare Pages 連携の再構築と不要リソース整理**:
+   - `sibw.dev` アカウント（`56476b4eff7b54bae6b3b2a58ec888a2`）にて `sibw-dev/PMHub` を接続した Cloudflare Pages プロジェクトを構築し、`pmhub.sibw.dev` の自動デプロイと HTTPS 配信を復旧・確認。
+
+#### 3. 達成された指標・成果
+- リモート参照・ドキュメント・GitHub Pages 設定・Cloudflare 自動デプロイがすべて `sibw-dev/PMHub` および `https://pmhub.sibw.dev/` 基準で整合。
+
+#### 4. 今後の課題・ネクストアクション
+- Organization 移管後の初回定時自動クロール（`crawl.yml`）および OWASP ZAP DAST（`zap-dast.yml`）の正常稼働を引き続き監視する。

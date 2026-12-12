@@ -3,7 +3,8 @@
 日本の政策会議・審議会・有識者会議の公開情報を、横断検索しやすい形で集約する静的Webポータルです。
 フロントエンドは `docs/` 配下のみで完結し、管理用クローラーと運用ドキュメントは `admin/` / `design/` に分離しています。
 
-- **公開URL (GitHub Pages)**: https://m03k0103.github.io/PMHub/
+- **公開URL (Cloudflare Pages)**: https://pmhub.sibw.dev/
+- **リポジトリ**: https://github.com/sibw-dev/PMHub
 
 ## 機能概要
 
