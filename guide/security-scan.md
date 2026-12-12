@@ -76,7 +76,7 @@ docker run --rm --add-host=host.docker.internal:host-gateway \
 
 | Plugin ID | 設定 | 対象 / 要因 | 判断根拠 |
 | :---: | :---: | :--- | :--- |
-| `10036` | `IGNORE` | `Server: SimpleHTTP/0.6 Python/...` | CI 用ローカルサーバー固有のヘッダーであり本番（GitHub Pages）とは無関係なため除外 |
+| `10036` | `IGNORE` | `Server: SimpleHTTP/0.6 Python/...` | CI 用ローカルサーバー固有のヘッダーであり本番（Cloudflare Pages）とは無関係なため除外 |
 | `10017` | `IGNORE` | `cdn.jsdelivr.net` (`chart.js`) | バージョン固定および SHA-384 SRI で改ざん検知を担保済みの信頼 CDN のため除外 |
 | `90003` | `IGNORE` | Google Fonts CSS (`fonts.googleapis.com`) | Google Fonts はアクセス元 User-Agent に応じて動的 CSS を返すため固定 SRI ハッシュが付与不可（JS CDN の SRI はケース3テストで常時強制） |
 | `10015`, `10020`, `10021`, `10035`, `10038`, `10063`, `90004` | `WARN` | HTTP レスポンスヘッダー未設定系 | 静的ファイル・`python3 -m http.server` 環境では HTTP ヘッダー（`X-Frame-Options`, `frame-ancestors`, `X-Content-Type-Options` 等）を付与できないため警告扱いで可視化維持（CSP は HTML `<meta>` で担保） |

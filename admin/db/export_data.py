@@ -4,7 +4,7 @@
 PMHub Database Exporter (export_data.py)
 ========================================
 Exports data from SQLite database (admin/pmhub.db) into two separate JSON files:
-1. docs/data.json: Slimmed down public dataset for GitHub Pages portal.
+1. docs/data.json: Slimmed down public dataset for Cloudflare Pages portal.
 2. admin/admin_data.json: Crawler configurations, scraping rules, crawl statuses, and manual locks.
 
 Deterministic output: Sorted keys and items to guarantee reproducible diffs.
