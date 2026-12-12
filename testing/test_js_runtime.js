@@ -223,8 +223,8 @@ function testUiDomStructureAndNoLeakage() {
     return false;
   }
   const headersText = fs.readFileSync(headersPath, 'utf8');
-  if (!headersText.includes('https://*.pages.dev/*') || !headersText.includes('X-Robots-Tag: noindex')) {
-    logFail("docs/_headers に *.pages.dev インデックス防止設定 (X-Robots-Tag: noindex) が含まれていません");
+  if (!headersText.includes('https://:project.pages.dev/*') || !headersText.includes('X-Robots-Tag: noindex')) {
+    logFail("docs/_headers に :project.pages.dev インデックス防止設定 (X-Robots-Tag: noindex) が含まれていません");
     return false;
   }
 
