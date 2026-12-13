@@ -249,8 +249,9 @@ function testUiDomStructureAndNoLeakage() {
   const requiredFooterLinks = [
     'https://sibw.dev',
     'https://github.com/m03k0103',
-    'https://github.com/m03k0103/Giin',
-    'https://github.com/m03k0103/world-blocs'
+    'https://giin.sibw.dev/',
+    'https://blocs.sibw.dev/',
+    'https://fundmesh.sibw.dev/'
   ];
   for (const href of requiredFooterLinks) {
     if (!htmlText.includes(`href="${href}"`) || !htmlText.includes('rel="noopener noreferrer"')) {
