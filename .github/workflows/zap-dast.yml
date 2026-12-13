@@ -161,9 +161,9 @@ jobs:
           cp .zap/rules.tsv .zap/reports/rules.tsv
           set +e
           docker run --rm --network host \
-            --memory=4g \
-            --shm-size=1g \
-            -e JAVA_OPTS="-Xmx2g" \
+            --memory=6g \
+            --shm-size=2g \
+            -e JAVA_OPTS="-Xmx3g" \
             -v "${{ github.workspace }}/.zap/reports:/zap/wrk/:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             "${{ env.ZAP_SCRIPT }}" \
@@ -261,7 +261,11 @@ jobs:
       - name: Enforce High-risk security gate
         if: always()
         run: |
-          if [ "${{ steps.evaluate.outputs.gate_exit }}" != "0" ]; then
+          GATE_EXIT="${{ steps.evaluate.outputs.gate_exit }}"
+          if [ "${GATE_EXIT}" = "1" ]; then
             echo "::error::OWASP ZAP detected High-risk vulnerability alerts. See zap-scan-report artifact and Job Summary."
+            exit 1
+          elif [ "${GATE_EXIT}" != "0" ]; then
+            echo "::error::OWASP ZAP scan failed to produce a valid report (gate_exit=${GATE_EXIT:-unknown}). This is a scan execution error, not a High-risk vulnerability finding. Check the ZAP step logs."
             exit 1
           fi

@@ -12,8 +12,10 @@ Responsibilities:
 2. --report <report_json.json> --summary-out <summary.md> [--rules <.zap/rules.tsv>]:
    Parses ZAP JSON output, applies IGNORE rules from rules.tsv, counts alerts by
    riskcode (3=High, 2=Medium, 1=Low, 0=Informational), writes a Markdown summary
-   (and appends to $GITHUB_STEP_SUMMARY when running in GitHub Actions), and
-   exits with code 1 ONLY when High risk alerts (riskcode == "3") > 0.
+   (and appends to $GITHUB_STEP_SUMMARY when running in GitHub Actions), and returns:
+   - exit 0: PASS (no High-risk alerts)
+   - exit 1: FAIL (High-risk vulnerability alerts detected, riskcode == "3" > 0)
+   - exit 2: ERROR (scan execution error: report JSON missing or unparseable)
 """
 
 import argparse
@@ -217,6 +219,47 @@ def render_summary_markdown(
     return "\n".join(lines) + "\n", counts
 
 
+def _append_step_summary(markdown_text: str) -> None:
+    """Append Markdown text to GITHUB_STEP_SUMMARY when running inside GitHub Actions."""
+    step_summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not step_summary_env:
+        return
+    try:
+        with open(step_summary_env, "a", encoding="utf-8") as f:
+            f.write(markdown_text.rstrip() + "\n\n")
+    except OSError as exc:
+        print(f"[WARN] Could not write GITHUB_STEP_SUMMARY: {exc}", file=sys.stderr)
+
+
+def _write_summary_outputs(summary_out: Path, markdown_text: str) -> None:
+    """Write Markdown summary file and append the same content to GITHUB_STEP_SUMMARY."""
+    summary_out.parent.mkdir(parents=True, exist_ok=True)
+    summary_out.write_text(markdown_text, encoding="utf-8")
+    _append_step_summary(markdown_text)
+
+
+def _build_scan_error_markdown(
+    status_label: str,
+    detail_line: str,
+    target_url: str = "",
+    scan_type: str = "baseline",
+    project_name: str = "",
+) -> str:
+    """Build Markdown summary for scan execution failures (exit code 2)."""
+    title_prefix = f"[{project_name}] " if project_name else ""
+    lines = [
+        SUMMARY_MARKER,
+        f"## {title_prefix}OWASP ZAP DAST Security Scan Summary",
+        "",
+        f"- **Status**: **{status_label}**",
+        f"- **Scan Type**: `{scan_type}`",
+    ]
+    if target_url:
+        lines.append(f"- **Target URL**: `{target_url}`")
+    lines.append(f"- **Details**: {detail_line}")
+    return "\n".join(lines) + "\n"
+
+
 def evaluate_report(
     report_path: Path,
     summary_out: Path,
@@ -225,24 +268,32 @@ def evaluate_report(
     scan_type: str = "baseline",
     project_name: str = "",
 ) -> int:
-    """Parse report JSON, write Markdown summary & Step Summary, and return exit code."""
+    """Parse report JSON, write Markdown summary & Step Summary, and return exit code (0=pass, 1=high, 2=scan error)."""
     if not report_path.exists():
-        msg = (
-            f"{SUMMARY_MARKER}\n"
-            f"## OWASP ZAP DAST Security Scan Summary\n\n"
-            f"- **Status**: **ERROR (Report JSON missing)**\n"
-            f"- Expected report file not found: `{report_path}`\n"
+        msg = _build_scan_error_markdown(
+            status_label="ERROR (Report JSON missing — scan execution failed, not a High-risk alert)",
+            detail_line=f"Expected report file not found: `{report_path}`",
+            target_url=target_url,
+            scan_type=scan_type,
+            project_name=project_name,
         )
-        summary_out.parent.mkdir(parents=True, exist_ok=True)
-        summary_out.write_text(msg, encoding="utf-8")
+        _write_summary_outputs(summary_out, msg)
         print(f"[ERROR] ZAP report JSON not found: {report_path}", file=sys.stderr)
-        return 1
+        return 2
 
     try:
         report_data = json.loads(report_path.read_text(encoding="utf-8"))
     except Exception as exc:
+        msg = _build_scan_error_markdown(
+            status_label="ERROR (Report JSON invalid / parse error — scan execution failed)",
+            detail_line=f"Failed to parse `{report_path}`: `{exc}`",
+            target_url=target_url,
+            scan_type=scan_type,
+            project_name=project_name,
+        )
+        _write_summary_outputs(summary_out, msg)
         print(f"[ERROR] Failed to parse ZAP JSON report '{report_path}': {exc}", file=sys.stderr)
-        return 1
+        return 2
 
     ignored_ids = load_ignored_plugin_ids(rules_path)
     alerts, ignored_count = collect_alerts(report_data, ignored_ids)
@@ -254,16 +305,7 @@ def evaluate_report(
         project_name=project_name,
     )
 
-    summary_out.parent.mkdir(parents=True, exist_ok=True)
-    summary_out.write_text(summary_md, encoding="utf-8")
-
-    step_summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
-    if step_summary_env:
-        try:
-            with open(step_summary_env, "a", encoding="utf-8") as f:
-                f.write(summary_md + "\n")
-        except OSError as exc:
-            print(f"[WARN] Could not write GITHUB_STEP_SUMMARY: {exc}", file=sys.stderr)
+    _write_summary_outputs(summary_out, summary_md)
 
     print(
         f"[ZAP Summary] High={counts['3']}, Medium={counts['2']}, "
