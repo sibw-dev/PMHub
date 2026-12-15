@@ -5865,8 +5865,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 ヒト受精胚を用いる生殖補助医療研究等に関する専門委員会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/kagaku_gijutsu/art",
-      "pastYearCount": 17,
-      "isNewlyDiscovered": true
+      "pastYearCount": 17
     },
     {
       "id": "cfa-kihon_seisaku",
@@ -5898,8 +5897,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 子ども・子育て支援金制度管理部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/kodomo_kosodate/kanri",
-      "pastYearCount": 3,
-      "isNewlyDiscovered": true
+      "pastYearCount": 3
     },
     {
       "id": "cfa-kodomo_kosodate_kikaku",
@@ -5979,7 +5977,8 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 障害児支援部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien",
-      "pastYearCount": 0
+      "pastYearCount": 23,
+      "isNewlyDiscovered": true
     },
     {
       "id": "cfa-tokubetsu_yoshi",
@@ -6446,7 +6445,8 @@
       "category": "STUDY",
       "name": "今後のデジタル人材育成政策に関する検討会",
       "officialUrl": "https://www.digital.go.jp/councils/digital-talent-development-policy",
-      "pastYearCount": 3
+      "pastYearCount": 4,
+      "isNewlyDiscovered": true
     },
     {
       "id": "digital-kikan_system_touitsu",
@@ -12096,6 +12096,15 @@
       "pastYearCount": 1
     },
     {
+      "id": "mext-career",
+      "ministry": "MEXT",
+      "category": "COMMITTEE",
+      "name": "キャリア教育優良教育委員会、学校及びPTA団体等文部科学大臣表彰",
+      "officialUrl": "https://www.mext.go.jp/a_menu/shotou/career/detail/mext_00027.html",
+      "pastYearCount": 1,
+      "isNewlyDiscovered": true
+    },
+    {
       "id": "mext-chukyo",
       "ministry": "MEXT",
       "category": "COMMITTEE",
@@ -12577,7 +12586,8 @@
       "category": "COUNCIL",
       "name": "成年後見制度利用促進専門家会議",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi2/0000212875_00007.html",
-      "pastYearCount": 19
+      "pastYearCount": 20,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-2859",
@@ -12836,6 +12846,15 @@
       "pastYearCount": 5
     },
     {
+      "id": "mhlw-3042",
+      "ministry": "MHLW",
+      "category": "STUDY",
+      "name": "労働基準法における「労働者」に関する研究会",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "pastYearCount": 6,
+      "isNewlyDiscovered": true
+    },
+    {
       "id": "mhlw-729",
       "ministry": "MHLW",
       "category": "COMMITTEE",
@@ -13073,8 +13092,7 @@
       "category": "SECTION",
       "name": "予防接種・ワクチン分科会 予防接種基本方針部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-kousei_127714.html",
-      "pastYearCount": 81,
-      "isNewlyDiscovered": true
+      "pastYearCount": 81
     },
     {
       "id": "mhlw-817",
@@ -13426,8 +13444,7 @@
       "category": "COMMITTEE",
       "name": "ヒト受精胚を用いる遺伝性・先天性疾患研究に関する専門委員会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kodomo_145015_00003.html",
-      "pastYearCount": 27,
-      "isNewlyDiscovered": true
+      "pastYearCount": 27
     },
     {
       "id": "mhlw-862",
@@ -13987,7 +14004,8 @@
       "category": "SUBCOMMITTEE",
       "name": "勤労者生活分科会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126976.html",
-      "pastYearCount": 38
+      "pastYearCount": 39,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-935",
@@ -15075,7 +15093,7 @@
       "name": "労働政策審議会 労働条件分科会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126969_00004.html",
       "description": "労働基準法、賃金支払確保法、労働時間制度等の労働条件全般に係る重要施策・法改正事項を調査審議する労働政策審議会の主要分科会。",
-      "pastYearCount": 32,
+      "pastYearCount": 33,
       "materials": [
         {
           "name": "参考資料No.1 労働条件分科会委員名簿［PDF形式：128KB］",
@@ -15089,7 +15107,8 @@
           "name": "参考資料No.1 労働条件分科会委員名簿［PDF形式：321KB］",
           "url": "https://www.mhlw.go.jp/content/11201250/001691997.pdf"
         }
-      ]
+      ],
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-ryouyou_byoushou_bukai",
@@ -15149,8 +15168,7 @@
       "name": "社会保障審議会 介護保険部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126734.html",
       "description": "厚生労働省社会保障審議会における社会保障審議会 介護保険部会。",
-      "pastYearCount": 53,
-      "isNewlyDiscovered": true
+      "pastYearCount": 53
     },
     {
       "id": "mhlw-shakai_hosho_kaigo_kyuufu",
@@ -15177,7 +15195,8 @@
       "name": "社会保障審議会 生活保護基準部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126702.html",
       "description": "厚生労働省社会保障審議会における生活保護基準部会。",
-      "pastYearCount": 66
+      "pastYearCount": 67,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-shakai_hosho_seikatsu_konkyuu",
@@ -19322,6 +19341,15 @@
       "materials": []
     },
     {
+      "id": "cfa-shougaiji_shien-20261222-023",
+      "councilId": "cfa-shougaiji_shien",
+      "name": "第23回 こども家庭審議会 障害児支援部会",
+      "date": "2026/12/22",
+      "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien/1b066bcc",
+      "isNewlyDiscovered": true,
+      "materials": []
+    },
+    {
       "id": "cfa-hinkon_suishin_wg-20261217-004",
       "councilId": "cfa-hinkon_suishin_wg",
       "name": "第4回 こども家庭審議会 こどもの貧困対策推進ワーキンググループ",
@@ -19330,12 +19358,131 @@
       "materials": []
     },
     {
+      "id": "digital-jinzai_ikusei-20261215-004",
+      "councilId": "digital-jinzai_ikusei",
+      "name": "今後のデジタル人材育成政策に関する検討会(第4回)",
+      "date": "2026/12/15",
+      "officialUrl": "https://www.digital.go.jp/councils/digital-talent-development-policy/3d4b7f8b-f50b-40bb-8ee4-a688b118656b",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/3d4b7f8b-f50b-40bb-8ee4-a688b118656b/108b8b9b/20261215_council_digital-talent-development-policy_documents_01.pdf"
+        },
+        {
+          "name": "資料1 デジタル人材育成政策に関する国際比較",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/3d4b7f8b-f50b-40bb-8ee4-a688b118656b/8b757cd2/20261215_council_digital-talent-development-policy_documents_02.pdf"
+        },
+        {
+          "name": "資料2 デジタル人材ニーズ等に関する既存調査",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/3d4b7f8b-f50b-40bb-8ee4-a688b118656b/c4364ace/20261215_council_digital-talent-development-policy_documents_03.pdf"
+        },
+        {
+          "name": "資料3 これまでの議論の取りまとめ・骨子(案)",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/3d4b7f8b-f50b-40bb-8ee4-a688b118656b/42e04370/20261215_council_digital-talent-development-policy_documents_04.pdf"
+        },
+        {
+          "name": "参考資料 AI・デジタル改革推進会議における検討について",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/3d4b7f8b-f50b-40bb-8ee4-a688b118656b/13e7bace/20261215_council_digital-talent-development-policy_documents_05.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-934-20261215-038",
+      "councilId": "mhlw-934",
+      "name": "第38回 勤労者生活分科会",
+      "date": "2026/12/15",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78024.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第[37KB]",
+          "url": "https://www.mhlw.go.jp/content/11909000/001780425.pdf"
+        },
+        {
+          "name": "資料1 勤労者財産形成促進制度の見直しについて(案)",
+          "url": "https://www.mhlw.go.jp/content/11909000/001780433.pdf"
+        },
+        {
+          "name": "参考資料1 勤労者財産形成促進制度の見直しについての参考資料",
+          "url": "https://www.mhlw.go.jp/content/11909000/001780434.pdf"
+        },
+        {
+          "name": "参考資料2 労働政策審議会勤労者生活分科会委員名簿",
+          "url": "https://www.mhlw.go.jp/content/11909000/001780435.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-rousei_roudoujouken-20261215-218",
+      "councilId": "mhlw-rousei_roudoujouken",
+      "name": "第218回 労働政策審議会 労働条件分科会",
+      "date": "2026/12/15",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78044.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/11201250/001780052.pdf"
+        },
+        {
+          "name": "資料No.1-1 労働時間法制の具体的課題に関する検討の論点について(裁量労働制、変形労働時間制、副業・兼業、テレワーク・フレックスタイム制)",
+          "url": "https://www.mhlw.go.jp/content/11201250/001780053.pdf"
+        },
+        {
+          "name": "資料No.1-2 労働時間法制の具体的課題について(裁量労働制、変形労働時間制、副業・兼業、テレワーク・フレックスタイム制)",
+          "url": "https://www.mhlw.go.jp/content/11201250/001780470.pdf"
+        },
+        {
+          "name": "参考資料No.1 労働条件分科会委員名簿",
+          "url": "https://www.mhlw.go.jp/content/11201250/001780055.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-shakai_hosho_seikatsu_hogo-20261215-066",
+      "councilId": "mhlw-shakai_hosho_seikatsu_hogo",
+      "name": "第66回 社会保障審議会 生活保護基準部会",
+      "date": "2026/12/15",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78079.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780659.pdf"
+        },
+        {
+          "name": "(資料1)飲食料品に係る消費税率の引下げへの対応について",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780611.pdf"
+        },
+        {
+          "name": "(資料2ー1) 社会保障審議会生活保護基準部会報告書(案)",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780612.pdf"
+        },
+        {
+          "name": "(資料2ー2)社会保障審議会生活保護基準部会報告書 別紙(案)",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780613.pdf"
+        },
+        {
+          "name": "(資料3)社会保障審議会生活保護基準部会報告書 概要(案)",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780614.pdf"
+        },
+        {
+          "name": "(参考資料1)社会保障審議会生活保護基準部会報告書(案) (第65回資料からの変更箇所赤字見え消し)",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780615.pdf"
+        },
+        {
+          "name": "(参考資料2)社会保障審議会生活保護基準部会報告書 別紙(案) (第65回資料からの変更箇所赤字見え消し)",
+          "url": "https://www.mhlw.go.jp/content/12002000/001780616.pdf"
+        }
+      ]
+    },
+    {
       "id": "cfa-kagaku_gijutsu_art-20261214-017",
       "councilId": "cfa-kagaku_gijutsu_art",
       "name": "第17回 こども家庭審議会 ヒト受精胚を用いる生殖補助医療研究等に関する専門委員会",
       "date": "2026/12/14",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/kagaku_gijutsu/art/37d4be6d",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19397,7 +19544,6 @@
       "name": "第17回 こども家庭審議会 子ども・子育て支援金制度管理部会",
       "date": "2026/12/14",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/kodomo_kosodate/c54feaec",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19511,12 +19657,73 @@
       ]
     },
     {
+      "id": "mhlw-2857-20261214-028",
+      "councilId": "mhlw-2857",
+      "name": "第28回 成年後見制度利用促進専門家会議",
+      "date": "2026/12/14",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77956.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第(第28回成年後見制度利用促進専門家会議)",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779600.pdf"
+        },
+        {
+          "name": "【資料1】第三期成年後見制度利用促進基本計画に盛りこむべき事項(案)",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779576.pdf"
+        },
+        {
+          "name": "【資料2】地域における権利擁護支援について",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779326.pdf"
+        },
+        {
+          "name": "【参考資料1】第28回 成年後見制度利用促進専門家会議委員名簿[93KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779340.pdf"
+        },
+        {
+          "name": "【参考資料2】成年後見制度の利用の促進に関する法律(イメージ図・本文)[372KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779347.pdf"
+        },
+        {
+          "name": "【参考資料3】成年後見制度利用促進専門家会議の設置について[86KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779348.pdf"
+        },
+        {
+          "name": "【参考資料4】成年後見制度利用促進専門家会議運営規則[663KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779349.pdf"
+        },
+        {
+          "name": "【参考資料5】第二期成年後見制度利用促進基本計画[1.2MB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779350.pdf"
+        },
+        {
+          "name": "【参考資料6】第二期成年後見制度利用促進基本計画に係る中間検証報告書[1.6MB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779351.pdf"
+        },
+        {
+          "name": "【参考資料7】令和9年度概算要求概要(厚生労働省)[4.1MB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779353.pdf"
+        },
+        {
+          "name": "【参考資料8】令和8年度 成年後見制度利用促進施策に係る取組状況調査(速報版)[212KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779434.pdf"
+        },
+        {
+          "name": "久保委員提出資料[99KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779601.pdf"
+        },
+        {
+          "name": "水島委員提出資料[177KB]",
+          "url": "https://www.mhlw.go.jp/content/12000000/001779602.pdf"
+        }
+      ]
+    },
+    {
       "id": "mhlw-816-20261214-080",
       "councilId": "mhlw-816",
       "name": "第80回 予防接種・ワクチン分科会 予防接種基本方針部会",
       "date": "2026/12/14",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77930.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "01第80回厚生科学審議会予防接種・ワクチン分科会予防接種基本方針部会議事次第及び委員名簿",
@@ -19586,7 +19793,6 @@
       "name": "第27回 ヒト受精胚を用いる遺伝性・先天性疾患研究に関する専門委員会",
       "date": "2026/12/14",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77864.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19681,7 +19887,6 @@
       "name": "第141回 社会保障審議会 介護保険部会",
       "date": "2026/12/14",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78023.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "資料1-1 これまでの議論の整理(持続可能性の確保)",
@@ -60345,6 +60550,26 @@
       ]
     },
     {
+      "id": "mhlw-3042-20260717-006",
+      "councilId": "mhlw-3042",
+      "name": "第6回 労働基準法における「労働者」に関する研究会",
+      "date": "2026/07/17",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_74078.html",
+          "type": "HTML"
+        },
+        {
+          "name": "第6回 2026年7月17日 (令和8年7月17日) (1)プラットフォームワーカーの働き方等について (2)労働基準法における「労働者」について 議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_74075.html",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
       "id": "mhlw-939-20260717-396",
       "councilId": "mhlw-939",
       "name": "第396回 職業安定分科会労働力需給制度部会",
@@ -64946,6 +65171,28 @@
         {
           "name": "議事要旨",
           "url": "https://www.jcrc.go.jp/content/000002930.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mext-career-20260703-015",
+      "councilId": "mext-career",
+      "name": "【キャリア教育関連表彰】第19回「キャリア教育優良教育委員会、学校及びPTA団体等文部科学大臣表彰」及び第15回「キャリア教育推進連携表彰」の募集を開始します",
+      "date": "2026/07/03",
+      "officialUrl": "https://www.mext.go.jp/a_menu/shotou/career/detail/mext_00024.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "01_令和8年度文部科学大臣表彰推薦要領",
+          "url": "https://www.mext.go.jp/content/20260703-mxt_jidou01-000050671_001.pdf"
+        },
+        {
+          "name": "02_第15回「キャリア教育推進連携表彰」募集要項",
+          "url": "https://www.mext.go.jp/content/20260701-mxt_jidou01-000050671_002.pdf"
+        },
+        {
+          "name": "エントリーシート(第15回推進連携) (Excel:19KB)",
+          "url": "https://www.mext.go.jp/content/20260701-mxt_jidou01-000050671_003.xlsx"
         }
       ]
     },
@@ -124585,6 +124832,26 @@
       ]
     },
     {
+      "id": "mhlw-3042-20260128-005",
+      "councilId": "mhlw-3042",
+      "name": "第5回 労働基準法における「労働者」に関する研究会",
+      "date": "2026/01/28",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_70891.html",
+          "type": "HTML"
+        },
+        {
+          "name": "第5回 2026年1月28日 (令和8年1月28日) 労働基準法における「労働者」について 議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_69481.html",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
       "id": "mhlw-943-20260128-075",
       "councilId": "mhlw-943",
       "name": "第75回 職業安定分科会雇用対策基本問題部会建設労働専門委員会",
@@ -152073,6 +152340,26 @@
       ]
     },
     {
+      "id": "mhlw-3042-20251029-004",
+      "councilId": "mhlw-3042",
+      "name": "第4回 労働基準法における「労働者」に関する研究会",
+      "date": "2025/10/29",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_66360.html",
+          "type": "HTML"
+        },
+        {
+          "name": "第4回 2025年10月29日 (令和7年10月29日) (1)国際動向について (2)労働基準法における「労働者」について 議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_65316.html",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
       "id": "mhlw-836-20251029-046",
       "councilId": "mhlw-836",
       "name": "第46回 生活衛生適正化分科会",
@@ -172291,6 +172578,26 @@
       ]
     },
     {
+      "id": "mhlw-3042-20250731-003",
+      "councilId": "mhlw-3042",
+      "name": "第3回 労働基準法における「労働者」に関する研究会",
+      "date": "2025/07/31",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_62735.html",
+          "type": "HTML"
+        },
+        {
+          "name": "第3回 2025年7月31日 (令和7年7月31日) (1)国際動向について (2)労働基準法における「労働者」について 議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_60286.html",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
       "id": "mhlw-788-20250731-105",
       "councilId": "mhlw-788",
       "name": "第105回 年金数理部会",
@@ -184414,6 +184721,21 @@
       ]
     },
     {
+      "id": "mhlw-3042-20250612-002",
+      "councilId": "mhlw-3042",
+      "name": "第2回 労働基準法における「労働者」に関する研究会",
+      "date": "2025/06/12",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事要旨",
+          "url": "https://www.mhlw.go.jp/stf/newpage_60232.html",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
       "id": "mhlw-784-20250612-004",
       "councilId": "mhlw-784",
       "name": "第4回 匿名小児慢性特定疾病関連情報の提供に関する専門委員会",
@@ -193178,6 +193500,26 @@
         {
           "name": "議事録",
           "url": "https://www.jfa.maff.go.jp/j/council/seisaku/kanri/attach/pdf/index-61.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-3042-20250502-001",
+      "councilId": "mhlw-3042",
+      "name": "第1回 労働基準法における「労働者」に関する研究会",
+      "date": "2025/05/02",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_58484.html",
+          "type": "HTML"
+        },
+        {
+          "name": "第1回 2025年5月2日 (令和7年5月2日) 労働基準法における「労働者」について 議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_57506.html",
+          "type": "HTML"
         }
       ]
     },
@@ -228099,70 +228441,6 @@
           "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_gijiroku.pdf"
         }
       ]
-    },
-    {
-      "id": "fdma-suigai_kyuujo_katsudou-20241214-002",
-      "councilId": "fdma-suigai_kyuujo_katsudou",
-      "name": "令和6年度 第2回 新技術を活用した屋外貯蔵タンクの効果的な予防保全に関する調査検討会",
-      "date": "2024/12/14",
-      "officialUrl": "https://www.fdma.go.jp/singi_kento/kento/post-142.html",
-      "summary": "第2回 新技術を活用した屋外貯蔵タンクの効果的な予防保全に関する調査検討会の開催。消防防災施策及び技術的課題について検討が行われた。",
-      "tags": [
-        "新技術を活用",
-        "FDMA",
-        "消防庁",
-        "第2回"
-      ],
-      "materials": [
-        {
-          "name": "議事次第 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shidai.pdf"
-        },
-        {
-          "name": "議事要旨 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/youshi.pdf"
-        },
-        {
-          "name": "資料2-1 特定屋外貯蔵タンクへのデジタル放射線透過試験の導入に関する試験計画 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-1.pdf"
-        },
-        {
-          "name": "資料2-2 室内試験結果及び確認事項等に関する検討 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-2.pdf"
-        },
-        {
-          "name": "資料2-3 現地試験結果及び補足事項等に関する検討 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-3.pdf"
-        },
-        {
-          "name": "資料2-4 その他の課題に対する検討 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-4.pdf"
-        },
-        {
-          "name": "資料2-5 屋外貯蔵タンクに適用可能な新技術による点検、モニタリング方法等の調査 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-5.pdf"
-        },
-        {
-          "name": "資料2-6 調査検討報告書目次(案) (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-6.pdf"
-        },
-        {
-          "name": "資料2-7 検討スケジュール(案) (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/shiryou2-7.pdf"
-        },
-        {
-          "name": "参考資料2-1 JIS Z 3110:2017における契約当事者間合意事項等に関する検討資料 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/sankou2-1.pdf"
-        },
-        {
-          "name": "参考資料2-2 室内試験写真集 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/sankou2-2.pdf"
-        },
-        {
-          "name": "参考資料2-3 現地試験写真集 (PDF)",
-          "url": "https://www.fdma.go.jp/singi_kento/kento/items/post-142/02/sankou2-3.pdf"
-        }
-      ]
     }
   ],
   "categories": {
@@ -228194,13 +228472,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2026/12/14 09:23",
+  "lastCrawlTime": "2026/12/15 15:16",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 25898,
-  "totalMaterialsCount": 164894
+  "totalMeetingsCount": 25911,
+  "totalMaterialsCount": 164941
 }
