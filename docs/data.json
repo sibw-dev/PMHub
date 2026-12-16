@@ -5977,8 +5977,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 障害児支援部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien",
-      "pastYearCount": 23,
-      "isNewlyDiscovered": true
+      "pastYearCount": 23
     },
     {
       "id": "cfa-tokubetsu_yoshi",
@@ -6445,8 +6444,7 @@
       "category": "STUDY",
       "name": "今後のデジタル人材育成政策に関する検討会",
       "officialUrl": "https://www.digital.go.jp/councils/digital-talent-development-policy",
-      "pastYearCount": 4,
-      "isNewlyDiscovered": true
+      "pastYearCount": 4
     },
     {
       "id": "digital-kikan_system_touitsu",
@@ -12101,8 +12099,7 @@
       "category": "COMMITTEE",
       "name": "キャリア教育優良教育委員会、学校及びPTA団体等文部科学大臣表彰",
       "officialUrl": "https://www.mext.go.jp/a_menu/shotou/career/detail/mext_00027.html",
-      "pastYearCount": 1,
-      "isNewlyDiscovered": true
+      "pastYearCount": 1
     },
     {
       "id": "mext-chukyo",
@@ -12128,7 +12125,8 @@
       "name": "中央教育審議会 初等中等教育分科会",
       "officialUrl": "https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/index.htm",
       "description": "GIGAスクール構想、教員の働き方改革、学習指導要領の改定、生成AIの学校教育利用ガイドラインを策定。",
-      "pastYearCount": 10
+      "pastYearCount": 10,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mext-gijyutu",
@@ -12586,8 +12584,7 @@
       "category": "COUNCIL",
       "name": "成年後見制度利用促進専門家会議",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi2/0000212875_00007.html",
-      "pastYearCount": 20,
-      "isNewlyDiscovered": true
+      "pastYearCount": 20
     },
     {
       "id": "mhlw-2859",
@@ -12747,7 +12744,8 @@
       "category": "STUDY",
       "name": "がん検診のあり方に関する検討会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kenkou_128563.html",
-      "pastYearCount": 47
+      "pastYearCount": 48,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-2901",
@@ -12851,8 +12849,7 @@
       "category": "STUDY",
       "name": "労働基準法における「労働者」に関する研究会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "pastYearCount": 6,
-      "isNewlyDiscovered": true
+      "pastYearCount": 6
     },
     {
       "id": "mhlw-729",
@@ -14004,8 +14001,7 @@
       "category": "SUBCOMMITTEE",
       "name": "勤労者生活分科会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126976.html",
-      "pastYearCount": 39,
-      "isNewlyDiscovered": true
+      "pastYearCount": 39
     },
     {
       "id": "mhlw-935",
@@ -15107,8 +15103,7 @@
           "name": "参考資料No.1 労働条件分科会委員名簿［PDF形式：321KB］",
           "url": "https://www.mhlw.go.jp/content/11201250/001691997.pdf"
         }
-      ],
-      "isNewlyDiscovered": true
+      ]
     },
     {
       "id": "mhlw-ryouyou_byoushou_bukai",
@@ -15195,8 +15190,7 @@
       "name": "社会保障審議会 生活保護基準部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126702.html",
       "description": "厚生労働省社会保障審議会における生活保護基準部会。",
-      "pastYearCount": 67,
-      "isNewlyDiscovered": true
+      "pastYearCount": 67
     },
     {
       "id": "mhlw-shakai_hosho_seikatsu_konkyuu",
@@ -19346,7 +19340,6 @@
       "name": "第23回 こども家庭審議会 障害児支援部会",
       "date": "2026/12/22",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien/1b066bcc",
-      "isNewlyDiscovered": true,
       "materials": []
     },
     {
@@ -19358,12 +19351,53 @@
       "materials": []
     },
     {
+      "id": "mhlw-2900-20261216-048",
+      "councilId": "mhlw-2900",
+      "name": "第48回がん検診のあり方に関する検討会(資料)",
+      "date": "2026/12/16",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78090.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780861.pdf"
+        },
+        {
+          "name": "資料1-1_乳房構成の通知に係るリーフレット(案)について",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780862.pdf"
+        },
+        {
+          "name": "資料1-2_乳房構成通知リーフレット(案)",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780863.pdf"
+        },
+        {
+          "name": "資料2_職域におけるがん検診に関するマニュアルの取扱について",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780864.pdf"
+        },
+        {
+          "name": "参考資料1「がん検診のあり方に関する検討会」構成員名簿",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780870.pdf"
+        },
+        {
+          "name": "参考資料2 「がん検診のあり方に関する検討会」開催要綱",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780871.pdf"
+        },
+        {
+          "name": "参考資料3_職域におけるがん検診に関するマニュアル",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780872.pdf"
+        },
+        {
+          "name": "参考資料4_がん予防重点健康教育及びがん検診実施のための指針(別添)",
+          "url": "https://www.mhlw.go.jp/content/10901000/001780873.pdf"
+        }
+      ]
+    },
+    {
       "id": "digital-jinzai_ikusei-20261215-004",
       "councilId": "digital-jinzai_ikusei",
       "name": "今後のデジタル人材育成政策に関する検討会(第4回)",
       "date": "2026/12/15",
       "officialUrl": "https://www.digital.go.jp/councils/digital-talent-development-policy/3d4b7f8b-f50b-40bb-8ee4-a688b118656b",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19393,7 +19427,6 @@
       "name": "第38回 勤労者生活分科会",
       "date": "2026/12/15",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78024.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第[37KB]",
@@ -19419,7 +19452,6 @@
       "name": "第218回 労働政策審議会 労働条件分科会",
       "date": "2026/12/15",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78044.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19445,7 +19477,6 @@
       "name": "第66回 社会保障審議会 生活保護基準部会",
       "date": "2026/12/15",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78079.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19662,7 +19693,6 @@
       "name": "第28回 成年後見制度利用促進専門家会議",
       "date": "2026/12/14",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77956.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第(第28回成年後見制度利用促進専門家会議)",
@@ -21289,6 +21319,10 @@
         {
           "name": "資料12 AI・デジタル改革中間整理(案)",
           "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/030f4a66-ed3d-44f6-88db-4108b394e5cd/8ac34d2b/20261207_meeting_ai-digital_docs_12.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/030f4a66-ed3d-44f6-88db-4108b394e5cd/93c0fa19/20261207_meeting_ai-digital_minutes.pdf"
         }
       ]
     },
@@ -60555,7 +60589,6 @@
       "name": "第6回 労働基準法における「労働者」に関する研究会",
       "date": "2026/07/17",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -65180,7 +65213,6 @@
       "name": "【キャリア教育関連表彰】第19回「キャリア教育優良教育委員会、学校及びPTA団体等文部科学大臣表彰」及び第15回「キャリア教育推進連携表彰」の募集を開始します",
       "date": "2026/07/03",
       "officialUrl": "https://www.mext.go.jp/a_menu/shotou/career/detail/mext_00024.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "01_令和8年度文部科学大臣表彰推薦要領",
@@ -124837,7 +124869,6 @@
       "name": "第5回 労働基準法における「労働者」に関する研究会",
       "date": "2026/01/28",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -152345,7 +152376,6 @@
       "name": "第4回 労働基準法における「労働者」に関する研究会",
       "date": "2025/10/29",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -172583,7 +172613,6 @@
       "name": "第3回 労働基準法における「労働者」に関する研究会",
       "date": "2025/07/31",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -184726,7 +184755,6 @@
       "name": "第2回 労働基準法における「労働者」に関する研究会",
       "date": "2025/06/12",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事要旨",
@@ -193509,7 +193537,6 @@
       "name": "第1回 労働基準法における「労働者」に関する研究会",
       "date": "2025/05/02",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-roudou_558547_00032.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -207062,7 +207089,13 @@
         "MEXT",
         "政策会議"
       ],
-      "materials": []
+      "materials": [
+        {
+          "name": "開催状況一覧を見る",
+          "url": "https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/giji_list/index.htm",
+          "type": "HTML"
+        }
+      ]
     },
     {
       "id": "mhlw-2883-20250310-023",
@@ -228472,13 +228505,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2026/12/15 15:16",
+  "lastCrawlTime": "2026/12/16 09:28",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 25911,
-  "totalMaterialsCount": 164941
+  "totalMeetingsCount": 25912,
+  "totalMaterialsCount": 164951
 }
