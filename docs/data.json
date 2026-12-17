@@ -12125,8 +12125,7 @@
       "name": "中央教育審議会 初等中等教育分科会",
       "officialUrl": "https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/index.htm",
       "description": "GIGAスクール構想、教員の働き方改革、学習指導要領の改定、生成AIの学校教育利用ガイドラインを策定。",
-      "pastYearCount": 10,
-      "isNewlyDiscovered": true
+      "pastYearCount": 10
     },
     {
       "id": "mext-gijyutu",
@@ -12744,8 +12743,7 @@
       "category": "STUDY",
       "name": "がん検診のあり方に関する検討会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kenkou_128563.html",
-      "pastYearCount": 48,
-      "isNewlyDiscovered": true
+      "pastYearCount": 48
     },
     {
       "id": "mhlw-2901",
@@ -12833,7 +12831,8 @@
       "category": "STUDY",
       "name": "小児がん拠点病院等の指定に関する検討会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kenkou_355960.html",
-      "pastYearCount": 9
+      "pastYearCount": 10,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-3041",
@@ -12841,7 +12840,8 @@
       "category": "STUDY",
       "name": "がんゲノム医療中核拠点病院等の指定に関する検討会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kenkou_514424.html",
-      "pastYearCount": 5
+      "pastYearCount": 6,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-3042",
@@ -19351,12 +19351,63 @@
       "materials": []
     },
     {
+      "id": "mhlw-3040-20261217-010",
+      "councilId": "mhlw-3040",
+      "name": "第10回小児がん拠点病院等の指定に関する検討会(資料)",
+      "date": "2026/12/17",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78118.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781322.pdf"
+        },
+        {
+          "name": "資料1 小児がん拠点病院等の指定について",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781808.pdf"
+        },
+        {
+          "name": "参考資料1 小児がん拠点病院等の指定に関する検討会開催要綱",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781324.pdf"
+        },
+        {
+          "name": "参考資料2 小児がん拠点病院等の整備について(令和8年7月30日付け健生発0730第2号厚生労働省健康・生活衛生局長通知)",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781325.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-3041-20261217-006",
+      "councilId": "mhlw-3041",
+      "name": "第6回がんゲノム医療中核拠点病院等の指定に関する検討会(資料)",
+      "date": "2026/12/17",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78113.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781270.pdf"
+        },
+        {
+          "name": "資料1 がんゲノム医療中核拠点病院等の指定について",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781809.pdf"
+        },
+        {
+          "name": "参考資料1 がんゲノム医療中核拠点病院等の指定に関する検討会開催要綱",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781272.pdf"
+        },
+        {
+          "name": "参考資料2 がんゲノム医療中核拠点病院等の整備について(令和8年7月30日付け健生発0730第3号厚生労働省健康・生活衛生局長通知)",
+          "url": "https://www.mhlw.go.jp/content/10901000/001781273.pdf"
+        }
+      ]
+    },
+    {
       "id": "mhlw-2900-20261216-048",
       "councilId": "mhlw-2900",
       "name": "第48回がん検診のあり方に関する検討会(資料)",
       "date": "2026/12/16",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78090.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -228089,391 +228140,6 @@
           "url": "https://www.chusho.meti.go.jp/koukai/shingikai/kihonmondai/006/s001.pdf"
         }
       ]
-    },
-    {
-      "id": "cas-business_jinken-20241216-011",
-      "councilId": "cas-business_jinken",
-      "name": "第11回 ビジネスと人権に関する行動計画の実施に係る関係府省庁施策推進・連絡会議",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.cas.go.jp/jp/seisaku/business_jinken/dai11/gijishidai.pdf",
-      "summary": "第11回 ビジネスと人権に関する行動計画の実施に係る関係府省庁施策推進・連絡会議の開催。主要議題の推進状況及び今後の対応方針について審議が行われた。",
-      "tags": [
-        "ビジネスと人",
-        "CAS",
-        "第11回"
-      ],
-      "materials": [
-        {
-          "name": "議事次第(PDF/48KB)",
-          "url": "https://www.cas.go.jp/jp/seisaku/business_jinken/dai11/gijishidai.pdf"
-        },
-        {
-          "name": "出席者リスト(PDF/226KB)",
-          "url": "https://www.cas.go.jp/jp/seisaku/business_jinken/dai11/shussekisharisuto.pdf"
-        },
-        {
-          "name": "結果概要(PDF/222KB)",
-          "url": "https://www.cas.go.jp/jp/seisaku/business_jinken/dai11/kekkagaiyo.pdf"
-        },
-        {
-          "name": "骨子案(PDF/88KB)",
-          "url": "https://www.cas.go.jp/jp/seisaku/business_jinken/dai11/kosshian.pdf"
-        },
-        {
-          "name": "労働におけるビジネスと人権チェックブック(PDF/3,659KB)",
-          "url": "https://www.cas.go.jp/jp/seisaku/business_jinken/dai11/jinkenchekkubukku.pdf"
-        }
-      ]
-    },
-    {
-      "id": "fsc-nouyaku_dai2-20241216-036",
-      "councilId": "fsc-nouyaku_dai2",
-      "name": "第36回農薬第二専門調査会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20241216no1",
-      "materials": [
-        {
-          "name": "議事次第",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241216no1&fileId=010"
-        },
-        {
-          "name": "座席表",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241216no1&fileId=020"
-        },
-        {
-          "name": "農薬第二専門調査会 専門委員等名簿",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241216no1&fileId=030"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241216no1&fileId=210"
-        },
-        {
-          "name": "議事概要",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241216no1&fileId=310"
-        }
-      ]
-    },
-    {
-      "id": "meti-sankoshin_chiteki_zaisan_fusei_kyoso-20241216-026",
-      "councilId": "meti-sankoshin_chiteki_zaisan_fusei_kyoso",
-      "name": "第26回 産業構造審議会 知的財産分科会 不正競争防止小委員会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/026.html",
-      "materials": [
-        {
-          "name": "資料1 議事次第(PDF形式:56KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_01_00.pdf"
-        },
-        {
-          "name": "資料2 委員名簿(PDF形式:91KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_02_00.pdf"
-        },
-        {
-          "name": "資料3 不正競争防止法を巡る状況について(PDF形式:1,634KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_03_00.pdf"
-        },
-        {
-          "name": "資料4 知的財産推進計画2025に向けた取組等について(内閣府 知的財産戦略推進事務局資料)(PDF形式:2,913KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_04_00.pdf"
-        },
-        {
-          "name": "資料5 「営業秘密管理指針」の改訂方針(案)(PDF形式:1,490KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_05_00.pdf"
-        },
-        {
-          "name": "議事要旨(PDF形式:61KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_gijiyoshi.pdf"
-        },
-        {
-          "name": "議事録(PDF形式:497KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/chiteki_zaisan/fusei_kyoso/pdf/026_gijiroku.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-2883-20241216-022",
-      "councilId": "mhlw-2883",
-      "name": "第22回 所属集団判定会議",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/newpage_12481.html",
-      "materials": [
-        {
-          "name": "議事要旨",
-          "url": "https://www.mhlw.go.jp/stf/newpage_49499.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-815-20241216-059",
-      "councilId": "mhlw-815",
-      "name": "第59回 予防接種・ワクチン分科会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_48237.html",
-      "materials": [
-        {
-          "name": "01議事概要[PDF形式:144KB]",
-          "url": "https://www.mhlw.go.jp/content/10900000/001366509.pdf"
-        },
-        {
-          "name": "02【資料1】HPVワクチンのキャッチアップ接種について.pdf[PDF形式:3.6MB]",
-          "url": "https://www.mhlw.go.jp/content/10900000/001366510.pdf"
-        },
-        {
-          "name": "03第59回予防接種ワクチン分科会利益相反関係資料.pdf[PDF形式:3.6MB]",
-          "url": "https://www.mhlw.go.jp/content/10900000/001366511.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-908-20241216-101",
-      "councilId": "mhlw-908",
-      "name": "第101回 再生医療等評価部会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_47191.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/content/10808000/001548056.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-942-20241216-049",
-      "councilId": "mhlw-942",
-      "name": "第49回 職業安定分科会雇用対策基本問題部会港湾労働専門委員会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_46640.html",
-      "materials": [
-        {
-          "name": "議事次第[46KB]",
-          "url": "https://www.mhlw.go.jp/content/11600000/001348079.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-947-20241216-065",
-      "councilId": "mhlw-947",
-      "name": "第65回 人材開発分科会監理団体審査部会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_46348.html",
-      "materials": []
-    },
-    {
-      "id": "mhlw-949-20241216-078",
-      "councilId": "mhlw-949",
-      "name": "第78回 雇用環境・均等分科会(旧雇用均等分科会)",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_47094.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/content/11909500/001394149.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-iyaku_36865-20241216-011",
-      "councilId": "mhlw-iyaku_36865",
-      "name": "第11回 薬局・薬剤師の機能強化等に関する検討会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/iyaku_36865.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/content/11121000/001419146.pdf"
-        },
-        {
-          "name": "第11回 2024年12月16日 (令和6年12月16日) (1) 前回の意見について (2) 在宅医療における薬剤提供のあり方について (3) その他 議事録[PDF形式:460KB",
-          "url": "https://www.mhlw.go.jp/stf/newpage_47155.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "mic-shakai_jissou_wg-20241216-002",
-      "councilId": "mic-shakai_jissou_wg",
-      "name": "情報通信審議会 情報通信技術分科会 技術戦略委員会 社会実装加速化WG（第2回）（2024年12月16日開催）",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/gijutsusenryaku/syakai/02tsushin03_04000591.html",
-      "materials": [
-        {
-          "name": "NICT提出資料",
-          "url": "https://www.soumu.go.jp/main_content/000982374.pdf"
-        },
-        {
-          "name": "宮地オブザーバー提出資料",
-          "url": "https://www.soumu.go.jp/main_content/000981986.pdf"
-        },
-        {
-          "name": "引野オブザーバー提出資料",
-          "url": "https://www.soumu.go.jp/main_content/000981987.pdf"
-        },
-        {
-          "name": "杉原オブザーバー及び上原オブザーバー提出資料",
-          "url": "https://www.soumu.go.jp/main_content/000981988.pdf"
-        },
-        {
-          "name": "第2回議事概要",
-          "url": "https://www.soumu.go.jp/main_content/001019557.pdf"
-        }
-      ]
-    },
-    {
-      "id": "moj-1194-20241216-006",
-      "councilId": "moj-1194",
-      "name": "第6回 ODR推進会議",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.moj.go.jp/housei/adr/housei09_00143.html",
-      "materials": [
-        {
-          "name": "第6回議事録",
-          "url": "https://www.moj.go.jp/content/001434049.pdf"
-        },
-        {
-          "name": "議事次第(第6回)",
-          "url": "https://www.moj.go.jp/content/001431364.pdf"
-        },
-        {
-          "name": "(資料1)重点取組事項",
-          "url": "https://www.moj.go.jp/content/001431365.pdf"
-        },
-        {
-          "name": "(資料2)法務省における取組状況",
-          "url": "https://www.moj.go.jp/content/001431366.pdf"
-        },
-        {
-          "name": "(資料3)ODR紹介動画企画書",
-          "url": "https://www.moj.go.jp/content/001431367.pdf"
-        },
-        {
-          "name": "(資料4)より魅力的なODRの実現を目指して",
-          "url": "https://www.moj.go.jp/content/001431368.pdf"
-        },
-        {
-          "name": "(資料5)ODRにおけるAIの活用可能性に関する整理ペーパー(案)",
-          "url": "https://www.moj.go.jp/content/001431369.pdf"
-        },
-        {
-          "name": "(資料6)かいけつサポートHPの閲覧状況",
-          "url": "https://www.moj.go.jp/content/001431370.pdf"
-        },
-        {
-          "name": "(資料7)ODRが身近にある社会の実現に向けて",
-          "url": "https://www.moj.go.jp/content/001431371.pdf"
-        }
-      ]
-    },
-    {
-      "id": "nra-1203-20241216-018",
-      "councilId": "nra-1203",
-      "name": "第18回 原子炉安全基本部会・核燃料安全基本部会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.da.nra.go.jp/detail/NRA100006987",
-      "materials": [
-        {
-          "name": "開催案内",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-001-001.pdf"
-        },
-        {
-          "name": "議事次第",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-001.pdf"
-        },
-        {
-          "name": "資料1 原子炉安全基本部会名簿及び核燃料安全基本部会名簿",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-002.pdf"
-        },
-        {
-          "name": "資料2 炉安審・燃安審の活動実績と今後の取組",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-003.pdf"
-        },
-        {
-          "name": "資料3-1 第65回、第66回、第67回及び第68回技術情報検討会の結果概要",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-004.pdf"
-        },
-        {
-          "name": "資料3-2 第65回技術情報検討会資料",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-005.pdf"
-        },
-        {
-          "name": "資料3-3 第66回技術情報検討会資料",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-006.pdf"
-        },
-        {
-          "name": "資料3-4 第67回技術情報検討会資料",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-007.pdf"
-        },
-        {
-          "name": "資料3-5 第68回技術情報検討会資料",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-008.pdf"
-        },
-        {
-          "name": "資料4 原子力規制検査の実施状況",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-009.pdf"
-        },
-        {
-          "name": "資料5-1 これまでに審査委員より頂いたコメント等に対する回答",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-010.pdf"
-        },
-        {
-          "name": "資料5-2 前回基本部会における原子力規制検査に関するコメント回答への補足",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-011.pdf"
-        },
-        {
-          "name": "参考資料1 発電用原子炉施設の安全性向上評価制度のあり方や運用の見直しについて",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-012.pdf"
-        },
-        {
-          "name": "参考資料2 技術情報検討会の概要",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-002-013.pdf"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.da.nra.go.jp/data/NRA100006987-004-001.pdf"
-        }
-      ]
-    },
-    {
-      "id": "ppc-personalinfo_kentoukai-20241216-s03",
-      "councilId": "ppc-personalinfo_kentoukai",
-      "name": "第7回 個人情報保護法のいわゆる3年ごと見直しに関する検討会",
-      "date": "2024/12/16",
-      "officialUrl": "https://www.ppc.go.jp/personalinfo/kentohkai/3nengotominaoshi_kentohkai7/",
-      "materials": [
-        {
-          "name": "議事次第",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_gijishidai.pdf"
-        },
-        {
-          "name": "現行制度と検討の方向性について(課徴金制度3)",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_shiryou-1.pdf"
-        },
-        {
-          "name": "検討会報告書(案)",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_shiryou-2.pdf"
-        },
-        {
-          "name": "これまでの主な論点及び関連御意見",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_sankoushiryou-1.pdf"
-        },
-        {
-          "name": "第2回~第6回検討会における主な御意見",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_sankoushiryou-2.pdf"
-        },
-        {
-          "name": "関係参考資料",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_sankoushiryou-3.pdf"
-        },
-        {
-          "name": "「個人情報保護法のいわゆる3年ごと見直しの検討の充実に向けた視点」に関するヒアリングの概要について",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_sankoushiryou-4.pdf"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.ppc.go.jp/files/pdf/20241218_kentohkai_gijiroku.pdf"
-        }
-      ]
     }
   ],
   "categories": {
@@ -228505,13 +228171,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2026/12/16 09:28",
+  "lastCrawlTime": "2026/12/17 01:43",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 25912,
-  "totalMaterialsCount": 164951
+  "totalMeetingsCount": 25914,
+  "totalMaterialsCount": 164959
 }
