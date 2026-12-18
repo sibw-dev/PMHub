@@ -1232,8 +1232,7 @@
       "name": "著作権分科会 使用料部会",
       "officialUrl": "https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/shiyoryo/",
       "description": "文化庁文化審議会における著作権分科会 使用料部会。",
-      "pastYearCount": 56,
-      "isNewlyDiscovered": true
+      "pastYearCount": 5
     },
     {
       "id": "aca-chosakuken_shuppan_shoiinkai",
@@ -2054,8 +2053,7 @@
       "category": "COUNCIL",
       "name": "沖縄振興審議会",
       "officialUrl": "https://www8.cao.go.jp/okinawa/siryou/singikai/index.html",
-      "pastYearCount": 38,
-      "isNewlyDiscovered": true
+      "pastYearCount": 4
     },
     {
       "id": "cao-222",
@@ -2144,8 +2142,7 @@
       "name": "男女共同参画会議",
       "officialUrl": "https://www.gender.go.jp/kaigi/danjo_kaigi/index.html",
       "archiveUrl": "https://www.gender.go.jp/kaigi/danjo_kaigi/list.html",
-      "pastYearCount": 44,
-      "isNewlyDiscovered": true
+      "pastYearCount": 43
     },
     {
       "id": "cao-246",
@@ -2522,7 +2519,7 @@
       "name": "人工知能(AI)技術の利用と消費者問題に関する専門調査会",
       "officialUrl": "https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/index.html",
       "description": "生成AI等の人工知能技術の利用に伴う消費者問題やリスク対応、消費者保護ルールを調査審議する専門調査会。",
-      "pastYearCount": 16
+      "pastYearCount": 13
     },
     {
       "id": "cao-barrier_free_universal",
@@ -2682,7 +2679,7 @@
       "name": "規制改革推進会議 健康・医療・介護WG",
       "officialUrl": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/meeting.html",
       "description": "内閣府 規制改革推進会議における健康・医療・介護ワーキング・グループ。",
-      "pastYearCount": 30
+      "pastYearCount": 6
     },
     {
       "id": "cao-kisei_kaikaku",
@@ -2691,7 +2688,7 @@
       "name": "規制改革推進会議",
       "officialUrl": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/meeting.html",
       "description": "内閣府 規制改革推進会議の本会議。",
-      "pastYearCount": 33,
+      "pastYearCount": 3,
       "materials": [
         {
           "name": "参考資料３　規制改革推進会議運営規則 （PDF形式:204KB）",
@@ -2705,8 +2702,7 @@
           "name": "規制改革推進会議運営規則の変更について（PDF形式:306KB）",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/committee/241225/241225general_02-2.pdf"
         }
-      ],
-      "isNewlyDiscovered": true
+      ]
     },
     {
       "id": "cao-kisei_startup_wg",
@@ -2812,7 +2808,7 @@
       "name": "再就職等監視委員会",
       "officialUrl": "https://www5.cao.go.jp/kanshi/kaisai.html",
       "archiveUrl": "https://www5.cao.go.jp/kanshi/kaisai.html",
-      "pastYearCount": 49
+      "pastYearCount": 47
     },
     {
       "id": "cao-sanyokai",
@@ -2845,7 +2841,7 @@
       "category": "COMMITTEE",
       "name": "障害者政策委員会",
       "officialUrl": "https://www8.cao.go.jp/shougai/suishin/seisaku_iinkai/index.html",
-      "pastYearCount": 91
+      "pastYearCount": 90
     },
     {
       "id": "cao-shouhisha_iinkai",
@@ -2854,7 +2850,7 @@
       "name": "消費者委員会",
       "officialUrl": "https://www.cao.go.jp/consumer/iinkai/index.html",
       "description": "内閣府に設置された独立機関として、消費者行政全般の施策を監視し建議する委員会本会議。",
-      "pastYearCount": 25
+      "pastYearCount": 23
     },
     {
       "id": "cao-space_anpo",
@@ -3187,14 +3183,16 @@
       "category": "COUNCIL",
       "name": "口蹄疫関係閣僚会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/koteieki/index.html",
-      "pastYearCount": 1
+      "pastYearCount": 1,
+      "isClosed": true,
+      "closedReason": "常設の概要案内ページのみ（開催日程・配付資料掲載なしのため定常クロール対象外）"
     },
     {
       "id": "cas-320",
       "ministry": "CAS",
       "category": "COUNCIL",
       "name": "国家安全保障会議(NSC)",
-      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/anzenhosyoukaigi/index.html",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/anzenhosyoukaigi/kaisai.html",
       "pastYearCount": 1
     },
     {
@@ -3393,8 +3391,7 @@
       "category": "HQ",
       "name": "福島県内除去土壌等の県外最終処分の実現に向けた再生利用等推進会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/saisei_riyou/index.html",
-      "pastYearCount": 5,
-      "isNewlyDiscovered": true
+      "pastYearCount": 5
     },
     {
       "id": "cas-350",
@@ -3701,7 +3698,7 @@
       "name": "AX社会実装関係府省庁連絡会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/axkaigi/index.html",
       "description": "AI・先端技術（AX）の社会実装を加速化するため、関係府省庁が緊密に連携して施策を推進する連絡会議。",
-      "pastYearCount": 2
+      "pastYearCount": 0
     },
     {
       "id": "cas-beneficial_ownership",
@@ -4056,7 +4053,9 @@
       "name": "大臣政務官会合",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/daijin-seimukan/index.html",
       "description": "各府省の大臣政務官における施策等の情報共有及び連携強化を図るための会合。",
-      "pastYearCount": 0
+      "pastYearCount": 0,
+      "isClosed": true,
+      "closedReason": "常設の概要案内ページのみ（開催日程・配付資料掲載なしのため定常クロール対象外）"
     },
     {
       "id": "cas-datacenter_ricchi",
@@ -4064,8 +4063,7 @@
       "category": "LIAISON",
       "name": "データセンターの立地に関する関係省庁連絡会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/datacenter_ricchi/index.html",
-      "pastYearCount": 2,
-      "isNewlyDiscovered": true
+      "pastYearCount": 2
     },
     {
       "id": "cas-digital_global_kakuryokaigi",
@@ -4281,8 +4279,7 @@
       "name": "外国人の受入れ・秩序ある共生社会実現に関する関係閣僚会議幹事会",
       "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/gaikokujinzai/index.html",
       "description": "外国人の受入れ・秩序ある共生社会実現に関する関係閣僚会議幹事会の基本方針、施策の推進状況および関係省庁間の連携・個別課題について審議する会議。",
-      "pastYearCount": 4,
-      "isNewlyDiscovered": true
+      "pastYearCount": 4
     },
     {
       "id": "cas-gambletou_izonsho_honbu",
@@ -4341,7 +4338,7 @@
       "name": "原子力災害対策本部",
       "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/genshiryoku/",
       "description": "原子力緊急事態宣言に基づき、緊急事態応急対策を強力に推進するために内閣に設置された本部。",
-      "pastYearCount": 66
+      "pastYearCount": 0
     },
     {
       "id": "cas-grassroots_tf",
@@ -4368,7 +4365,7 @@
       "name": "GX実行会議 専門家ワーキンググループ",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/gx_jikkou_kaigi/senmonka_wg/index.html",
       "description": "内閣官房 GX実行会議の下に設置された、エネルギー・産業構造転換やGX経済移行債の活用等を専門的に議論するワーキンググループ。",
-      "pastYearCount": 20
+      "pastYearCount": 8
     },
     {
       "id": "cas-gyousei_kaikaku",
@@ -4568,9 +4565,10 @@
       "ministry": "CAS",
       "category": "HQ",
       "name": "総合海洋政策本部",
-      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/index.html",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/kaisai.html",
       "description": "総合海洋政策本部の基本方針、施策の推進状況および関係省庁間の連携・個別課題について審議する会議。",
-      "pastYearCount": 2
+      "pastYearCount": 60,
+      "isNewlyDiscovered": true
     },
     {
       "id": "cas-kankeikakuryokaigi",
@@ -5120,7 +5118,7 @@
       "name": "日本成長戦略会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/index.html",
       "description": "日本成長戦略会議の基本方針、施策の推進状況および関係省庁間の連携・個別課題について審議する会議。",
-      "pastYearCount": 11,
+      "pastYearCount": 9,
       "materials": [
         {
           "name": "日本成長戦略本部　名簿",
@@ -5219,8 +5217,7 @@
       "name": "政府機関等における耐量子計算機暗号(PQC)利用に関する関係府省庁連絡会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/pqc/index.html",
       "description": "政府機関等における耐量子計算機暗号(PQC)利用に関する関係府省庁連絡会議の基本方針、施策の推進状況および関係省庁間の連携・個別課題について審議する会議。",
-      "pastYearCount": 7,
-      "isNewlyDiscovered": true
+      "pastYearCount": 7
     },
     {
       "id": "cas-r60101notojishin",
@@ -5325,7 +5322,7 @@
       "name": "就職・採用活動日程に関する関係省庁連絡会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/shushoku_katsudou/index.html",
       "description": "就職・採用活動日程に関する関係省庁連絡会議の基本方針、施策の推進状況および関係省庁間の連携・個別課題について審議する会議。",
-      "pastYearCount": 21,
+      "pastYearCount": 5,
       "materials": [
         {
           "name": "就職・採用活動日程に関する関係省庁連絡会議構成員名簿（PDF：185KB）",
@@ -5339,8 +5336,7 @@
           "name": "就職・採用活動日程に関する関係省庁連絡会議構成員名簿（PDF：188KB）",
           "url": "https://www.cas.go.jp/jp/seisaku/shushoku_katsudou/dai10/sankou1.pdf"
         }
-      ],
-      "isNewlyDiscovered": true
+      ]
     },
     {
       "id": "cas-sokuitiri",
@@ -5450,7 +5446,7 @@
       "name": "一元的なコンテンツ産業支援法人の設立検討タスクフォース",
       "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/titeki2/contentindustry_support_tf/index.html",
       "description": "内閣官房 知的財産戦略本部 一元的なコンテンツ産業支援法人の設立検討タスクフォース",
-      "pastYearCount": 3
+      "pastYearCount": 2
     },
     {
       "id": "cas-titeki_contents_kyouka",
@@ -5693,7 +5689,7 @@
       "name": "知財投資・活用戦略の有効な開示及びガバナンスに関する検討会",
       "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/titeki2/tyousakai/tousi_kentokai/index.html",
       "description": "内閣官房 知的財産戦略本部 知財投資・活用戦略の有効な開示及びガバナンスに関する検討会",
-      "pastYearCount": 34
+      "pastYearCount": 8
     },
     {
       "id": "cas-toshi_parkgreen_tk_000214",
@@ -5770,7 +5766,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 児童虐待防止対策部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/gyakutai_boushi",
-      "pastYearCount": 9
+      "pastYearCount": 0
     },
     {
       "id": "cfa-gyakutai_hogojirei",
@@ -5794,8 +5790,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 こどもの貧困対策推進ワーキンググループ",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/hinkon_hitorioya#countermeasures",
-      "pastYearCount": 4,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "cfa-hitorioya_wg",
@@ -5875,7 +5870,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 ヒト受精胚を用いる生殖補助医療研究等に関する専門委員会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/kagaku_gijutsu/art",
-      "pastYearCount": 17
+      "pastYearCount": 0
     },
     {
       "id": "cfa-kihon_seisaku",
@@ -5907,7 +5902,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 子ども・子育て支援金制度管理部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/kodomo_kosodate/kanri",
-      "pastYearCount": 3
+      "pastYearCount": 0
     },
     {
       "id": "cfa-kodomo_kosodate_kikaku",
@@ -5987,7 +5982,7 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 障害児支援部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien",
-      "pastYearCount": 23
+      "pastYearCount": 0
     },
     {
       "id": "cfa-tokubetsu_yoshi",
@@ -7527,8 +7522,7 @@
       "name": "AI等の健全な利活用の推進に関する研究会",
       "officialUrl": "https://www.fsa.go.jp/singi/ai_2026/index.html",
       "description": "金融機関等におけるAI等の健全な利活用の推進に向けた課題・対応を検討する研究会。",
-      "pastYearCount": 2,
-      "isNewlyDiscovered": true
+      "pastYearCount": 1
     },
     {
       "id": "fsa-arikataken",
@@ -8749,7 +8743,7 @@
       "category": "WORKING_GROUP",
       "name": "保険制度ワーキング・グループ",
       "officialUrl": "https://www.fsa.go.jp/singi/singi_kinyu/hokenseido_wg/hokenseido_wg_index.html",
-      "pastYearCount": 3
+      "pastYearCount": 1
     },
     {
       "id": "fsa-kinyu_insider_wg",
@@ -9917,8 +9911,7 @@
       "name": "肥料・飼料等専門調査会",
       "officialUrl": "https://www.fsc.go.jp/senmon/hisiryou/",
       "description": "食品安全委員会における肥料・飼料等専門調査会。",
-      "pastYearCount": 177,
-      "isNewlyDiscovered": true
+      "pastYearCount": 173
     },
     {
       "id": "fsc-honkaigi",
@@ -9927,8 +9920,7 @@
       "name": "食品安全委員会",
       "officialUrl": "https://www.fsc.go.jp/iinkai_annai/jisseki.html",
       "description": "食品安全委員会における食品安全委員会。",
-      "pastYearCount": 304,
-      "isNewlyDiscovered": true
+      "pastYearCount": 302
     },
     {
       "id": "fsc-hyoukagijyutukikaku_wg",
@@ -10000,8 +9992,7 @@
       "name": "農薬第三専門調査会",
       "officialUrl": "https://www.fsc.go.jp/senmon/nouyaku/nou_dai3_senmon_susa_index.html",
       "description": "食品安全委員会における農薬第三専門調査会。",
-      "pastYearCount": 44,
-      "isNewlyDiscovered": true
+      "pastYearCount": 7
     },
     {
       "id": "fsc-nouyaku_dai4",
@@ -10010,8 +10001,7 @@
       "name": "農薬第四専門調査会",
       "officialUrl": "https://www.fsc.go.jp/senmon/nouyaku/nou_dai4_senmon_susa_index.html",
       "description": "食品安全委員会における農薬第四専門調査会。",
-      "pastYearCount": 53,
-      "isNewlyDiscovered": true
+      "pastYearCount": 9
     },
     {
       "id": "fsc-nouyaku_dai5",
@@ -10065,7 +10055,7 @@
       "name": "添加物専門調査会",
       "officialUrl": "https://www.fsc.go.jp/senmon/tenkabutu/",
       "description": "食品安全委員会における添加物専門調査会。",
-      "pastYearCount": 207
+      "pastYearCount": 204
     },
     {
       "id": "fsc-yakuzaitaiseikin_wg",
@@ -10331,7 +10321,7 @@
       "name": "水産政策審議会 資源管理分科会",
       "officialUrl": "https://www.jfa.maff.go.jp/j/council/seisaku/kanri/index.html",
       "description": "TAC（漁獲可能量）や水産資源の維持管理に関する審議を行う分科会。",
-      "pastYearCount": 150
+      "pastYearCount": 2
     },
     {
       "id": "jfa-suisan_kikaku",
@@ -10373,9 +10363,8 @@
       "ministry": "JSA",
       "category": "COUNCIL",
       "name": "愛知・名古屋2026アジア・アジアパラ競技大会競技結果に関する検証会議",
-      "officialUrl": "https://www.mext.go.jp/sports/b_menu/shingi/046_index/index.html",
-      "pastYearCount": 1,
-      "isNewlyDiscovered": true
+      "officialUrl": "https://www.mext.go.jp/sports/b_menu/shingi/046_index/giji_list/index.htm",
+      "pastYearCount": 1
     },
     {
       "id": "jsa-2227",
@@ -10975,7 +10964,7 @@
       "category": "STUDY_GROUP",
       "name": "2028年漁業センサス研究会",
       "officialUrl": "https://www.maff.go.jp/j/study/2028gyocen_/index.html",
-      "pastYearCount": 2
+      "pastYearCount": 0
     },
     {
       "id": "maff-kachiku_eisei_bukai",
@@ -11417,8 +11406,7 @@
       "category": "SUBCOMMITTEE",
       "name": "総合資源エネルギー調査会 電力・ガス事業分科会 次世代電力・ガス事業基盤構築小委員会 電力安定供給ワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/information/2026/20261221_1k.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-20261223_2k",
@@ -11426,8 +11414,7 @@
       "category": "SUBCOMMITTEE",
       "name": "総合資源エネルギー調査会 省エネルギー・新エネルギー分科会 省エネルギー小委員会 三相誘導電動機判断基準ワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/information/2026/20261223_2k.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-20261223_4k",
@@ -11435,8 +11422,7 @@
       "category": "SUBCOMMITTEE",
       "name": "産業構造審議会 イノベーション・環境分科会 資源循環経済小委員会 太陽光発電設備リサイクルワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/information/2026/20261223_4k.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-ax_skill_wg",
@@ -11461,8 +11447,7 @@
       "category": "COMMITTEE",
       "name": "カーボンマネジメント小委員会",
       "officialUrl": "https://www.meti.go.jp/shingikai/enecho/shigen_nenryo/carbon_management/012.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-ccs_business_system",
@@ -11470,8 +11455,7 @@
       "category": "EXPERT_COMMITTEE",
       "name": "総合資源エネルギー調査会 資源・燃料分科会 カーボンマネジメント小委員会 CCS事業制度検討ワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/enecho/shigen_nenryo/carbon_management/ccs_business_system/007.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-denryoku_anzen",
@@ -11487,7 +11471,7 @@
       "category": "COMMITTEE",
       "name": "電力・ガス取引監視等委員会",
       "officialUrl": "https://www.egc.meti.go.jp/activity/index_emsc.html",
-      "pastYearCount": 23
+      "pastYearCount": 22
     },
     {
       "id": "meti-distributed_energy_wg",
@@ -11511,8 +11495,7 @@
       "category": "STUDY",
       "name": "エンタメ・クリエイティブ産業政策研究会",
       "officialUrl": "https://www.meti.go.jp/shingikai/mono_info_service/entertainment_creative/021.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-frontier_wg",
@@ -11536,8 +11519,7 @@
       "category": "SUBCOMMITTEE",
       "name": "総合資源エネルギー調査会 電力・ガス事業分科会 次世代電力・ガス事業基盤構築小委員会 ガス事業環境整備ワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/gas_business_wg/013.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-genshiryoku",
@@ -11585,8 +11567,7 @@
       "category": "SUBCOMMITTEE",
       "name": "総合資源エネルギー調査会 省エネルギー・新エネルギー分科会 省エネルギー小委員会 工場等判断基準ワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/sho_energy/kojo_handan/2026_003.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-nenryo_seisaku",
@@ -11594,8 +11575,7 @@
       "category": "SUBCOMMITTEE",
       "name": "資源・燃料分科会 脱炭素燃料政策小委員会",
       "officialUrl": "https://www.meti.go.jp/shingikai/enecho/shigen_nenryo/nenryo_seisaku/024.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-sankoshin_2050_keizai",
@@ -12163,8 +12143,7 @@
       "category": "SUBCOMMITTEE",
       "name": "総合資源エネルギー調査会省エネルギー・新エネルギー分科会再生可能エネルギー大量導入・次世代電力ネットワーク小委員会洋上風力促進ワーキンググループ",
       "officialUrl": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/yojo_furyoku/045.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "meti-yushutsunyu_torihiki",
@@ -12288,8 +12267,7 @@
       "category": "STUDY",
       "name": "大学病院運営の構造転換に向けた方策に関する検討会",
       "officialUrl": "https://www.mext.go.jp/b_menu/shingi/chousa/koutou/137/mext_00002.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "mext-siryo",
@@ -12297,8 +12275,7 @@
       "category": "EXPERT_COMMITTEE",
       "name": "ヒト受精胚等を用いる研究に関する専門委員会",
       "officialUrl": "https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu1/025/siryo/mext_00017.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "mext-tosho",
@@ -12426,8 +12403,7 @@
       "category": "SECTION",
       "name": "中央社会保険医療協議会薬価専門部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-chuo_128157.html",
-      "pastYearCount": 46,
-      "isNewlyDiscovered": true
+      "pastYearCount": 46
     },
     {
       "id": "mhlw-1015",
@@ -12980,8 +12956,7 @@
       "category": "ROUNDTABLE",
       "name": "医療用医薬品の流通の改善に関する懇談会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-isei_127251.html",
-      "pastYearCount": 42,
-      "isNewlyDiscovered": true
+      "pastYearCount": 42
     },
     {
       "id": "mhlw-729",
@@ -13029,8 +13004,7 @@
       "category": "SECTION",
       "name": "年金数理部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126720.html",
-      "pastYearCount": 115,
-      "isNewlyDiscovered": true
+      "pastYearCount": 115
     },
     {
       "id": "mhlw-790",
@@ -13390,8 +13364,7 @@
       "category": "SECTION",
       "name": "科学技術部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-kousei_127724.html",
-      "pastYearCount": 36,
-      "isNewlyDiscovered": true
+      "pastYearCount": 36
     },
     {
       "id": "mhlw-839",
@@ -13695,8 +13668,7 @@
       "category": "SECTION",
       "name": "疾病対策部会造血幹細胞移植委員会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-kousei_127747.html",
-      "pastYearCount": 8,
-      "isNewlyDiscovered": true
+      "pastYearCount": 8
     },
     {
       "id": "mhlw-877",
@@ -13800,8 +13772,7 @@
       "category": "COMMITTEE",
       "name": "栄養・食生活に関する専門委員会",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_74229.html",
-      "pastYearCount": 2,
-      "isNewlyDiscovered": true
+      "pastYearCount": 1
     },
     {
       "id": "mhlw-891",
@@ -14177,7 +14148,7 @@
       "category": "SECTION",
       "name": "職業安定分科会労働力需給制度部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126981.html",
-      "pastYearCount": 22
+      "pastYearCount": 21
     },
     {
       "id": "mhlw-940",
@@ -14193,8 +14164,7 @@
       "category": "SECTION",
       "name": "職業安定分科会雇用対策基本問題部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126982.html",
-      "pastYearCount": 15,
-      "isNewlyDiscovered": true
+      "pastYearCount": 15
     },
     {
       "id": "mhlw-942",
@@ -14346,8 +14316,7 @@
       "category": "SECTION",
       "name": "医道分科会麻酔科標榜資格審査部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-idou_127789.html",
-      "pastYearCount": 53,
-      "isNewlyDiscovered": true
+      "pastYearCount": 53
     },
     {
       "id": "mhlw-961",
@@ -15010,7 +14979,7 @@
       "name": "確定拠出年金制度の運用改善等に関する有識者懇談会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-nenkin_129221_00002.html",
       "description": "厚生労働省 年金局所管の確定拠出年金制度の運用改善等に関する有識者懇談会。",
-      "pastYearCount": 4,
+      "pastYearCount": 5,
       "materials": [
         {
           "name": "【参考資料２】開催要綱［157KB］",
@@ -15227,7 +15196,7 @@
       "name": "労働政策審議会 労働条件分科会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126969_00004.html",
       "description": "労働基準法、賃金支払確保法、労働時間制度等の労働条件全般に係る重要施策・法改正事項を調査審議する労働政策審議会の主要分科会。",
-      "pastYearCount": 33,
+      "pastYearCount": 31,
       "materials": [
         {
           "name": "参考資料No.1 労働条件分科会委員名簿［PDF形式：128KB］",
@@ -15292,7 +15261,7 @@
       "name": "社会保障審議会 医療保険部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_28708.html",
       "description": "厚生労働省社会保障審議会における医療保険部会。",
-      "pastYearCount": 41
+      "pastYearCount": 38
     },
     {
       "id": "mhlw-shakai_hosho_kaigo_hoken",
@@ -15301,16 +15270,17 @@
       "name": "社会保障審議会 介護保険部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126734.html",
       "description": "厚生労働省社会保障審議会における社会保障審議会 介護保険部会。",
-      "pastYearCount": 53
+      "pastYearCount": 51
     },
     {
       "id": "mhlw-shakai_hosho_kaigo_kyuufu",
       "ministry": "MHLW",
       "category": "SUBCOMMITTEE",
       "name": "社会保障審議会 介護給付費分科会",
-      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126698_00022.html",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126698.html",
       "description": "厚生労働省社会保障審議会における社会保障審議会 介護給付費分科会。",
-      "pastYearCount": 83
+      "pastYearCount": 86,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-shakai_hosho_nenkin",
@@ -15328,7 +15298,7 @@
       "name": "社会保障審議会 生活保護基準部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126702.html",
       "description": "厚生労働省社会保障審議会における生活保護基準部会。",
-      "pastYearCount": 67
+      "pastYearCount": 65
     },
     {
       "id": "mhlw-shakai_hosho_seikatsu_konkyuu",
@@ -15960,8 +15930,7 @@
       "name": "情報通信審議会 情報通信政策部会 放送政策委員会",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/housou_seisaku/index.html",
       "description": "総務省 情報通信審議会 情報通信政策部会 放送政策委員会。",
-      "pastYearCount": 15,
-      "isNewlyDiscovered": true
+      "pastYearCount": 11
     },
     {
       "id": "mic-housou_system_iinkai",
@@ -16115,8 +16084,7 @@
       "category": "COMMITTEE",
       "name": "官民競争入札等監理委員会",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/singi/kanmin/index.html",
-      "pastYearCount": 15,
-      "isNewlyDiscovered": true
+      "pastYearCount": 15
     },
     {
       "id": "mic-keitai_yukoriyo_wg",
@@ -16125,8 +16093,7 @@
       "name": "情報通信審議会 情報通信技術分科会 電波有効利用委員会 携帯電話等周波数の有効利用に関する検討作業班",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/denpa_yukoriyo/keitai_yukoriyo/index.html",
       "description": "総務省 情報通信審議会 電波有効利用委員会 携帯電話等周波数の有効利用に関する検討作業班。",
-      "pastYearCount": 7,
-      "isNewlyDiscovered": true
+      "pastYearCount": 6
     },
     {
       "id": "mic-kihonryou_iinkai",
@@ -16152,7 +16119,7 @@
       "name": "情報通信審議会 情報通信技術分科会 陸上無線通信委員会 公共業務用無線システム作業班",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/idou/kokyogyomuyomusen/index.html",
       "description": "総務省 情報通信審議会 陸上無線通信委員会 公共業務用無線システム作業班。",
-      "pastYearCount": 3
+      "pastYearCount": 2
     },
     {
       "id": "mic-kotei_shisan_hyouka",
@@ -16282,7 +16249,7 @@
       "name": "情報通信審議会 情報通信技術分科会 電波有効利用委員会 無線設備の認証の在り方検討作業班",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/denpa_yukoriyo/ninshousagyo/index.html",
       "description": "総務省 情報通信審議会 電波有効利用委員会 無線設備の認証の在り方検討作業班。",
-      "pastYearCount": 7
+      "pastYearCount": 3
     },
     {
       "id": "mic-onkyu_shinsa02",
@@ -16308,7 +16275,7 @@
       "name": "情報通信審議会 情報通信技術分科会 陸上無線通信委員会 特定ラジオマイク作業班",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/idou/radiomic.html",
       "description": "総務省 情報通信審議会 陸上無線通信委員会 特定ラジオマイク作業班。",
-      "pastYearCount": 10
+      "pastYearCount": 9
     },
     {
       "id": "mic-rikujo_musen_iinkai",
@@ -16401,7 +16368,7 @@
       "name": "情報通信審議会 電気通信事業政策部会 接続政策委員会",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/setsuzoku_seisaku/index.html",
       "description": "総務省 情報通信審議会 電気通信事業政策部会 接続政策委員会。",
-      "pastYearCount": 99
+      "pastYearCount": 20
     },
     {
       "id": "mic-shakai_jissou_wg",
@@ -17514,8 +17481,7 @@
       "name": "「太陽電池廃棄物の再資源化等の推進に関する法律」の下位法令の策定等に係る検討会",
       "officialUrl": "https://www.env.go.jp/council/03recycle/yoshi03-16_00001.html",
       "description": "太陽電池廃棄物の再資源化等の推進に関する法律の下位法令の策定等に向けた有識者検討会。",
-      "pastYearCount": 4,
-      "isNewlyDiscovered": true
+      "pastYearCount": 1
     },
     {
       "id": "moe-2970",
@@ -17531,8 +17497,7 @@
       "category": "COUNCIL",
       "name": "有明海・八代海等総合調査評価委員会",
       "officialUrl": "https://www.env.go.jp/council/20ari-yatsu/yoshi20.html",
-      "pastYearCount": 59,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "moe-chuo_kankyo_chikyu",
@@ -17630,7 +17595,7 @@
       "name": "財政投融資分科会",
       "officialUrl": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_filp/index.html",
       "archiveUrl": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_filp/proceedings/index.html",
-      "pastYearCount": 59
+      "pastYearCount": 58
     },
     {
       "id": "mof-1133",
@@ -17797,8 +17762,9 @@
       "ministry": "MOF",
       "category": "COUNCIL",
       "name": "財政制度等審議会",
-      "officialUrl": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/index.html",
-      "pastYearCount": 61
+      "officialUrl": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/soukai/proceedings/index.html",
+      "pastYearCount": 58,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mof-2719",
@@ -18046,8 +18012,7 @@
       "category": "WORKING_GROUP",
       "name": "航空小口貨物ワーキンググループ",
       "officialUrl": "https://www.mof.go.jp/about_mof/councils/kokusaibutsuryu/kokukoguchiwg/kokukoguchiwg_index1.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "mof-kokusai_top_retailer",
@@ -18081,8 +18046,7 @@
       "category": "WORKING_GROUP",
       "name": "プラットフォーム事業者等ワーキンググループ",
       "officialUrl": "https://www.mof.go.jp/about_mof/councils/kokusaibutsuryu/pfwg/pfwg_index1.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "mof-seisaku_hyouka",
@@ -18106,8 +18070,7 @@
       "category": "WORKING_GROUP",
       "name": "首都圏空港物流ワーキンググループ",
       "officialUrl": "https://www.mof.go.jp/about_mof/councils/kokusaibutsuryu/shutokenwg/shutokenwg_index1.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "mof-study_on_chain",
@@ -18131,8 +18094,7 @@
       "category": "WORKING_GROUP",
       "name": "通関業者・保税業者ワーキンググループ",
       "officialUrl": "https://www.mof.go.jp/about_mof/councils/kokusaibutsuryu/tsukanhozeiwg/tsukanhozeiwg_index1.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
+      "pastYearCount": 0
     },
     {
       "id": "mof-zaiseiseido_bunkakai",
@@ -19519,7 +19481,6 @@
       "name": "第57回有明海・八代海等総合調査評価委員会",
       "date": "2026/12/24",
       "officialUrl": "https://www.env.go.jp/council/20ari-yatsu/y200-57b.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "委員及び臨時委員名簿",
@@ -19601,7 +19562,6 @@
       "name": "第109回 職業安定分科会雇用対策基本問題部会",
       "date": "2026/12/21",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77968.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19635,7 +19595,6 @@
       "name": "第29回 沖縄振興審議会 (2026年)",
       "date": "2026/12/18",
       "officialUrl": "https://www8.cao.go.jp/okinawa/siryou/singikai/senmon_29.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19661,7 +19620,6 @@
       "name": "第30回規制改革推進会議:会議結果",
       "date": "2026/12/18",
       "officialUrl": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/committee/261218/agenda.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19711,7 +19669,6 @@
       "name": "第256回 中央社会保険医療協議会薬価専門部会",
       "date": "2026/12/18",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78166.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19737,7 +19694,6 @@
       "name": "データセンターの立地に関する関係省庁連絡会議 (第2回)",
       "date": "2026/12/17",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/datacenter_ricchi/dai2/gijisidai.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "データセンターの立地に関するアクションプラン(案)(本文)",
@@ -19838,7 +19794,6 @@
       "name": "第151回 科学技術部会",
       "date": "2026/12/17",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78131.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19916,7 +19871,6 @@
       "name": "第63回厚生科学審議会疾病対策部会造血幹細胞移植委員会",
       "date": "2026/12/17",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77835.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "【議事次第】第63回造血幹細胞移植委員会",
@@ -19946,7 +19900,6 @@
       "name": "情報通信審議会 情報通信政策部会 放送政策委員会(第8回)",
       "date": "2026/12/17",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/housou_seisaku/02ryutsu07_04000610.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "資料8-1 鹿児島テレビ放送株式会社提出資料",
@@ -19980,7 +19933,6 @@
       "name": "第3回 著作権分科会 使用料部会 (2026年)",
       "date": "2026/12/16",
       "officialUrl": "https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/shiyoryo/r08_03/",
-      "isNewlyDiscovered": true,
       "materials": []
     },
     {
@@ -19989,7 +19941,6 @@
       "name": "男女共同参画会議有識者議員との懇談会",
       "date": "2026/12/16",
       "officialUrl": "https://www.gender.go.jp/kaigi/danjo_kaigi/gijisidai/kondan261216-s.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "掲載",
@@ -20023,7 +19974,6 @@
       "name": "第5回 福島県内除去土壌等の県外最終処分の実現に向けた再生利用等推進会議",
       "date": "2026/12/16",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/saisei_riyou/kanjikai_dai5/gijishidai.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "これまでの取組と今後の進め方など",
@@ -20070,7 +20020,6 @@
       "name": "「AI等の健全な利活用の推進に関する研究会」(第2回)",
       "date": "2026/12/16",
       "officialUrl": "https://www.fsa.go.jp/singi/ai_2026/shiryou/20261216.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "メンバー等名簿",
@@ -20092,7 +20041,6 @@
       "name": "第54回農薬第四専門調査会",
       "date": "2026/12/16",
       "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20261216no1",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -20122,7 +20070,6 @@
       "name": "第255回 中央社会保険医療協議会薬価専門部会",
       "date": "2026/12/16",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78099.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -20176,6 +20123,36 @@
       ]
     },
     {
+      "id": "mhlw-shakai_hosho_kaigo_kyuufu-20261216-280",
+      "councilId": "mhlw-shakai_hosho_kaigo_kyuufu",
+      "name": "第280回 社会保障審議会 介護給付費分科会",
+      "date": "2026/12/16",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77908.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第[30KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001781171.pdf"
+        },
+        {
+          "name": "社会保障審議会介護給付費分科会委員名簿[81KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001781172.pdf"
+        },
+        {
+          "name": "【資料1】令和9年度介護報酬改定に関する審議報告(案)[1.5MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001781214.pdf"
+        },
+        {
+          "name": "【資料2】令和9年度介護報酬改定に関する審議報告(案)の概要[1.3MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001781213.pdf"
+        },
+        {
+          "name": "【志田委員提出資料】[328KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001781173.pdf"
+        }
+      ]
+    },
+    {
       "id": "digital-jinzai_ikusei-20261215-004",
       "councilId": "digital-jinzai_ikusei",
       "name": "今後のデジタル人材育成政策に関する検討会(第4回)",
@@ -20210,7 +20187,6 @@
       "name": "第1045回 食品安全委員会",
       "date": "2026/12/15",
       "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20261215fsc",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -20292,7 +20268,6 @@
       "name": "第112回 年金数理部会",
       "date": "2026/12/15",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi2/0000198131_00059.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -20322,7 +20297,6 @@
       "name": "第2回 栄養・食生活に関する専門委員会",
       "date": "2026/12/15",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78041.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -20431,7 +20405,6 @@
       "name": "情報通信審議会 情報通信技術分科会 電波有効利用委員会 携帯電話等周波数の有効利用に関する検討作業班(第7回)",
       "date": "2026/12/15",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/denpa_yukoriyo/keitai_yukoriyo/02kiban14_04001388.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "二次とりまとめに向けた検討事項等について",
@@ -20453,7 +20426,6 @@
       "name": "第4回 外国人の受入れ・秩序ある共生社会実現に関する関係閣僚会議幹事会",
       "date": "2026/12/14",
       "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/gaikokujinzai/kakuryokaigi/dai4/gijishidai.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "特定技能制度・育成就労制度の分野別運用方針の一部変更について(案)(概要)",
@@ -21243,7 +21215,6 @@
       "name": "第7回 政府機関等における耐量子計算機暗号(PQC)利用に関する関係府省庁連絡会議",
       "date": "2026/12/10",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/pqc/kanjikai/dai7/gijishidai.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "諸外国における耐量子計算機暗号(PQC)移行の状況(国家サイバー統括室提出資料)",
@@ -21294,7 +21265,6 @@
       "name": "第218回肥料・飼料等専門調査会",
       "date": "2026/12/10",
       "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20261210ff1",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -21324,7 +21294,6 @@
       "name": "第46回農薬第三専門調査会",
       "date": "2026/12/10",
       "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20261210no1",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -21515,12 +21484,41 @@
       ]
     },
     {
+      "id": "mhlw-shakai_hosho_kaigo_kyuufu-20261210-279",
+      "councilId": "mhlw-shakai_hosho_kaigo_kyuufu",
+      "name": "第279回 社会保障審議会 介護給付費分科会",
+      "date": "2026/12/10",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77822.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第[63KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001778382.pdf"
+        },
+        {
+          "name": "社会保障審議会介護給付費分科会委員名簿[81KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001778383.pdf"
+        },
+        {
+          "name": "【資料1】指定居宅サービス等の事業の人員、設備及び運営に関する基準等の改正等に関する事項について(案)[792KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001778527.pdf"
+        },
+        {
+          "name": "【資料2】介護人材の確保に向けた処遇改善等[2.6MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001781850.pdf"
+        },
+        {
+          "name": "【参考資料1】指定居宅サービス等の事業の人員、設備及び運営に関する基準等の改正等に関する事項について(案)[1.9MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001778529.pdf"
+        }
+      ]
+    },
+    {
       "id": "moe-2961-20261210-004",
       "councilId": "moe-2961",
       "name": "「太陽電池廃棄物の再資源化等の推進に関する法律」の下位法令の策定等に係る検討会(第4回)",
       "date": "2026/12/10",
       "officialUrl": "https://www.env.go.jp/recycle/car/page_00019.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -21834,7 +21832,6 @@
       "name": "第343回官民競争入札等監理委員会(会議資料)",
       "date": "2026/12/09",
       "officialUrl": "https://www.soumu.go.jp/main_sosiki/singi/kanmin/02shingi06_02001112.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "審議結果",
@@ -22076,7 +22073,6 @@
       "name": "令和8年度第6回就職・採用活動日程に関する関係省庁連絡会議 幹事会",
       "date": "2026/12/08",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/shushoku_katsudou/kanji_dai17/gijishidai.html",
-      "isNewlyDiscovered": true,
       "materials": []
     },
     {
@@ -23218,6 +23214,48 @@
         {
           "name": "第223回医療保険部会資料(全体版)",
           "url": "https://www.mhlw.go.jp/content/12401000/001775763.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-shakai_hosho_kaigo_kyuufu-20261203-278",
+      "councilId": "mhlw-shakai_hosho_kaigo_kyuufu",
+      "name": "第278回 社会保障審議会 介護給付費分科会",
+      "date": "2026/12/03",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77688.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第[85KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775892.pdf"
+        },
+        {
+          "name": "社会保障審議会介護給付費分科会委員名簿[81KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775893.pdf"
+        },
+        {
+          "name": "【資料1】登録施設介護支援[2.5MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775894.pdf"
+        },
+        {
+          "name": "【資料2】人口減少・サービス需要の変化に応じたサービス提供体制の構築(改正法に基づく新たなサービスの枠組み)[6.7MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775895.pdf"
+        },
+        {
+          "name": "【資料3】人口減少・サービス需要の変化に応じたサービス提供体制の構築(特定地域居宅サービス等事業を踏まえた対応)[2.4MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775896.pdf"
+        },
+        {
+          "name": "【資料4】その他(物価の上昇を踏まえた対応、多床室の室料負担、短期入所療養介護における長期利用者への対応、事務手続きの簡素化、受給資格等の確認方法の見直し)[5.0MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775919.pdf"
+        },
+        {
+          "name": "【資料5】令和9年度障害福祉報酬改定検討チームにおける共生型サービスに関する議論について(報告)[893KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775898.pdf"
+        },
+        {
+          "name": "【参考資料】田中委員提出資料[531KB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001775891.pdf"
         }
       ]
     },
@@ -24798,7 +24836,6 @@
       "name": "第222回 医道分科会麻酔科標榜資格審査部会",
       "date": "2026/11/27",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-idou_127789.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事要旨",
@@ -25131,7 +25168,7 @@
       "councilId": "mhlw-946",
       "name": "第62回 人材開発分科会(旧職業能力開発分科会)",
       "date": "2026/11/26",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77646.html",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126986.html",
       "materials": [
         {
           "name": "【資料1】人材開発分科会報告(骨子案)",
@@ -25148,7 +25185,7 @@
       "councilId": "mhlw-kakutei_kyoshutsu_nenkin_kondan",
       "name": "第4回 確定拠出年金制度の運用改善等に関する有識者懇談会",
       "date": "2026/11/26",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77607.html",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-nenkin_129221_00002.html",
       "materials": [
         {
           "name": "議事次第[30KB]",
@@ -25321,6 +25358,14 @@
         {
           "name": "【参考資料2】志田委員提出資料[251KB]",
           "url": "https://www.mhlw.go.jp/content/12300000/001772931.pdf"
+        },
+        {
+          "name": "【資料2】科学的介護情報システム(LIFE)[8.2MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001773938.pdf"
+        },
+        {
+          "name": "【資料6】その他(医師の常勤要件、オンライン診療、利用者数等に係る「前年度の平均値」の考え方等)[3.1MB]",
+          "url": "https://www.mhlw.go.jp/content/12300000/001773939.pdf"
         }
       ]
     },
@@ -25579,7 +25624,7 @@
       "councilId": "mhlw-2868",
       "name": "第7回 2040年に向けた看護職員の養成・確保の在り方に関する検討会",
       "date": "2026/11/25",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_77292.html",
+      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/youseikakuho_72181.html",
       "materials": [
         {
           "name": "【PDF形式】[61KB]",
@@ -27007,13 +27052,25 @@
       ]
     },
     {
-      "id": "jsa-046_index-20261118-046",
+      "id": "jsa-046_index-20261118-001",
       "councilId": "jsa-046_index",
-      "name": "愛知・名古屋2026アジア・アジアパラ競技大会競技結果に関する検証会議 議事要旨・議事録・",
+      "name": "第1回 愛知・名古屋2026アジア・アジアパラ競技大会競技結果に関する検証会議",
       "date": "2026/11/18",
-      "officialUrl": "https://www.mext.go.jp/sports/b_menu/shingi/046_index/giji_list/index.htm",
-      "isNewlyDiscovered": true,
+      "round": 1,
+      "officialUrl": "https://www.mext.go.jp/sports/b_menu/shingi/046_index/jsa_00002.html",
       "materials": [
+        {
+          "name": "公益財団法人日本オリンピック委員会(JOC)説明資料",
+          "url": "https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000001.pdf"
+        },
+        {
+          "name": "公益財団法人日本パラスポーツ協会日本パラリンピック委員会(JPC)説明資料",
+          "url": "https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000002.pdf"
+        },
+        {
+          "name": "独立行政法人日本スポーツ振興センター(JSC)説明資料",
+          "url": "https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000003.pdf"
+        },
         {
           "name": "議事要旨",
           "url": "https://www.mext.go.jp/sports/b_menu/shingi/046_index/kaisai/jsa_00002.html",
@@ -27908,6 +27965,16 @@
         {
           "name": "【資料3】令和8年度介護従事者処遇状況等調査結果のポイント(案)[523KB]",
           "url": "https://www.mhlw.go.jp/content/12300000/001771553.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.mhlw.go.jp/stf/newpage_77910.html",
+          "type": "HTML"
+        },
+        {
+          "name": "第45回 2026年11月16日 (令和8年11月16日) 介護事業経営調査委員会 1.令和8年度介護事業経営実態調査の結果について 2.令和8年度介護従事者処遇状況等調査の結果について 3.その他 議事録 NEW 12月11日",
+          "url": "https://www.mhlw.go.jp/stf/newpage_77357.html",
+          "type": "HTML"
         }
       ]
     },
@@ -30221,7 +30288,6 @@
       "name": "令和8年度第5回就職・採用活動日程に関する関係省庁連絡会議 幹事会",
       "date": "2026/11/05",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/shushoku_katsudou/kanji_dai16/gijishidai.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "就職・採用活動ガイドライン(案)",
@@ -32383,7 +32449,7 @@
       "name": "第1回 2028年漁業センサス研究会",
       "date": "2026/10/27",
       "round": 1,
-      "officialUrl": "https://www.maff.go.jp/j/study/2028gyocen_/1/index.html",
+      "officialUrl": "https://www.maff.go.jp/j/study/2028gyocen_/index.html",
       "materials": [
         {
           "name": "委員会名簿(PDF : 177KB)",
@@ -32698,6 +32764,28 @@
         {
           "name": "議事要旨",
           "url": "https://www.cas.go.jp/jp/seisaku/intelligent_features_kyoka/dai2/gijiyoshi.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cas-kaiyou-20261026-087",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第87回)",
+      "date": "2026/10/26",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai87/87index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第4期海洋基本計画の進捗状況について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai87/87shiryou_1.pdf"
+        },
+        {
+          "name": "第4期海洋基本計画(概要)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai87/87sankou_1.pdf"
+        },
+        {
+          "name": "第4期海洋基本計画に基づく工程表(令和7年度)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai87/87sankou_2.pdf"
         }
       ]
     },
@@ -59830,7 +59918,6 @@
       "name": "第42回 医療用医薬品の流通の改善に関する懇談会",
       "date": "2026/07/23",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_74838.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -82785,6 +82872,44 @@
       ]
     },
     {
+      "id": "cas-kaiyou-20260601-085",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第85回) (2026年)",
+      "date": "2026/06/01",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第4期海洋基本計画に基づく工程表(令和7年度)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_1.pdf"
+        },
+        {
+          "name": "AUV戦略のフォローアップ",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_2-1.pdf"
+        },
+        {
+          "name": "海洋ロボティクスの社会実装に向けた国際動向",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_2-2.pdf"
+        },
+        {
+          "name": "MDA構想のフォローアップ",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_3-1.pdf"
+        },
+        {
+          "name": "「総合的な海洋の安全保障」における新技術を活用した取組",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_3-2.pdf"
+        },
+        {
+          "name": "海上保安庁における新技術を活用した取組",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_3-3.pdf"
+        },
+        {
+          "name": "海洋状況把握(MDA)に関する文部科学省の取組について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai85/85shiryou_3-4.pdf"
+        }
+      ]
+    },
+    {
       "id": "cas-katsuryoku_kojyo-20260601-w05",
       "councilId": "cas-katsuryoku_kojyo",
       "name": "第5回 中堅企業等賃上げワーキンググループ",
@@ -96898,6 +97023,24 @@
         {
           "name": "議事要旨",
           "url": "https://www.cas.go.jp/jp/seisaku/chyutoujyousei/dai3/gijiyoushi.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cas-kaiyou-20260410-084",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第84回) (2026年)",
+      "date": "2026/04/10",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai84/84index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "国際シンポジウム「新時代北極と日本の進路」",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai84/84shiryou_1.pdf"
+        },
+        {
+          "name": "海洋新技術に関するスタディグループ(SG)報告書",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai84/84shiryou_2.pdf"
         }
       ]
     },
@@ -122618,6 +122761,52 @@
       ]
     },
     {
+      "id": "cas-kaiyou-20260206-083",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第83回)",
+      "date": "2026/02/06",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "SIP 海洋プログラムの進捗について~日本のレアアース資源確保への挑戦~",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_1-1.pdf"
+        },
+        {
+          "name": "重要ミッション「特定離島である南鳥島とその周辺海域の開発の推進」について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_1-2.pdf"
+        },
+        {
+          "name": "重要ミッション「管轄海域の保全のための国境離島の状況把握」取組状況",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_2.pdf"
+        },
+        {
+          "name": "重要ミッションの実施状況の検証II(洋上風力)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_3-1.pdf"
+        },
+        {
+          "name": "最近の洋上風力の動向",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_3-2.pdf"
+        },
+        {
+          "name": "令和8年度海洋関連予算政府予算案",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_4.pdf"
+        },
+        {
+          "name": "海洋ワーキンググループの開催について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_5-1.pdf"
+        },
+        {
+          "name": "第1回日本成長戦略会議海洋ワーキンググループ議事次第",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_5-2.pdf"
+        },
+        {
+          "name": "日本成長戦略 造船WGおよび港湾ロジスティクスWGについて",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai83/83shiryou_6.pdf"
+        }
+      ]
+    },
+    {
       "id": "jcrc-587-20260206-146",
       "councilId": "jcrc-587",
       "name": "第146回 カジノ管理委員会",
@@ -138956,7 +139145,6 @@
       "name": "第41回 医療用医薬品の流通の改善に関する懇談会",
       "date": "2025/12/15",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_67111.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -139415,6 +139603,44 @@
         {
           "name": "議事録",
           "url": "https://www.cao.go.jp/consumer/content/011_251212_gijiroku.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cas-kaiyou-20251212-082",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第82回)",
+      "date": "2025/12/12",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "重要ミッション「自律型無人探査機(AUV)の開発・利用の推進」取組状況",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_1-1.pdf"
+        },
+        {
+          "name": "AUV戦略の推進に関連する国土交通省の取組",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_1-2.pdf"
+        },
+        {
+          "name": "重要ミッション「海洋状況把握(MDA)及び情報の利活用の推進」取組状況",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_2.pdf"
+        },
+        {
+          "name": "「我が国の北極政策」の改訂と海洋開発等重点戦略工程表(北極関連)の改訂について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_3-1.pdf"
+        },
+        {
+          "name": "令和6年度北極政策に関する調査事業(報告)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_3-2.pdf"
+        },
+        {
+          "name": "大阪・関西万博における北極政策の発信(報告)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_3-3.pdf"
+        },
+        {
+          "name": "北極域における研究開発について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai82/82shiryou_3-4.pdf"
         }
       ]
     },
@@ -151157,6 +151383,52 @@
       ]
     },
     {
+      "id": "cas-kaiyou-20251107-081",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第81回)",
+      "date": "2025/11/07",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "海運業、造船・舶用工業における人材確保・育成について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_1.pdf"
+        },
+        {
+          "name": "漁業の人材育成に関する水産庁の取組",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_2.pdf"
+        },
+        {
+          "name": "海洋教育に関する取組について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_3.pdf"
+        },
+        {
+          "name": "海上保安庁における人員確保・人材育成の取組",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_4.pdf"
+        },
+        {
+          "name": "海洋安全保障に係る防衛省の取り組み(国際連携・海洋人材育成を中心に)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_5.pdf"
+        },
+        {
+          "name": "民間(日本財団)における海洋教育・人材育成の取り組みについて",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_6.pdf"
+        },
+        {
+          "name": "海の辞典チラシ",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_7.pdf"
+        },
+        {
+          "name": "第10回海洋産業プラットフォーム会合次第",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_8.pdf"
+        },
+        {
+          "name": "造船を巡る現状",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai81/81shiryou_9.pdf"
+        }
+      ]
+    },
+    {
       "id": "cas-keizai_anzen_kentou-20251107-008",
       "councilId": "cas-keizai_anzen_kentou",
       "name": "第8回 経済安全保障重点課題検討会議",
@@ -152083,7 +152355,6 @@
       "name": "第40回 医療用医薬品の流通の改善に関する懇談会",
       "date": "2025/11/05",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_65611.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -165509,6 +165780,64 @@
         {
           "name": "議事概要",
           "url": "https://www8.cao.go.jp/cstp/ai/ai_hq/1kai/gijigaiyo.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cas-kaiyou-20250912-080",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第80回)",
+      "date": "2025/09/12",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "参与会議の当面の進め方について(案)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_1.pdf"
+        },
+        {
+          "name": "令和8年度概算要求について<海洋開発等重点戦略関連>",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_2_1.pdf"
+        },
+        {
+          "name": "令和8年度概算要求について<有人国境離島政策関連>",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_2_2.pdf"
+        },
+        {
+          "name": "経済財政運営と改革の基本方針2025(抄)及び新しい資本主義の グランドデザイン及び実行計画2025年改訂版抄抄)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_2_3.pdf"
+        },
+        {
+          "name": "JAMSTECが担う海洋観測・研究について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_3_1.pdf"
+        },
+        {
+          "name": "海洋エネルギー・鉱物資源開発の状況と今後の見通し",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_3_2.pdf"
+        },
+        {
+          "name": "海の日記念行事2025について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_4_1.pdf"
+        },
+        {
+          "name": "「海の日記念行事2025」秋篠宮皇嗣殿下",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_4_2.pdf"
+        },
+        {
+          "name": "「海の日」を迎えるにあたっての内閣総理大臣ビデオメッセージ",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_4_3.pdf"
+        },
+        {
+          "name": "第18回海洋立国推進功労者表彰について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_4_4.pdf"
+        },
+        {
+          "name": "日本財団 無人運航船プロジェクト MEGURI2040",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_5.pdf"
+        },
+        {
+          "name": "第3回国連海洋会議における我が国の対応",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai80/80shiryou_6.pdf"
         }
       ]
     },
@@ -181554,6 +181883,36 @@
       ]
     },
     {
+      "id": "cas-kaiyou-20250627-079",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第79回)",
+      "date": "2025/06/27",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai79/79index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第4期海洋基本計画に基づく工程表(素案)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai79/79shiryou_1.pdf"
+        },
+        {
+          "name": "第23回総合海洋政策本部会合の開催について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai79/79shiryou_2.pdf"
+        },
+        {
+          "name": "低潮線保全基本計画に基づき令和6年度に実施した主な取組について",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai79/79shiryou_3.pdf"
+        },
+        {
+          "name": "世界海洋サミット/ワールドオーシャンサミット2025結果概要",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai79/79shiryou_4.pdf"
+        },
+        {
+          "name": "関係府省庁の取組状況I(新燃料船、自動運航船等)",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai79/79shiryou_5.pdf"
+        }
+      ]
+    },
+    {
       "id": "cas-mizu_junkan_yuushikisha-20250627-016",
       "councilId": "cas-mizu_junkan_yuushikisha",
       "name": "第16回 水循環施策の推進に関する有識者会議",
@@ -183985,7 +184344,6 @@
       "name": "第39回 医療用医薬品の流通の改善に関する懇談会",
       "date": "2025/06/20",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_58986.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事録",
@@ -200054,6 +200412,16 @@
         {
           "name": "こども・高齢化",
           "url": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/material/zaiseia20240416/01.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/soukai/proceedings/proceedings/r070409.html",
+          "type": "HTML"
+        },
+        {
+          "name": "平成31年4月4日(木) ・うえの副大臣挨拶 ・委員紹介及び会長の互選 ・会長挨拶、会長代理の指名 ・ 提出資料",
+          "url": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/proceedings/20240416zaiseia.html",
+          "type": "HTML"
         }
       ]
     },
@@ -205873,6 +206241,20 @@
       ]
     },
     {
+      "id": "cas-kaiyou-20250317-078",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第78回)",
+      "date": "2025/03/17",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai78/78index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "資料1 : 海洋開発等重点戦略のフォローアップ [",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai78/78shiryou1.pdf"
+        }
+      ]
+    },
+    {
       "id": "cas-titeki_tousi_kentokai-20250317-024",
       "councilId": "cas-titeki_tousi_kentokai",
       "name": "第24回 知財投資・活用戦略の有効な開示及びガバナンスに関する検討会",
@@ -210491,6 +210873,32 @@
       "date": "2025/03/02",
       "officialUrl": "https://warp.ndl.go.jp/web/20250302103241/https://www.maff.go.jp/j/council/05.html",
       "materials": []
+    },
+    {
+      "id": "cas-kaiyou-20250228-077",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第77回)",
+      "date": "2025/02/28",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai77/77index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "資料1-1 : 重要ミッション「管轄海域の保全のための国境離島の状況把握」取組状況 [",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai77/77shiryou1.pdf"
+        },
+        {
+          "name": "資料2-1 : 洋上風力発電に関する諸施策の実施状況 [",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai77/77shiryou2_1.pdf"
+        },
+        {
+          "name": "資料2-2 : 風力発電事業サプライチェーンに関する課題と提言「活動開始について」 [",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai77/77shiryou2_2.pdf"
+        },
+        {
+          "name": "資料2-3 : 2050年カーボンニュートラルに向けた洋上風力発電人材育成の取り組みについて [",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai77/77shiryou2_3.pdf"
+        }
+      ]
     },
     {
       "id": "cfa-jidou_fukushi-20250228-005",
@@ -221553,6 +221961,36 @@
       ]
     },
     {
+      "id": "cas-kaiyou-20250127-076",
+      "councilId": "cas-kaiyou",
+      "name": "総合海洋政策本部参与会議(第76回)",
+      "date": "2025/01/27",
+      "officialUrl": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai76/76index.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "資料1-1 : 特定離島である南鳥島とその周辺海域の開発の推進について[",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai76/76shiryou1_1.pdf"
+        },
+        {
+          "name": "資料1-2 : SIP 第3期海洋安全保障プラットフォームの構築 概要と進捗状況、来年度計画[",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai76/76shiryou1_2.pdf"
+        },
+        {
+          "name": "資料2-1 : 重要ミッション「北極政策における国際連携の推進等」取組状況[",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai76/76shiryou2_1.pdf"
+        },
+        {
+          "name": "資料2-2 : 北極域における研究開発について[",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai76/76shiryou2_2.pdf"
+        },
+        {
+          "name": "資料3 : 海洋開発等重点戦略令和7年度予算案等(報告)[",
+          "url": "https://www.cas.go.jp/jp/seisakukaigi/kaiyou/sanyo/dai76/76shiryou3.pdf"
+        }
+      ]
+    },
+    {
       "id": "cas-kokunai_toushi_forum-20250127-006",
       "councilId": "cas-kokunai_toushi_forum",
       "name": "第6回 国内投資拡大のための官民連携フォーラム",
@@ -228790,486 +229228,6 @@
           "url": "https://www.mhlw.go.jp/stf/newpage_52523.html"
         }
       ]
-    },
-    {
-      "id": "anre-1759-20241218-011",
-      "councilId": "anre-1759",
-      "name": "令和6年度 第11回 次世代の分散型電力システムに関する検討会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/011.html",
-      "materials": [
-        {
-          "name": "資料1 議事次第",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_01_00.pdf"
-        },
-        {
-          "name": "資料2 委員等名簿",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_02_00.pdf"
-        },
-        {
-          "name": "資料3 前回までの議論の振り返りと本日の議題のポイントについて(事務局提出資料)",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_03_00.pdf"
-        },
-        {
-          "name": "資料4 エネルギー・リソース・アグリゲーション・ビジネスに関するサイバーセキュリティガイドラインVer3.0(案)の改定内容について(野村総合研究所提出資料)",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_04_00.pdf"
-        },
-        {
-          "name": "資料5 低圧ベースラインに関する調査・検討 低圧ベースライン決定および ERAB ガイドラインへの記載に向けた進め方(野村総合研究所提出資料)",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_05_00.pdf"
-        },
-        {
-          "name": "参考資料1 森川委員提出資料",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_s01_00.pdf"
-        },
-        {
-          "name": "参考資料2 エネルギー・リソース・アグリゲーション・ビジネスに関するサイバーセキュリティガイドライン Ver3.0(案)",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_s02_00.pdf"
-        },
-        {
-          "name": "議事要旨",
-          "url": "https://www.meti.go.jp/shingikai/energy_environment/jisedai_bunsan/pdf/011_gijiyoshi.pdf"
-        }
-      ]
-    },
-    {
-      "id": "fsa-naibu_kansa_koudoka-20241218-s05",
-      "councilId": "fsa-naibu_kansa_koudoka",
-      "name": "「金融機関の内部監査の高度化に向けた モニタリングレポート(2024)」の公表について",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.fsa.go.jp/news/r6/ia/20240910.html",
-      "materials": [
-        {
-          "name": "金融機関の内部監査の高度化に向けたモニタリングレポート(2024)",
-          "url": "https://www.fsa.go.jp/news/r6/ia/20240910.pdf"
-        },
-        {
-          "name": "Monitoring Report for Improving Internal Audits of Financial Institutions (2024)",
-          "url": "https://www.fsa.go.jp/en/news/2024/20241218/ia/20241218.pdf"
-        }
-      ]
-    },
-    {
-      "id": "fsc-hisiryou-20241218-203",
-      "councilId": "fsc-hisiryou",
-      "name": "第203回肥料・飼料等専門調査会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20241218ff1",
-      "materials": [
-        {
-          "name": "議事次第",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=010"
-        },
-        {
-          "name": "専門委員名簿",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=020"
-        },
-        {
-          "name": "資料1:意見聴取要請(令和6年12月18日現在)",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=110"
-        },
-        {
-          "name": "資料2:(案)食品安全委員会が既に食品健康影響評価の結果を有している抗菌性物質である動物用医薬品及び飼料添加物について、食品安全基本法第24条の規定に基づき意見を求められた場合の微生物学的ADIに係る食品健康影響評価の取扱いについて",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=120"
-        },
-        {
-          "name": "参考資料1:食品安全基本法第24条の規定に基づき意見を求められた場合の取扱いについて(平成21年10月8日食品安全委員会決定[PDF:1,006KB]",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=210"
-        },
-        {
-          "name": "参考資料2:「暫定基準が設定された農薬等の食品健康影響評価の実施手順」に基づく報告について(サルファ剤)",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=220"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=510"
-        },
-        {
-          "name": "議事概要",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff1&fileId=610"
-        }
-      ]
-    },
-    {
-      "id": "fsc-hisiryou-20241218-204",
-      "councilId": "fsc-hisiryou",
-      "name": "第204回肥料・飼料等専門調査会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20241218ff2",
-      "materials": [
-        {
-          "name": "議事次第",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff2&fileId=010"
-        },
-        {
-          "name": "専門委員名簿",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff2&fileId=020"
-        },
-        {
-          "name": "資料1:意見聴取要請(令和6年12月18日現在)",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff2&fileId=110"
-        },
-        {
-          "name": "参考資料1:添加物評価書「L-システイン塩酸塩」",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff2&fileId=210"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff2&fileId=510"
-        },
-        {
-          "name": "議事概要",
-          "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20241218ff2&fileId=610"
-        }
-      ]
-    },
-    {
-      "id": "maff-659-20241218-s01",
-      "councilId": "maff-659",
-      "name": "2024/12/18 企画部会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/241218.html",
-      "materials": [
-        {
-          "name": "議事次第",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-14.pdf"
-        },
-        {
-          "name": "【資料1】食料・農業・農村政策審議会企画部会委員名簿",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-2.pdf"
-        },
-        {
-          "name": "【資料2】基本計画の策定に向けた検討の視点(これまでの議論を踏まえた検討の視点の整理)",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-8.pdf"
-        },
-        {
-          "name": "【参考資料1】我が国の食料安全保障をめぐる情勢",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-3.pdf"
-        },
-        {
-          "name": "【参考資料2】食料・農業・農村基本法 改正のポイント",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-4.pdf"
-        },
-        {
-          "name": "その1",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-5.pdf"
-        },
-        {
-          "name": "その2",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-6.pdf"
-        },
-        {
-          "name": "【参考資料3】食料・農業・農村基本法",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-7.pdf"
-        },
-        {
-          "name": "稲垣委員 提出資料",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-9.pdf"
-        },
-        {
-          "name": "高槻委員 提出資料",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-15.pdf"
-        },
-        {
-          "name": "林委員 提出資料",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-13.pdf"
-        },
-        {
-          "name": "赤松委員 意見",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-10.pdf"
-        },
-        {
-          "name": "磯崎委員 意見",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/241218-16.pdf"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/index-80.pdf"
-        },
-        {
-          "name": "議事概要",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/attach/pdf/index-78.pdf"
-        },
-        {
-          "name": "第115回 (令和6年12月18日) 議事録 議事概要",
-          "url": "https://www.maff.go.jp/j/council/seisaku/kikaku/bukai/241218.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "meti-sankoshin_sangyo_gijutsu_resource_circulation-20241218-010",
-      "councilId": "meti-sankoshin_sangyo_gijutsu_resource_circulation",
-      "name": "第10回 産業構造審議会 イノベーション・環境分科会 資源循環経済小委員会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/010.html",
-      "materials": [
-        {
-          "name": "資料1 議事次第(PDF形式:73KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_01_00.pdf"
-        },
-        {
-          "name": "資料2 委員名簿(PDF形式:110KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_02_00.pdf"
-        },
-        {
-          "name": "資料3 成長志向型の資源自律経済戦略の実現に向けた制度見直しに関する取りまとめ(案)(PDF形式:3,485KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_03_00.pdf"
-        },
-        {
-          "name": "資料4 今後の制度的対応の方向性(PDF形式:137KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_04_00.pdf"
-        },
-        {
-          "name": "参考資料1 成長志向型の資源自律経済戦略の実現に向けた制度見直しに関する中間とりまとめ(案)に関する意見公募手続の結果について(PDF形式:283KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_s01_00.pdf"
-        },
-        {
-          "name": "参考資料2 小型リチウム蓄電池使用製品の自主回収・再資源化の促進について(PDF形式:240KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_s02_00.pdf"
-        },
-        {
-          "name": "議事録(PDF形式:339KB)",
-          "url": "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/pdf/010_gijiroku.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-1014-20241218-231",
-      "councilId": "mhlw-1014",
-      "name": "第231回 中央社会保険医療協議会薬価専門部会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_47090.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/stf/newpage_49346.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-1021-20241218-061",
-      "councilId": "mhlw-1021",
-      "name": "第61回 中央社会保険医療協議会調査実施小委員会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_49332.html",
-      "materials": [
-        {
-          "name": "議事次第[PDF形式:43KB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357368.pdf"
-        },
-        {
-          "name": "実-1-1第25回医療経済実態調査(医療機関等調査)要綱(案)[PDF形式:175KB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357369.pdf"
-        },
-        {
-          "name": "実-1-2第25回医療経済実態調査(医療機関等調査)調査票(案)[PDF形式:2.0MB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357370.pdf"
-        },
-        {
-          "name": "実-1-3第25回医療経済実態調査(医療機関等調査)記入要領(案)[PDF形式:2.2MB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357371.pdf"
-        },
-        {
-          "name": "実-1-4調査客体あて協力のお願い(案)[PDF形式:252KB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357372.pdf"
-        },
-        {
-          "name": "実-1-5第25回医療経済実態調査(医療機関等調査)の実施案[PDF形式:170KB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357373.pdf"
-        },
-        {
-          "name": "実-1-6医療経済実態調査(医療機関等調査)における調査項目の変更点[PDF形式:468KB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357374.pdf"
-        },
-        {
-          "name": "実-2第25回 医療経済実態調査(保険者調査) 要綱(案)[PDF形式:118KB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357375.pdf"
-        },
-        {
-          "name": "会議資料全体版[PDF形式:4.7MB]",
-          "url": "https://www.mhlw.go.jp/content/10808000/001357376.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-784-20241218-002",
-      "councilId": "mhlw-784",
-      "name": "第2回 匿名小児慢性特定疾病関連情報の提供に関する専門委員会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kenkou_128641_00009.html",
-      "materials": [
-        {
-          "name": "議事概要",
-          "url": "https://www.mhlw.go.jp/content/001566354.pdf"
-        },
-        {
-          "name": "データ提供者一覧",
-          "url": "https://www.mhlw.go.jp/content/001566360.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-785-20241218-114",
-      "councilId": "mhlw-785",
-      "name": "第114回 医療部会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_47469.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/stf/shingi2/0000212218_00075.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-816-20241218-065",
-      "councilId": "mhlw-816",
-      "name": "第65回 予防接種・ワクチン分科会 予防接種基本方針部会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_47466.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/stf/newpage_48513.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-875-20241218-002",
-      "councilId": "mhlw-875",
-      "name": "第2回 匿名指定難病関連情報の提供に関する専門委員会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/shingi/other-kenkou_128641_00008.html",
-      "materials": [
-        {
-          "name": "議事概要",
-          "url": "https://www.mhlw.go.jp/content/001566325.pdf"
-        },
-        {
-          "name": "データ提供者一覧",
-          "url": "https://www.mhlw.go.jp/content/001566326.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mhlw-tokumei_iryou_kaigo-20241218-019",
-      "councilId": "mhlw-tokumei_iryou_kaigo",
-      "name": "第19回 匿名医療・介護情報等の提供に関する委員会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mhlw.go.jp/stf/shingi2/0000198094_00087.html",
-      "materials": [
-        {
-          "name": "議事録",
-          "url": "https://www.mhlw.go.jp/stf/index_00084.html",
-          "type": "HTML"
-        }
-      ]
-    },
-    {
-      "id": "mic-housou_gyomu_iinkai-20241218-055",
-      "councilId": "mic-housou_gyomu_iinkai",
-      "name": "情報通信審議会 情報通信技術分科会 ITU部会 放送業務委員会（第55回）配布資料（2024年12月18日開催）",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/docs_Broadcast/02ryutsu08_04000575.html",
-      "materials": [
-        {
-          "name": "資料 放-55-1 放送業務委員会(第54回)議事概要(案)",
-          "url": "https://www.soumu.go.jp/main_content/000983526.pdf"
-        },
-        {
-          "name": "資料 放-55-2 WP6A会合報告書(概要版)",
-          "url": "https://www.soumu.go.jp/main_content/000983530.pdf"
-        },
-        {
-          "name": "資料 放-55-3 WP6B会合報告書(概要版)",
-          "url": "https://www.soumu.go.jp/main_content/000983531.pdf"
-        },
-        {
-          "name": "資料 放-55-4 WP6C会合報告書(概要版)",
-          "url": "https://www.soumu.go.jp/main_content/000983532.pdf"
-        },
-        {
-          "name": "資料 放-55-5 SG6会合報告書(概要版)",
-          "url": "https://www.soumu.go.jp/main_content/000983533.pdf"
-        },
-        {
-          "name": "資料 放-55-8 今後の検討スケジュール(案)",
-          "url": "https://www.soumu.go.jp/main_content/000983529.pdf"
-        },
-        {
-          "name": "資料 放-55-9(参考資料)放送業務委員会構成員名簿",
-          "url": "https://www.soumu.go.jp/main_content/000983528.pdf"
-        }
-      ]
-    },
-    {
-      "id": "mod-cho_shin-20241218-191",
-      "councilId": "mod-cho_shin",
-      "name": "第191回 防衛調達審議会",
-      "date": "2024/12/18",
-      "officialUrl": "https://www.mod.go.jp/j/policy/agenda/meeting/cho-shin/index.html",
-      "summary": "第191回 防衛調達審議会の開催。主要議題の推進状況及び今後の対応方針について審議が行われた。",
-      "tags": [
-        "防衛調達審議",
-        "MOD",
-        "第191回"
-      ],
-      "materials": [
-        {
-          "name": "第191回防衛調達審議会議事要旨 (PDF)",
-          "url": "https://www.mod.go.jp/j/policy/agenda/meeting/cho-shin/giji/pdf/191.pdf"
-        }
-      ]
-    },
-    {
-      "id": "nta-seibi-20241218-005",
-      "councilId": "nta-seibi",
-      "name": "第5回 国税庁保有行政記録情報の整備に関する有識者検討会",
-      "date": "2024/12/18",
-      "round": 5,
-      "officialUrl": "https://www.nta.go.jp/about/council/seibi/20241218/shiryo.htm",
-      "materials": [
-        {
-          "name": "第5回 議事要旨",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218gijiyoushi.pdf"
-        },
-        {
-          "name": "第5回 議事次第",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218gijishidai.pdf"
-        },
-        {
-          "name": "第5回国税庁保有行政記録情報の整備に関する有識者検討会資料",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shiryou01.pdf"
-        },
-        {
-          "name": "研究用匿名データの利用に係るガイドライン(案)",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shiryou02.pdf"
-        },
-        {
-          "name": "研究用匿名データの利用規約(案)",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shiryou03.pdf"
-        },
-        {
-          "name": "各種様式(案)",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shiryou04.pdf"
-        },
-        {
-          "name": "申告情報の匿名データに係る利用の手引き(案)",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shiryou05.pdf"
-        },
-        {
-          "name": "申告書との対応番号(案)",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shiryou08.pdf"
-        },
-        {
-          "name": "第5回 出席委員",
-          "url": "https://www.nta.go.jp/about/council/seibi/20241218/pdf/20241218shussekiiin.pdf"
-        }
-      ]
     }
   ],
   "categories": {
@@ -229301,13 +229259,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2026/12/18 22:17",
+  "lastCrawlTime": "2026/12/19 08:48",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 25986,
-  "totalMaterialsCount": 165362
+  "totalMeetingsCount": 26047,
+  "totalMaterialsCount": 165798
 }
