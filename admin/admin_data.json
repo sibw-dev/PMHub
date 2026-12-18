@@ -1,5 +1,5 @@
 {
-  "lastCrawlTime": "2026/12/18 22:17",
+  "lastCrawlTime": "2026/12/19 08:48",
   "scrapingRuleTemplates": {
     "tpl-general-round-subpage": {
       "subpage_discovery_pattern": "(?:dai\\d+|\\d+kai|kaisai|gijisidai|gijiroku|haifu|session|meeting|\\b\\d{3,4}\\.html|\\d{2,3}/(?:index\\.html)?)",
@@ -3889,8 +3889,12 @@
       "manualLock": true
     },
     "jsa-046_index": {
-      "template": "tpl-ministry-hybrid-kaisai",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "https://www\\.mext\\.go\\.jp/sports/b_menu/shingi/046_index/(?:kaisai/)?jsa_\\d+\\.html",
+      "exclude_url_patterns": [
+        "giji_list/index\\.htm"
+      ]
     },
     "jsa-2227": {
       "template": "tpl-parent-table-direct",
@@ -7579,9 +7583,8 @@
       "manualLock": true
     },
     "mof-2717": {
-      "template": "tpl-general-round-subpage",
-      "manualLock": true,
-      "subpage_discovery_pattern": "[^\\\"']*(?:proceedings|material|report)/(?:zaitoa?\\w+|zaiseia?\\w+|20\\d{6})[^\\\"']*(?<!index\\.html)$"
+      "template": "tpl-parent-table-direct",
+      "manualLock": true
     },
     "mof-2719": {
       "template": "tpl-mof-proceedings-subpage",
@@ -9102,14 +9105,14 @@
       "manualLockActive": true
     },
     "anre-1746": {
-      "lastAttempt": "2026-12-18 21:44:10",
+      "lastAttempt": "2026-12-19 08:47:33",
       "result": "failed",
       "resultReason": "WAF 202 Challenge: https://www.meti.go.jp/shingikai/energy_environment/plastic_bottle/index.html",
       "extractionMethod": "none",
       "materialsCount": 0,
       "datesCount": 0,
       "failureReason": "WAF 202 Challenge: https://www.meti.go.jp/shingikai/energy_environment/plastic_bottle/index.html",
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "manualLockActive": false
     },
     "anre-1747": {
@@ -9608,7 +9611,7 @@
       "manualLockActive": false
     },
     "anre-souene_kihon_seisaku": {
-      "lastAttempt": "2026-12-18 21:45:00",
+      "lastAttempt": "2026-12-19 08:47:48",
       "result": "success",
       "resultReason": "開催回 2 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -11060,14 +11063,14 @@
       "manualLockActive": true
     },
     "cas-320": {
-      "lastAttempt": "2026-12-18 21:50:13",
-      "result": "failed",
-      "resultReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "extractionMethod": "none",
+      "lastAttempt": "2026-12-19 08:43:34",
+      "result": "partial",
+      "resultReason": "開催日のみ検出（資料0件: 平成25年12月4日）",
+      "extractionMethod": "rule",
       "materialsCount": 0,
-      "datesCount": 0,
-      "failureReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "consecutiveFailures": 19,
+      "datesCount": 5,
+      "failureReason": "",
+      "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "cas-321": {
@@ -12567,14 +12570,14 @@
       "manualLockActive": false
     },
     "cas-kaiyou": {
-      "lastAttempt": "2026-12-18 22:01:45",
-      "result": "failed",
-      "resultReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "extractionMethod": "none",
-      "materialsCount": 0,
-      "datesCount": 0,
-      "failureReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "consecutiveFailures": 13,
+      "lastAttempt": "2026-12-19 08:45:03",
+      "result": "success",
+      "resultReason": "開催回 155 件を検出（資料・日付完備）",
+      "extractionMethod": "rule",
+      "materialsCount": 566,
+      "datesCount": 5,
+      "failureReason": "",
+      "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "cas-kankeikakuryokaigi": {
@@ -14074,14 +14077,14 @@
       "manualLockActive": true
     },
     "cfa-kagaku_gijutsu_art": {
-      "lastAttempt": "2026-12-18 00:08:04",
+      "lastAttempt": "2026-12-19 08:43:35",
       "result": "failed",
       "resultReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
       "extractionMethod": "none",
       "materialsCount": 0,
       "datesCount": 0,
       "failureReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "manualLockActive": true
     },
     "cfa-kihon_seisaku": {
@@ -17924,15 +17927,15 @@
       "manualLockActive": true
     },
     "jsa-046_index": {
-      "lastAttempt": "2026-12-18 21:44:22",
+      "lastAttempt": "2026-12-19 08:43:36",
       "result": "success",
       "resultReason": "開催回 2 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 5,
+      "materialsCount": 4,
       "datesCount": 2,
       "failureReason": "",
       "consecutiveFailures": 0,
-      "manualLockActive": false
+      "manualLockActive": true
     },
     "jsa-2227": {
       "lastAttempt": "2026-12-05 22:36:17",
@@ -18991,14 +18994,14 @@
       "manualLockActive": false
     },
     "meti-1664": {
-      "lastAttempt": "2026-12-06 18:05:55",
+      "lastAttempt": "2026-12-19 08:48:08",
       "result": "failed",
       "resultReason": "WAF 202 Challenge: https://www.meti.go.jp/shingikai/energy_environment/perovskite_solar_cell/index.html",
       "extractionMethod": "none",
       "materialsCount": 0,
       "datesCount": 0,
       "failureReason": "WAF 202 Challenge: https://www.meti.go.jp/shingikai/energy_environment/perovskite_solar_cell/index.html",
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "manualLockActive": true
     },
     "meti-1666": {
@@ -19277,7 +19280,7 @@
       "manualLockActive": true
     },
     "meti-denryoku_gas_kanshi": {
-      "lastAttempt": "2026-12-18 21:45:12",
+      "lastAttempt": "2026-12-19 08:48:21",
       "result": "success",
       "resultReason": "開催回 28 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -19365,11 +19368,11 @@
       "manualLockActive": true
     },
     "meti-sankoshin_chiteki_zaisan": {
-      "lastAttempt": "2026-12-18 21:45:01",
+      "lastAttempt": "2026-12-19 08:48:23",
       "result": "success",
-      "resultReason": "開催回 42 件を検出（資料・日付完備）",
+      "resultReason": "開催回 40 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 126,
+      "materialsCount": 113,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -24249,14 +24252,14 @@
       "manualLockActive": true
     },
     "mhlw-shakai_hosho_kaigo_kyuufu": {
-      "lastAttempt": "2026-12-18 22:01:15",
-      "result": "failed",
-      "resultReason": "HTTP 404 (S3 403 Not Found): https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126698_00022.html",
-      "extractionMethod": "none",
-      "materialsCount": 0,
-      "datesCount": 0,
-      "failureReason": "HTTP 404 (S3 403 Not Found): https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126698_00022.html",
-      "consecutiveFailures": 5,
+      "lastAttempt": "2026-12-19 08:43:43",
+      "result": "success",
+      "resultReason": "開催回 29 件を検出（資料・日付完備）",
+      "extractionMethod": "rule",
+      "materialsCount": 84,
+      "datesCount": 5,
+      "failureReason": "",
+      "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "mhlw-shakai_hosho_nenkin": {
@@ -27296,15 +27299,15 @@
       "manualLockActive": false
     },
     "mof-2717": {
-      "lastAttempt": "2026-12-18 21:51:27",
-      "result": "failed",
-      "resultReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "extractionMethod": "none",
-      "materialsCount": 0,
-      "datesCount": 0,
-      "failureReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "consecutiveFailures": 14,
-      "manualLockActive": false
+      "lastAttempt": "2026-12-19 08:43:53",
+      "result": "success",
+      "resultReason": "開催回 9 件を検出（資料・日付完備）",
+      "extractionMethod": "rule",
+      "materialsCount": 35,
+      "datesCount": 5,
+      "failureReason": "",
+      "consecutiveFailures": 0,
+      "manualLockActive": true
     },
     "mof-2719": {
       "lastAttempt": "2026-12-05 22:38:09",
@@ -28946,25 +28949,25 @@
       "manualLockActive": false
     },
     "smea-1306": {
-      "lastAttempt": "2026-12-18 21:44:41",
+      "lastAttempt": "2026-12-19 08:47:05",
       "result": "success",
       "resultReason": "開催回 2 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 75,
+      "materialsCount": 70,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
     },
     "smea-1307": {
-      "lastAttempt": "2026-12-18 21:45:55",
-      "result": "failed",
-      "resultReason": "WAF 202 Challenge: https://www.chusho.meti.go.jp/koukai/shingikai/kihonmondai/index2.html",
-      "extractionMethod": "none",
-      "materialsCount": 0,
-      "datesCount": 0,
-      "failureReason": "WAF 202 Challenge: https://www.chusho.meti.go.jp/koukai/shingikai/kihonmondai/index2.html",
-      "consecutiveFailures": 4,
+      "lastAttempt": "2026-12-19 08:47:18",
+      "result": "success",
+      "resultReason": "PDF配付資料 8 件・開催日 9 件を正常取得",
+      "extractionMethod": "rule",
+      "materialsCount": 8,
+      "datesCount": 5,
+      "failureReason": "",
+      "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "smea-1308": {
@@ -29150,7 +29153,7 @@
       "MAFF": "2026/12/18 00:10",
       "RINYA": "2026/12/18 00:10",
       "JFA": "2026/12/18 00:10",
-      "METI": "2026/12/18 00:10",
+      "METI": "2026/12/19 08:46",
       "MLIT": "2026/12/18 00:10",
       "MOE": "2026/12/18 00:10",
       "NRA": "2026/12/18 00:10",
@@ -29161,7 +29164,7 @@
       "JSA": "2026/12/18 00:10",
       "ACA": "2026/12/18 00:10",
       "ANRE": "2026/12/18 00:10",
-      "SMEA": "2026/12/18 00:10",
+      "SMEA": "2026/12/19 08:46",
       "NTA": "2026/12/18 00:10",
       "ATLA": "2026/12/18 00:10"
     },
@@ -35055,6 +35058,7 @@
       "jfa-suisan_maguro",
       "jfa-suisan_shouhi_kakudai",
       "jfa-umigyo_kyougikai",
+      "jsa-046_index",
       "jsa-622",
       "jsa-sports_guideline",
       "jsa-sports_kanran_houei",
@@ -35439,6 +35443,7 @@
       "mof-1153",
       "mof-1161",
       "mof-1164",
+      "mof-2717",
       "mof-2720",
       "mof-bop",
       "mof-cbdc_renraku_kaigi",
@@ -44988,6 +44993,7 @@
       "jfa-umigyo_kyougikai-20231213-001",
       "jfa-umigyo_kyougikai-20250203-002",
       "jfa-umigyo_kyougikai-20260122-003",
+      "jsa-046_index-20261118-001",
       "jsa-2227-20170118-001",
       "jsa-611-20150930-002",
       "jsa-616-20240823-001",
@@ -86174,6 +86180,10 @@
       "jfa-umigyo_kyougikai-20260122-003:https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/umigyo_kyougikai-24.pdf",
       "jfa-umigyo_kyougikai-20260122-003:https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/umigyo_kyougikai-25.pdf",
       "jfa-umigyo_kyougikai-20260122-003:https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/umigyo_kyougikai-26.pdf",
+      "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/b_menu/shingi/046_index/kaisai/jsa_00002.html",
+      "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000001.pdf",
+      "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000002.pdf",
+      "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000003.pdf",
       "maff-648-20260428-001:https://www.maff.go.jp/j/chikusan/kikaku/lin/l_tiku_manage/attach/pdf/index-5.pdf",
       "maff-654-20261008-008:https://www.maff.go.jp/j/council/kaihatu/08/attach/pdf/index-1.pdf",
       "maff-656-20160615-001:https://www.maff.go.jp/nval/syonin_sinsa/koenshiryo/R5_kanrishakoshu44_shoninshinsei.pdf",
@@ -115211,7 +115221,7 @@
       "discoveredAt": "2026/12/18 21:50"
     },
     "aca-kokugo_bunkakai-20260728-095": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:25"
+      "lastUpdatedFromCrawl": "2026/10/30 09:02"
     },
     "aca-kokugo_bunkakai-20261130-096": {
       "discoveredAt": "2026/11/28 01:29"
@@ -115939,9 +115949,6 @@
     },
     "cao-genshiryoku_ritchi-20040322-005": {
       "discoveredAt": "2026/11/03 09:40"
-    },
-    "cao-genshiryoku_ritchi-20260423-006": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:20"
     },
     "cao-genshiryoku_ritchi-20260513-007": {
       "discoveredAt": "2026/11/03 09:40"
@@ -116864,7 +116871,7 @@
     },
     "cao-zeicho_ebpm_senmonka-20261110-009": {
       "discoveredAt": "2026/11/07 07:21",
-      "lastUpdatedFromCrawl": "2026/12/12 09:24"
+      "lastUpdatedFromCrawl": "2026/11/08 20:12"
     },
     "cao-zeicho_life_senmonka-20261006-004": {
       "discoveredAt": "2026/10/08 18:59"
@@ -117543,9 +117550,6 @@
     "cas-atarashii_shihon_honbu-20251003-037": {
       "discoveredAt": "2026/09/19 18:27"
     },
-    "cas-ax_renraku_kaigi-20261021-001": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:30"
-    },
     "cas-ax_renraku_kaigi-20261204-002": {
       "discoveredAt": "2026/12/12 09:30"
     },
@@ -117998,8 +118002,7 @@
       "discoveredAt": "2026/10/08 19:23"
     },
     "cas-gx_senmonka_wg-20261109-019": {
-      "discoveredAt": "2026/11/13 23:18",
-      "lastUpdatedFromCrawl": "2026/12/18 21:59"
+      "discoveredAt": "2026/11/13 23:18"
     },
     "cas-gx_senmonka_wg-20261210-020": {
       "discoveredAt": "2026/12/12 09:35",
@@ -118065,9 +118068,6 @@
     },
     "cas-indexhtmlsuisin_kaigi_record-20261209-018": {
       "discoveredAt": "2026/12/12 09:36"
-    },
-    "cas-intelligent_features_kyoka-20260928-001": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:36"
     },
     "cas-intelligent_features_kyoka-20261026-002": {
       "discoveredAt": "2026/10/30 09:15"
@@ -118180,8 +118180,177 @@
     "cas-kaiyou-20160908-s04": {
       "discoveredAt": "2026/09/19 18:30"
     },
+    "cas-kaiyou-20170407-016": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20180201-038": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20180309-039": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20180322-040": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20180515-017": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20180516-041": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20180724-042": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20181009-043": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20181213-044": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20190410-045": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20190618-018": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20190619-046": {
+      "discoveredAt": "2026/12/19 08:45",
+      "lastUpdatedFromCrawl": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20190912-047": {
+      "discoveredAt": "2026/12/19 08:45",
+      "lastUpdatedFromCrawl": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20191219-048": {
+      "discoveredAt": "2026/12/19 08:45",
+      "lastUpdatedFromCrawl": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20200520-049": {
+      "discoveredAt": "2026/12/19 08:45",
+      "lastUpdatedFromCrawl": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20200709-050": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20200804-051": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20200914-052": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20201112-053": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20210126-054": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20210322-055": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20210413-056": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20210623-057": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20210802-058": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20210903-059": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20211105-060": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20211201-061": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20220202-062": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20220316-063": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20220420-064": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20220727-065": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20221207-066": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20221223-019": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20230301-067": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20230605-068": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20230803-069": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20231012-070": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20231207-071": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20231222-021": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20240325-072": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20240426-022": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20240527-073": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20240924-074": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20241028-075": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20250127-076": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20250228-077": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20250317-078": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20250627-079": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20250912-080": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20251107-081": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20251212-082": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20260206-083": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20260410-084": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
+    "cas-kaiyou-20260601-085": {
+      "discoveredAt": "2026/12/19 08:45"
+    },
     "cas-kaiyou-20260925-086": {
       "discoveredAt": "2026/09/30 08:29"
+    },
+    "cas-kaiyou-20261026-087": {
+      "discoveredAt": "2026/12/19 08:45"
     },
     "cas-kankeikakuryokaigi-20261109-001": {
       "discoveredAt": "2026/11/22 00:59"
@@ -118998,8 +119167,7 @@
       "discoveredAt": "2026/11/13 22:56"
     },
     "cfa-hoshokin_yuseishujutsu-20261112-021": {
-      "discoveredAt": "2026/11/12 02:05",
-      "lastUpdatedFromCrawl": "2026/12/10 09:11"
+      "discoveredAt": "2026/11/12 02:05"
     },
     "cfa-hoshokin_yuseishujutsu-20261203-022": {
       "discoveredAt": "2026/12/02 16:33",
@@ -119328,8 +119496,7 @@
       "discoveredAt": "2026/10/12 09:18"
     },
     "fdma-hinanshisetsu_dualuse-20261110-002": {
-      "discoveredAt": "2026/11/13 22:57",
-      "lastUpdatedFromCrawl": "2026/12/12 09:24"
+      "discoveredAt": "2026/11/13 22:57"
     },
     "fdma-kasai_yobou_jikkousei-20251105-002": {
       "lastUpdatedFromCrawl": "2026/09/19 18:22"
@@ -119371,8 +119538,7 @@
       "discoveredAt": "2026/11/07 07:33"
     },
     "fdma-yobou_jisshi_taisei-20261104-002": {
-      "discoveredAt": "2026/11/13 23:03",
-      "lastUpdatedFromCrawl": "2026/12/12 09:29"
+      "discoveredAt": "2026/11/13 23:03"
     },
     "fsa-ai_onchain-20260925-s02": {
       "discoveredAt": "2026/10/30 08:55"
@@ -119472,8 +119638,7 @@
       "discoveredAt": "2026/09/05 08:26"
     },
     "fsa-chuugoku_kinyu-20261113-015": {
-      "discoveredAt": "2026/11/13 22:55",
-      "lastUpdatedFromCrawl": "2026/12/12 09:21"
+      "discoveredAt": "2026/11/13 22:55"
     },
     "fsa-code_followup-20150924-001": {
       "discoveredAt": "2026/09/25 21:27"
@@ -125333,17 +125498,11 @@
     "jfa-suisan_gyoko-20261126-060": {
       "discoveredAt": "2026/11/28 01:21"
     },
-    "jfa-suisan_kanri-20150415-070": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:23"
-    },
     "jfa-suisan_kanri-20261113-147": {
       "discoveredAt": "2026/11/13 22:57"
     },
     "jfa-suisan_kanri-20261207-148": {
       "discoveredAt": "2026/12/12 09:23"
-    },
-    "jsa-046_index-20261118-046": {
-      "discoveredAt": "2026/12/18 21:44"
     },
     "jsa-2227-20170118-001": {
       "lastUpdatedFromCrawl": "2026/09/19 11:40"
@@ -125654,9 +125813,6 @@
     },
     "maff-daisansha_iinkai-20240603-001": {
       "discoveredAt": "2026/09/05 08:30"
-    },
-    "maff-gyocen_2028-20261027-001": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:25"
     },
     "maff-gyocen_2028-20261202-002": {
       "discoveredAt": "2026/12/05 00:53"
@@ -126092,9 +126248,6 @@
     "meti-1666-20260724-009": {
       "discoveredAt": "2026/09/19 11:57"
     },
-    "meti-denryoku_gas_kanshi-20260731-614": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:19"
-    },
     "meti-denryoku_gas_kanshi-20260928-619": {
       "discoveredAt": "2026/11/03 09:40",
       "lastUpdatedFromCrawl": "2026/12/12 09:19"
@@ -126106,15 +126259,13 @@
       "discoveredAt": "2026/10/24 07:05"
     },
     "meti-denryoku_gas_kanshi-20261023-622": {
-      "discoveredAt": "2026/11/03 09:40",
-      "lastUpdatedFromCrawl": "2026/12/12 09:19"
+      "discoveredAt": "2026/11/03 09:40"
     },
     "meti-denryoku_gas_kanshi-20261104-623": {
       "discoveredAt": "2026/11/03 09:40"
     },
     "meti-denryoku_gas_kanshi-20261116-624": {
-      "discoveredAt": "2026/11/13 22:54",
-      "lastUpdatedFromCrawl": "2026/12/18 21:45"
+      "discoveredAt": "2026/11/13 22:54"
     },
     "meti-denryoku_gas_kanshi-20261125-625": {
       "discoveredAt": "2026/12/12 09:19"
@@ -126169,9 +126320,6 @@
     },
     "mext-chuo_kyoiku-20250214-141": {
       "lastUpdatedFromCrawl": "2026/10/30 09:03"
-    },
-    "mext-chuo_kyoiku-20250310-142": {
-      "lastUpdatedFromCrawl": "2026/12/16 09:26"
     },
     "mext-chuo_kyoiku-20251024-s11": {
       "discoveredAt": "2026/09/19 11:58"
@@ -128910,8 +129058,7 @@
       "discoveredAt": "2026/10/24 17:55"
     },
     "mhlw-2868-20261125-007": {
-      "discoveredAt": "2026/11/18 20:21",
-      "lastUpdatedFromCrawl": "2026/12/12 09:30"
+      "discoveredAt": "2026/11/18 20:21"
     },
     "mhlw-2872-20210930-001": {
       "discoveredAt": "2026/10/24 17:55"
@@ -131961,8 +132108,7 @@
       "discoveredAt": "2026/10/08 19:17"
     },
     "mhlw-816-20261119-079": {
-      "discoveredAt": "2026/11/13 23:17",
-      "lastUpdatedFromCrawl": "2026/12/09 05:18"
+      "discoveredAt": "2026/11/13 23:17"
     },
     "mhlw-816-20261214-080": {
       "discoveredAt": "2026/12/14 09:22"
@@ -136606,8 +136752,7 @@
       "discoveredAt": "2026/11/03 10:12"
     },
     "mhlw-946-20261126-062": {
-      "discoveredAt": "2026/11/18 20:44",
-      "lastUpdatedFromCrawl": "2026/12/12 09:44"
+      "discoveredAt": "2026/11/18 20:44"
     },
     "mhlw-947-20170829-001": {
       "discoveredAt": "2026/09/19 18:34"
@@ -139427,8 +139572,7 @@
       "discoveredAt": "2026/09/30 08:02"
     },
     "mhlw-kakutei_kyoshutsu_nenkin_kondan-20261126-004": {
-      "discoveredAt": "2026/11/18 20:34",
-      "lastUpdatedFromCrawl": "2026/12/12 09:37"
+      "discoveredAt": "2026/11/18 20:34"
     },
     "mhlw-kansen_yobousesshu_shinsa-20240617-s03": {
       "discoveredAt": "2026/09/05 08:30"
@@ -140318,14 +140462,23 @@
     },
     "mhlw-shakai_hosho_kaigo_kyuufu-20261116-275": {
       "discoveredAt": "2026/11/13 23:14",
-      "lastUpdatedFromCrawl": "2026/11/18 20:31"
+      "lastUpdatedFromCrawl": "2026/12/19 08:43"
     },
     "mhlw-shakai_hosho_kaigo_kyuufu-20261120-276": {
       "discoveredAt": "2026/11/21 00:07"
     },
     "mhlw-shakai_hosho_kaigo_kyuufu-20261126-277": {
       "discoveredAt": "2026/11/26 03:21",
-      "lastUpdatedFromCrawl": "2026/11/26 20:31"
+      "lastUpdatedFromCrawl": "2026/12/19 08:43"
+    },
+    "mhlw-shakai_hosho_kaigo_kyuufu-20261203-278": {
+      "discoveredAt": "2026/12/19 08:43"
+    },
+    "mhlw-shakai_hosho_kaigo_kyuufu-20261210-279": {
+      "discoveredAt": "2026/12/19 08:43"
+    },
+    "mhlw-shakai_hosho_kaigo_kyuufu-20261216-280": {
+      "discoveredAt": "2026/12/19 08:43"
     },
     "mhlw-shakai_hosho_nenkin-20020116-001": {
       "discoveredAt": "2026/09/19 18:29"
@@ -145135,12 +145288,10 @@
       "discoveredAt": "2026-09-30"
     },
     "mic-ninsho_sagyo_wg-20251125-004": {
-      "discoveredAt": "2026-09-30",
-      "lastUpdatedFromCrawl": "2026/12/12 09:32"
+      "discoveredAt": "2026-09-30"
     },
     "mic-ninsho_sagyo_wg-20251223-005": {
-      "discoveredAt": "2026-09-30",
-      "lastUpdatedFromCrawl": "2026/12/12 09:32"
+      "discoveredAt": "2026-09-30"
     },
     "mic-ninsho_sagyo_wg-20261106-007": {
       "discoveredAt": "2026/11/15 21:07"
@@ -146153,8 +146304,7 @@
       "discoveredAt": "2026/10/24 07:20"
     },
     "mic-toukei_iinkai-20261116-235": {
-      "discoveredAt": "2026/11/18 20:32",
-      "lastUpdatedFromCrawl": "2026/12/18 21:58"
+      "discoveredAt": "2026/11/18 20:32"
     },
     "mic-tpms_rke_wg-20230713-001": {
       "discoveredAt": "2026-09-30"
@@ -147392,8 +147542,7 @@
       "discoveredAt": "2026/12/18 00:09"
     },
     "moe-chuo_kankyo_mizu_dojo-20261029-022": {
-      "discoveredAt": "2026/11/22 00:37",
-      "lastUpdatedFromCrawl": "2026/12/18 21:46"
+      "discoveredAt": "2026/11/22 00:37"
     },
     "moe-chuo_kankyo_sogo_seisaku-20261102-123": {
       "discoveredAt": "2026/11/22 00:37"
@@ -147785,6 +147934,20 @@
     "mof-1731-20250325-003": {
       "discoveredAt": "2026/09/19 18:24",
       "lastUpdatedFromCrawl": "2026/11/28 01:24"
+    },
+    "mof-2717-20210407-s60": {
+      "discoveredAt": "2026/12/19 08:43",
+      "lastUpdatedFromCrawl": "2026/12/19 08:43"
+    },
+    "mof-2717-20230414-s58": {
+      "discoveredAt": "2026/12/19 08:43",
+      "lastUpdatedFromCrawl": "2026/12/19 08:43"
+    },
+    "mof-2717-20240508-s56": {
+      "discoveredAt": "2026/12/19 08:43"
+    },
+    "mof-2717-20250409-001": {
+      "lastUpdatedFromCrawl": "2026/12/19 08:43"
     },
     "mof-2717-20250617-s57": {
       "discoveredAt": "2026/10/24 07:09"
@@ -148277,30 +148440,6 @@
     },
     "npa-2853-20260924-005": {
       "discoveredAt": "2026/10/12 09:15"
-    },
-    "npa-stalker_kentou-20131204-002": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:21"
-    },
-    "npa-stalker_kentou-20140128-003": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:21"
-    },
-    "npa-stalker_kentou-20140304-004": {
-      "lastUpdatedFromCrawl": "2026/12/18 21:47"
-    },
-    "npa-stalker_kentou-20140422-005": {
-      "lastUpdatedFromCrawl": "2026/12/18 21:47"
-    },
-    "npa-stalker_kentou-20140729-008": {
-      "lastUpdatedFromCrawl": "2026/12/18 21:47"
-    },
-    "npa-stalker_kentou-20201127-002": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:21"
-    },
-    "npa-stalker_kentou-20201225-003": {
-      "lastUpdatedFromCrawl": "2026/12/12 09:21"
-    },
-    "npa-stalker_kentou-20210118-004": {
-      "lastUpdatedFromCrawl": "2026/12/18 21:47"
     },
     "nra-1203-20190705-005": {
       "discoveredAt": "2026/09/19 11:40"
