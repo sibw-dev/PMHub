@@ -123,7 +123,7 @@ function testUiDomStructureAndNoLeakage() {
   }
   logPass("Design Quality Gate (Design.md §1.1/§1.2/§1.4-3): Lightデフォルト/Darkトークン・tabular-nums・.expanded連動を検証完了");
 
-  // Security Quality Gate (Drop 148 / Drop 168): 厳格CSP('self'のみ)・外部CDNゼロ・Chart.js自社同梱SHA-384 & MITライセンス検証・インラインJS/イベント排除・ZAP rules.tsv
+  // Security Quality Gate (Drop 148 / Drop 168): 厳格CSP(script-src/connect-src 'self'のみ・style-src/font-srcはGoogle Fonts許可)・Chart.js自社同梱SHA-384 & MITライセンス検証・欧文/等幅システムフォント・Noto Sans JP CDNのみ許可・インラインJS/イベント排除・ZAP rules.tsv
   const cspMatch = htmlText.match(/<meta\s+http-equiv=["']Content-Security-Policy["'][^>]*\bcontent=(?:"([^"]+)"|'([^']+)')/i);
   if (!cspMatch) {
     logFail("Security Gate違反: docs/index.html に Content-Security-Policy <meta> タグが設定されていません");
@@ -131,20 +131,20 @@ function testUiDomStructureAndNoLeakage() {
   }
   const cspContent = cspMatch[1] || cspMatch[2] || '';
   const scriptSrcMatch = cspContent.match(/(?:^|;\s*)script-src\s+([^;]+)/i);
-  if (!cspContent.includes("default-src 'self'") || !scriptSrcMatch || !cspContent.includes("object-src 'none'")) {
-    logFail(`Security Gate違反: CSP ポリシーの必須ディレクティブ (default-src 'self', script-src, object-src 'none') が不足しています: ${cspContent}`);
+  const styleSrcMatch = cspContent.match(/(?:^|;\s*)style-src\s+([^;]+)/i);
+  const fontSrcMatch = cspContent.match(/(?:^|;\s*)font-src\s+([^;]+)/i);
+  const connectSrcMatch = cspContent.match(/(?:^|;\s*)connect-src\s+([^;]+)/i);
+  if (!cspContent.includes("default-src 'self'") || !scriptSrcMatch || !styleSrcMatch || !fontSrcMatch || !connectSrcMatch || !cspContent.includes("object-src 'none'")) {
+    logFail(`Security Gate違反: CSP ポリシーの必須ディレクティブが不足しています: ${cspContent}`);
     return false;
   }
-  if (!scriptSrcMatch[1].includes("'self'") || /'unsafe-inline'|'unsafe-eval'/i.test(scriptSrcMatch[1])) {
+  if (!scriptSrcMatch[1].includes("'self'") || /'unsafe-inline'|'unsafe-eval'|cdn\.jsdelivr\.net/i.test(scriptSrcMatch[1])) {
     logFail(`Security Gate違反: CSP script-src に不正または不十分な指定があります: ${scriptSrcMatch[1]}`);
     return false;
   }
-  const forbiddenCspHosts = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
-  for (const host of forbiddenCspHosts) {
-    if (cspContent.includes(host)) {
-      logFail(`Security Gate違反: CSP に外部CDNオリジン (${host}) が残存しています`);
-      return false;
-    }
+  if (/cdn\.jsdelivr\.net/i.test(connectSrcMatch[1]) || !styleSrcMatch[1].includes("https://fonts.googleapis.com") || !fontSrcMatch[1].includes("https://fonts.gstatic.com")) {
+    logFail(`Security Gate違反: CSP のフォント/接続指定が方針と一致しません: ${cspContent}`);
+    return false;
   }
 
   const extScriptMatches = [...htmlText.matchAll(/<script\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["'][^>]*>/gi)];
@@ -152,9 +152,14 @@ function testUiDomStructureAndNoLeakage() {
     logFail(`Security Gate違反: docs/index.html に外部 <script> 参照が残存しています: ${extScriptMatches.map(m => m[1]).join(', ')}`);
     return false;
   }
-  for (const host of forbiddenCspHosts) {
-    if (htmlText.includes(host) || adminText.includes(host)) {
-      logFail(`Security Gate違反: HTML に外部CDN参照 (${host}) が残存しています`);
+  if (htmlText.includes('cdn.jsdelivr.net') || adminText.includes('cdn.jsdelivr.net')) {
+    logFail("Security Gate違反: HTML に cdn.jsdelivr.net 参照が残存しています");
+    return false;
+  }
+  for (const [label, text] of [['docs/index.html', htmlText], ['admin/admin_dashboard.html', adminText]]) {
+    const gfLinks = [...text.matchAll(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/gi)].map(m => m[0]);
+    if (gfLinks.length !== 1 || !gfLinks[0].includes('Noto+Sans+JP') || /Inter|JetBrains\+Mono/i.test(gfLinks[0])) {
+      logFail(`Security Gate違反: ${label} の Google Fonts 参照が Noto Sans JP のみの方針と一致しません: ${gfLinks.join(', ')}`);
       return false;
     }
   }
@@ -184,12 +189,16 @@ function testUiDomStructureAndNoLeakage() {
     return false;
   }
 
-  const forbiddenWebFonts = ["'Inter'", "'Noto Sans JP'", "'JetBrains Mono'"];
+  const forbiddenWebFonts = ["'Inter'", "'JetBrains Mono'"];
   for (const fontName of forbiddenWebFonts) {
     if (stylesCss.includes(fontName) || adminCss.includes(fontName)) {
-      logFail(`Security Gate違反: CSS に旧外部Webフォント指定 (${fontName}) が残存しています`);
+      logFail(`Security Gate違反: CSS に旧欧文/等幅Webフォント指定 (${fontName}) が残存しています`);
       return false;
     }
+  }
+  if (!stylesCss.includes("'Noto Sans JP'")) {
+    logFail("Security Gate違反: docs/styles.css に 'Noto Sans JP' が含まれていません");
+    return false;
   }
 
   const inlineScriptMatches = [...htmlText.matchAll(/<script(?![^>]*\bsrc=)[^>]*>/gi)];
@@ -229,7 +238,7 @@ function testUiDomStructureAndNoLeakage() {
     logFail("Security Gate違反: .zap/rules.tsv の IGNORE に 10036 または 10017 が含まれていません");
     return false;
   }
-  logPass("Security Quality Gate (Drop 148 / Drop 168): CSP('self'厳格化)・外部CDN 0件・システムフォント化・Chart.js自社同梱(SHA-384 & MITライセンス)・インラインJS/イベント0件・rules.tsv検証完了");
+  logPass("Security Quality Gate (Drop 148 / Drop 168): CSP(script/connect 'self'・style/font Google Fonts)・cdn.jsdelivr 0件・欧文/等幅システムフォント・Noto Sans JP CDNのみ・Chart.js自社同梱(SHA-384 & MIT)・インラインJS/イベント0件・rules.tsv検証完了");
 
   // OGP / Twitter Card / 静的OGP画像 / フッターポートフォリオ導線 / Cloudflare Pages _headers 検証 (Drop 156 / Drop 159)
   const requiredOgpPatterns = [

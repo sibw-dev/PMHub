@@ -26,5 +26,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 --------------------------------------------------------------------------------
 Fonts
 --------------------------------------------------------------------------------
-This site uses OS standard system fonts only and does not bundle or fetch
-external web font files.
+- Latin / Monospace: OS standard system fonts (no external font files loaded).
+- Japanese (Noto Sans JP): Loaded via Google Fonts CDN
+  (https://fonts.google.com/specimen/Noto+Sans+JP) under SIL Open Font License 1.1
+  (OFL-1.1). Not bundled in this repository.

@@ -29,7 +29,14 @@
   <meta name="twitter:image" content="https://pmhub.sibw.dev/ogp.png" />
 
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+
+  <!-- Fonts (Noto Sans JP via Google Fonts; Latin/Monospace use OS system fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
 
   <!-- Chart.js for Analytics (Self-hosted, MIT License: /vendor/chartjs/LICENSE.txt) -->
   <script src="/vendor/chartjs/chart.umd.min.js"></script>
@@ -570,7 +577,7 @@
             </div>
             <h4>プライバシー方針</h4>
             <p>
-              本サービスではユーザー登録・ログインは一切不要です。マイウォッチリスト等の個人設定データは、<strong>すべてご利用中のブラウザ（ローカルストレージ）内のみ</strong>に保存されます。フォントはOS標準システムフォントを使用し、グラフライブラリ（Chart.js）も当サイト内に同梱しているため、外部CDNや解析ツールへ閲覧データが送信されることはありません（ホスティング基盤上の通常のアクセスログを除きます）。同梱ライブラリのライセンス表記は <a href="/vendor/THIRD_PARTY_LICENSES.txt" class="footer-link">THIRD_PARTY_LICENSES.txt</a> をご覧ください。
+              本サービスではユーザー登録・ログインは一切不要です。マイウォッチリスト等の個人設定データは、<strong>すべてご利用中のブラウザ（ローカルストレージ）内のみ</strong>に保存され、解析ツール等へ送信されることはありません。グラフライブラリ（Chart.js）は当サイト内に同梱し、欧文・等幅フォントはOS標準システムフォントを使用しています。一方で、日本語フォント（Noto Sans JP）の配信のため Google Fonts（<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>）へ接続され、閲覧時のIPアドレス・User-Agent等が配信元へ送信される場合があります（あわせてホスティング基盤上に通常のアクセスログが残ります）。同梱・利用ライブラリのライセンス表記は <a href="/vendor/THIRD_PARTY_LICENSES.txt" class="footer-link">THIRD_PARTY_LICENSES.txt</a> をご覧ください。
             </p>
           </div>
         </div>
