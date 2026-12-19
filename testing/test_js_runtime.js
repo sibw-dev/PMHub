@@ -9,6 +9,7 @@
  *    例外で停止（クラッシュ）しないかを自動検証します。
  */
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -122,7 +123,7 @@ function testUiDomStructureAndNoLeakage() {
   }
   logPass("Design Quality Gate (Design.md §1.1/§1.2/§1.4-3): Lightデフォルト/Darkトークン・tabular-nums・.expanded連動を検証完了");
 
-  // Security Quality Gate (Drop 148 / Track [Security-DAST]): CSP / SRI / インラインスクリプト・イベント排除 / ZAP rules.tsv
+  // Security Quality Gate (Drop 148 / Drop 168): 厳格CSP('self'のみ)・外部CDNゼロ・Chart.js自社同梱SHA-384 & MITライセンス検証・インラインJS/イベント排除・ZAP rules.tsv
   const cspMatch = htmlText.match(/<meta\s+http-equiv=["']Content-Security-Policy["'][^>]*\bcontent=(?:"([^"]+)"|'([^']+)')/i);
   if (!cspMatch) {
     logFail("Security Gate違反: docs/index.html に Content-Security-Policy <meta> タグが設定されていません");
@@ -134,20 +135,59 @@ function testUiDomStructureAndNoLeakage() {
     logFail(`Security Gate違反: CSP ポリシーの必須ディレクティブ (default-src 'self', script-src, object-src 'none') が不足しています: ${cspContent}`);
     return false;
   }
-  if (!scriptSrcMatch[1].includes("'self'") || !scriptSrcMatch[1].includes("https://cdn.jsdelivr.net") || /'unsafe-inline'|'unsafe-eval'/i.test(scriptSrcMatch[1])) {
+  if (!scriptSrcMatch[1].includes("'self'") || /'unsafe-inline'|'unsafe-eval'/i.test(scriptSrcMatch[1])) {
     logFail(`Security Gate違反: CSP script-src に不正または不十分な指定があります: ${scriptSrcMatch[1]}`);
     return false;
   }
+  const forbiddenCspHosts = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+  for (const host of forbiddenCspHosts) {
+    if (cspContent.includes(host)) {
+      logFail(`Security Gate違反: CSP に外部CDNオリジン (${host}) が残存しています`);
+      return false;
+    }
+  }
 
   const extScriptMatches = [...htmlText.matchAll(/<script\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["'][^>]*>/gi)];
-  if (extScriptMatches.length === 0) {
-    logFail("Security Gate違反: docs/index.html の外部スクリプト参照が検出できません");
+  if (extScriptMatches.length > 0) {
+    logFail(`Security Gate違反: docs/index.html に外部 <script> 参照が残存しています: ${extScriptMatches.map(m => m[1]).join(', ')}`);
     return false;
   }
-  for (const sm of extScriptMatches) {
-    const tag = sm[0];
-    if (!/\bintegrity=["']sha384-[A-Za-z0-9+/=]+["']/i.test(tag) || !/\bcrossorigin=["']anonymous["']/i.test(tag)) {
-      logFail(`Security Gate違反: 外部スクリプト (${sm[1]}) に SHA-384 integrity または crossorigin="anonymous" がありません`);
+  for (const host of forbiddenCspHosts) {
+    if (htmlText.includes(host) || adminText.includes(host)) {
+      logFail(`Security Gate違反: HTML に外部CDN参照 (${host}) が残存しています`);
+      return false;
+    }
+  }
+  if (!htmlText.includes('src="/vendor/chartjs/chart.umd.min.js"')) {
+    logFail('Security Gate違反: docs/index.html に自社同梱 Chart.js (src="/vendor/chartjs/chart.umd.min.js") の参照がありません');
+    return false;
+  }
+  const chartJsPath = path.join(PROJECT_ROOT, 'docs', 'vendor', 'chartjs', 'chart.umd.min.js');
+  const chartLicensePath = path.join(PROJECT_ROOT, 'docs', 'vendor', 'chartjs', 'LICENSE.txt');
+  const thirdPartyLicensesPath = path.join(PROJECT_ROOT, 'docs', 'vendor', 'THIRD_PARTY_LICENSES.txt');
+  if (!fs.existsSync(chartJsPath)) {
+    logFail("Security Gate違反: docs/vendor/chartjs/chart.umd.min.js が存在しません");
+    return false;
+  }
+  const expectedChartSha384 = 'T/4KgSWuZEPozpPz7rnnp/5lDSnpY1VPJCojf1S81uTHS1E38qgLfMgVsAeRCWc4';
+  const actualChartSha384 = crypto.createHash('sha384').update(fs.readFileSync(chartJsPath)).digest('base64');
+  if (actualChartSha384 !== expectedChartSha384) {
+    logFail(`Security Gate違反: Chart.js の SHA-384 が一致しません (expected=${expectedChartSha384}, actual=${actualChartSha384})`);
+    return false;
+  }
+  if (!fs.existsSync(chartLicensePath) || !fs.existsSync(thirdPartyLicensesPath)) {
+    logFail("Security Gate違反: Chart.js の LICENSE.txt または docs/vendor/THIRD_PARTY_LICENSES.txt が存在しません");
+    return false;
+  }
+  if (!fs.readFileSync(chartLicensePath, 'utf8').includes('MIT License') || !fs.readFileSync(thirdPartyLicensesPath, 'utf8').includes('MIT License')) {
+    logFail("Security Gate違反: 同梱ライセンスファイルに 'MIT License' の記載がありません");
+    return false;
+  }
+
+  const forbiddenWebFonts = ["'Inter'", "'Noto Sans JP'", "'JetBrains Mono'"];
+  for (const fontName of forbiddenWebFonts) {
+    if (stylesCss.includes(fontName) || adminCss.includes(fontName)) {
+      logFail(`Security Gate違反: CSS に旧外部Webフォント指定 (${fontName}) が残存しています`);
       return false;
     }
   }
@@ -189,7 +229,7 @@ function testUiDomStructureAndNoLeakage() {
     logFail("Security Gate違反: .zap/rules.tsv の IGNORE に 10036 または 10017 が含まれていません");
     return false;
   }
-  logPass(`Security Quality Gate (Drop 148): CSP (<meta> / script-src 厳格)・SRI (${extScriptMatches.length}件)・インラインJS/イベント0件・rules.tsv検証完了`);
+  logPass("Security Quality Gate (Drop 148 / Drop 168): CSP('self'厳格化)・外部CDN 0件・システムフォント化・Chart.js自社同梱(SHA-384 & MITライセンス)・インラインJS/イベント0件・rules.tsv検証完了");
 
   // OGP / Twitter Card / 静的OGP画像 / フッターポートフォリオ導線 / Cloudflare Pages _headers 検証 (Drop 156 / Drop 159)
   const requiredOgpPatterns = [
