@@ -397,6 +397,57 @@ class TestDbPipeline(unittest.TestCase):
         self.assertEqual(cm_row2[2], 20480)
         conn.close()
 
+    def test_io_helpers_archive_resolution_and_atomic_write(self):
+        """io_helpers のシャード解決・読込・アトミックJSON保存・open_db FK設定を検証"""
+        from db.io_helpers import (
+            load_archive_meetings,
+            open_db,
+            resolve_archive_paths,
+            safe_write_json,
+        )
+
+        # 1. safe_write_json (minify=True / False)
+        pretty_path = self.temp_path / "pretty.json"
+        mini_path = self.temp_path / "mini.json"
+        sample = {"a": 1, "b": "テスト"}
+        self.assertTrue(safe_write_json(pretty_path, sample, minify=False))
+        self.assertTrue(safe_write_json(mini_path, sample, minify=True))
+        self.assertIn("\n", pretty_path.read_text(encoding="utf-8"))
+        self.assertNotIn("\n", mini_path.read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(mini_path.read_text(encoding="utf-8")), sample)
+
+        # 2. resolve_archive_paths & numeric sort (data_archive_2 before data_archive_10)
+        shard_dir = self.temp_path / "shards"
+        shard_dir.mkdir()
+        pub_path = shard_dir / "data.json"
+        s2 = shard_dir / "data_archive_2.json"
+        s10 = shard_dir / "data_archive_10.json"
+        safe_write_json(s10, {"meetings": [{"id": "m10"}]}, minify=True)
+        safe_write_json(s2, {"meetings": [{"id": "m2"}]}, minify=True)
+        self.assertEqual(resolve_archive_paths({}, pub_path), [s2, s10])
+        self.assertEqual([m["id"] for m in load_archive_meetings({}, pub_path)], ["m2", "m10"])
+
+        # 3. explicit archiveFiles priority
+        self.assertEqual(
+            resolve_archive_paths({"archiveFiles": ["data_archive_10.json", "data_archive_2.json"]}, pub_path),
+            [s10, s2],
+        )
+
+        # 4. legacy single-file fallback
+        legacy_dir = self.temp_path / "legacy"
+        legacy_dir.mkdir()
+        legacy_pub = legacy_dir / "data.json"
+        legacy_arc = legacy_dir / "data_archive.json"
+        safe_write_json(legacy_arc, {"meetings": [{"id": "m_legacy"}]})
+        self.assertEqual(resolve_archive_paths({}, legacy_pub, legacy_arc), [legacy_arc])
+        self.assertEqual([m["id"] for m in load_archive_meetings({}, legacy_pub, legacy_arc)], ["m_legacy"])
+
+        # 5. open_db enables PRAGMA foreign_keys = ON
+        test_db = self.temp_path / "io_helper_test.db"
+        with open_db(test_db, row_factory=sqlite3.Row) as conn:
+            fk_val = conn.execute("PRAGMA foreign_keys;").fetchone()[0]
+            self.assertEqual(fk_val, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -41,6 +41,9 @@ except ImportError:
         GOV_SUFFIX_REGEX,
     )
 
+# Shared mutable material dir prefix registry (populated in-place by crawler.load_ministry_and_host_configs_from_db)
+_MATERIAL_DIR_PREFIX_MAP = {}
+
 def recover_material_context(a_tag, initial_name="", rule=None):
     """
     リンクテキストが「PDF」「資料」等のジェネリック名である場合に、
@@ -320,6 +323,17 @@ def _extract_date_from_url(url):
     if m_8:
         try:
             y, m, d = int(m_8.group(1)), int(m_8.group(2)), int(m_8.group(3))
+            dt = datetime(y, m, d)
+            if 1995 <= y <= 2035:
+                return dt.strftime("%Y/%m/%d")
+        except ValueError:
+            pass
+
+    # 2-b. FSC・会議等プレフィックス付き8桁: kai20200731, meeting20240820, giji20210514 (Drop 125)
+    m_kai = re.search(r'(?:kai|meeting|giji)(19\d{2}|20\d{2})([01]\d)([0-3]\d)', clean_u, re.IGNORECASE)
+    if m_kai:
+        try:
+            y, m, d = int(m_kai.group(1)), int(m_kai.group(2)), int(m_kai.group(3))
             dt = datetime(y, m, d)
             if 1995 <= y <= 2035:
                 return dt.strftime("%Y/%m/%d")

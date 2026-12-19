@@ -286,6 +286,76 @@ class TestCrawlerFoundation(unittest.TestCase):
             ministry="PPC"
         ))
 
+    def test_no_crawler_module_shadowing(self):
+        """crawler.py に crawler_modules/{filters,extractors,host_manager}.py の重複定義が無いこと"""
+        import ast
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        crawler_src = (root / "admin" / "crawler.py").read_text(encoding="utf-8")
+        c_tree = ast.parse(crawler_src)
+        c_names = set()
+        for node in c_tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                c_names.add(node.name)
+            elif isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        c_names.add(target.id)
+
+        mod_names = set()
+        for mod_file in ("filters.py", "extractors.py", "host_manager.py"):
+            m_src = (root / "admin" / "crawler_modules" / mod_file).read_text(encoding="utf-8")
+            m_tree = ast.parse(m_src)
+            for node in m_tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    mod_names.add(node.name)
+                elif isinstance(node, ast.Assign):
+                    for target in node.targets:
+                        if isinstance(target, ast.Name):
+                            mod_names.add(target.id)
+
+        overlaps = sorted(c_names & mod_names)
+        self.assertEqual(overlaps, [], f"Shadowed definitions found in admin/crawler.py: {overlaps}")
+
+    def test_shared_mutable_config_dicts_identity(self):
+        """crawler が参照する共有辞書が crawler_modules 側と同一オブジェクトであること"""
+        import crawler as crawler_mod
+        filters_mod = sys.modules[crawler_mod.is_generic_index_url.__module__]
+        extractors_mod = sys.modules[crawler_mod.recover_material_context.__module__]
+        self.assertIs(crawler_mod.MINISTRY_DOMAINS, filters_mod.MINISTRY_DOMAINS)
+        self.assertIs(crawler_mod._MINISTRY_EXCLUSIONS_MAP, filters_mod._MINISTRY_EXCLUSIONS_MAP)
+        self.assertIs(crawler_mod._MATERIAL_DIR_PREFIX_MAP, extractors_mod._MATERIAL_DIR_PREFIX_MAP)
+
+    def test_merged_drifted_functions(self):
+        """統合済み3関数の最新仕様が crawler_modules 経由で正常動作すること"""
+        import crawler as crawler_mod
+        other_map = crawler_mod._build_other_ministry_domains_map({
+            "A": ["a.go.jp"],
+            "B": ["b.go.jp"],
+        })
+        self.assertIsInstance(other_map, dict)
+        self.assertEqual(other_map["A"], ("b.go.jp",))
+        self.assertEqual(other_map["B"], ("a.go.jp",))
+
+        self.assertEqual(
+            crawler_mod._extract_date_from_url("https://example.go.jp/kai20200731.html"),
+            "2020/07/31",
+        )
+        self.assertFalse(
+            crawler_mod.is_preliminary_notice_page(
+                "https://example.go.jp/index.html",
+                "第1回 資料を一部訂正しました",
+                check_generic=False,
+            )
+        )
+        self.assertTrue(
+            crawler_mod.is_preliminary_notice_page(
+                "https://example.go.jp/index.html",
+                "資料を一部訂正しました",
+                check_generic=False,
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

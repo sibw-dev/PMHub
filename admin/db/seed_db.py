@@ -13,11 +13,15 @@ Fully reversible: Rebuilds pmhub.db from scratch in seconds.
 
 import json
 import os
-import re
 import sqlite3
 import sys
 import time
 from pathlib import Path
+
+try:
+    from .io_helpers import resolve_archive_paths
+except ImportError:
+    from io_helpers import resolve_archive_paths
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -249,17 +253,7 @@ def seed_db(
 
         # 5. Meetings & Materials
         meetings = list(public_data.get("meetings", []))
-        archive_files = public_data.get("archiveFiles")
-        archive_paths = []
-        if isinstance(archive_files, list) and archive_files:
-            archive_paths = [public_json_path.parent / fname for fname in archive_files]
-        elif archive_json_path.exists():
-            archive_paths = [archive_json_path]
-        else:
-            def _shard_key(p: Path):
-                m = re.search(r"data_archive_(\d+)\.json$", p.name)
-                return (0, int(m.group(1))) if m else (1, p.name)
-            archive_paths = sorted(public_json_path.parent.glob("data_archive_*.json"), key=_shard_key)
+        archive_paths = resolve_archive_paths(public_data, public_json_path, archive_json_path)
 
         for arc_path in archive_paths:
             if not arc_path.exists():

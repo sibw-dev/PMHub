@@ -15,12 +15,20 @@ Markdown とログに出力する。本ツールはデータを一切書き換�
 """
 
 import argparse
-import glob
 import json
 import os
 import re
 import sys
 from datetime import datetime
+from pathlib import Path
+
+try:
+    from admin.db.io_helpers import load_archive_meetings
+except ImportError:
+    _admin_db_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "db")
+    if _admin_db_dir not in sys.path:
+        sys.path.insert(0, _admin_db_dir)
+    from io_helpers import load_archive_meetings
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -58,21 +66,9 @@ def build_snapshot(public_json=DEFAULT_PUBLIC_JSON, archive_json=DEFAULT_ARCHIVE
     for m in pub_data.get("meetings", []):
         meetings[m.get("id")] = len(m.get("materials", []) or [])
 
-    base_dir = os.path.dirname(os.path.abspath(public_json)) if public_json else ""
-    archive_files = pub_data.get("archiveFiles")
-    arc_paths = []
-    if isinstance(archive_files, list) and archive_files and base_dir:
-        arc_paths = [os.path.join(base_dir, fname) for fname in archive_files]
-    elif archive_json and os.path.exists(archive_json):
-        arc_paths = [archive_json]
-    elif base_dir:
-        def _shard_key(p):
-            m = re.search(r"data_archive_(\d+)\.json$", os.path.basename(p))
-            return (0, int(m.group(1))) if m else (1, os.path.basename(p))
-        arc_paths = sorted(glob.glob(os.path.join(base_dir, "data_archive_*.json")), key=_shard_key)
-
-    for path in arc_paths:
-        for m in _load_json(path).get("meetings", []):
+    if public_json:
+        arc_path = Path(archive_json) if archive_json else None
+        for m in load_archive_meetings(pub_data, Path(public_json), archive_json_path=arc_path):
             meetings[m.get("id")] = len(m.get("materials", []) or [])
     statuses = _load_json(admin_json).get("crawlStatuses", {}) or {}
     crawl = {
