@@ -25,14 +25,9 @@ for p in (str(ADMIN_DIR), str(ROOT_DIR)):
 
 DEFAULT_DB_PATH = ADMIN_DIR / "pmhub.db"
 
-try:
-    from utils import setup_win32_utf8
-    from discover_councils import infer_scraping_rule_for_council
-    from crawler import is_warp_archive_url
-except ImportError:
-    from admin.utils import setup_win32_utf8
-    from admin.discover_councils import infer_scraping_rule_for_council
-    from admin.crawler import is_warp_archive_url
+from utils import setup_win32_utf8
+from discover_councils import infer_scraping_rule_for_council
+from crawler import is_warp_archive_url
 
 
 def classify_council_issue(
@@ -142,10 +137,7 @@ def diagnose_councils(
 
     fetcher = None
     if fetch_live:
-        try:
-            from crawler import fetch_url
-        except ImportError:
-            from admin.crawler import fetch_url
+        from crawler import fetch_url
         fetcher = fetch_url
 
     all_items: List[Dict[str, Any]] = []
@@ -224,10 +216,7 @@ def apply_recommended_templates(
         conn.close()
 
     if updated > 0 and export_after:
-        try:
-            from db.export_data import export_data
-        except ImportError:
-            from admin.db.export_data import export_data
+        from db.export_data import export_data
         export_data()
 
     return updated

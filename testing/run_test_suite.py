@@ -586,10 +586,7 @@ def check_sqlite_and_split_export_sync(data=None):
         print(f"  [FAIL] JSON パースエラー: {e}")
         return False
 
-    try:
-        from admin.db.io_helpers import resolve_archive_paths
-    except ImportError:
-        from db.io_helpers import resolve_archive_paths
+    from db.io_helpers import resolve_archive_paths
     docs_dir = Path(PROJECT_ROOT) / "docs"
     arc_paths = resolve_archive_paths(pub_data, Path(public_path))
 
@@ -873,7 +870,7 @@ def check_host_interleaving_and_junk_clean(data=None):
     print("\n--------------------------------------------------")
     print(" [テスト 9/10] ホスト分散・ゴミデータ不変性検証 (L5: Host Interleaving & Clean Data)")
     print("--------------------------------------------------")
-    from cleanup_nav_meetings import is_junk_meeting
+    from crawler_modules.filters import is_junk_meeting
     from crawler import interleave_by_host_and_ministry, _extract_council_host
 
     if data is None:
@@ -971,10 +968,7 @@ def check_active_filtering_and_closed_management(data=None):
     # 一時 SQLite DB を用いた廃止会議体マスターの DB 永続化 & 解除検証
     import tempfile
     import sqlite3
-    try:
-        from db.db_manager import ensure_database
-    except ImportError:
-        from admin.db.db_manager import ensure_database
+    from db.db_manager import ensure_database
 
     with tempfile.TemporaryDirectory(prefix="pmhub_test_closed_") as tmp_dir:
         tmp_p = Path(tmp_dir)
@@ -1115,7 +1109,6 @@ def detect_changed_layers_and_unit_tests():
             or f.startswith("admin/manage_closed_councils.py")
             or f.startswith("admin/discover_councils.py")
             or f.startswith("admin/apply_report.py")
-            or f.startswith("admin/cleanup_nav_meetings.py")
             or "admin/db/" in f or "admin\\db\\" in f
             or "test_crawler" in f or "test_waf" in f or "test_date" in f
             or "test_material" in f or "test_db_pipeline" in f or "scraping_rules" in f):

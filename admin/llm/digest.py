@@ -18,10 +18,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
-try:
-    from utils import normalize_text, normalize_url_for_matching
-except ImportError:
-    from admin.utils import normalize_text, normalize_url_for_matching
+from utils import normalize_text, normalize_url_for_matching
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DIGEST_DIR = BASE_DIR / "discovery"
@@ -125,15 +122,8 @@ def build_discovery_digest(
       - items_by_id: dict mapping item_id (e.g. 'N001') -> item dict
       - file_path: saved file path string (if save_file=True)
     """
-    try:
-        from crawler import match_council_from_news_item
-    except ImportError:
-        from admin.crawler import match_council_from_news_item
-
-    try:
-        from discover_councils import get_url_clean_key, clean_council_name
-    except ImportError:
-        from admin.discover_councils import get_url_clean_key, clean_council_name
+    from crawler import match_council_from_news_item
+    from discover_councils import get_url_clean_key, clean_council_name
 
     rejected_ids = rejected_ids or set()
     rejected_names = rejected_names or set()

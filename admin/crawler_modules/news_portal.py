@@ -10,20 +10,12 @@ import urllib.parse
 from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 
-try:
-    from admin.utils import (
-        get_rejected_identifiers,
-        normalize_ministry_code,
-        normalize_text,
-        parse_japanese_date,
-    )
-except ImportError:
-    from utils import (
-        get_rejected_identifiers,
-        normalize_ministry_code,
-        normalize_text,
-        parse_japanese_date,
-    )
+from utils import (
+    get_rejected_identifiers,
+    normalize_ministry_code,
+    normalize_text,
+    parse_japanese_date,
+)
 
 from .fetcher import _resolve_crawler_attr, fetch_url
 from .filters import (
@@ -509,38 +501,21 @@ def _process_unmatched_news_items(
     if not unmatched_items:
         return 0, 0
 
-    try:
-        from discovery_modules import (
-            extract_council_name_from_news_title,
-            get_core_council_name,
-            clean_council_name,
-            infer_council_category,
-            generate_council_slug_id,
-            is_non_council_noise,
-            is_single_press_or_notice_url,
-            is_individual_meeting_subpage_url,
-            normalize_url,
-            get_url_clean_key,
-            get_max_seq,
-            resolve_parent_url_from_press_release,
-        )
-        from discover_councils import infer_scraping_rule_for_council
-    except ImportError:
-        from admin.discovery_modules import (
-            extract_council_name_from_news_title,
-            get_core_council_name,
-            clean_council_name,
-            infer_council_category,
-            generate_council_slug_id,
-            is_non_council_noise,
-            is_single_press_or_notice_url,
-            is_individual_meeting_subpage_url,
-            normalize_url,
-            get_url_clean_key,
-            get_max_seq,
-            resolve_parent_url_from_press_release,
-        )
-        from admin.discover_councils import infer_scraping_rule_for_council
+    from discovery_modules import (
+        extract_council_name_from_news_title,
+        get_core_council_name,
+        clean_council_name,
+        infer_council_category,
+        generate_council_slug_id,
+        is_non_council_noise,
+        is_single_press_or_notice_url,
+        is_individual_meeting_subpage_url,
+        normalize_url,
+        get_url_clean_key,
+        get_max_seq,
+        resolve_parent_url_from_press_release,
+    )
+    from discover_councils import infer_scraping_rule_for_council
 
     rejected_ids, rejected_names_raw, rejected_urls_raw = _resolve_crawler_attr('get_rejected_identifiers', get_rejected_identifiers)()
     rejected_names = set(rejected_names_raw or ())

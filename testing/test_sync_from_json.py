@@ -27,9 +27,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 sys.path.insert(0, str(BASE_DIR / "admin"))
 
-from admin.db.seed_db import init_db
-from admin.db.sync_from_json import sync_database
-from admin.tools.inspect_auto_crawled import (
+from db.seed_db import init_db
+from db.sync_from_json import sync_database
+from tools.inspect_auto_crawled import (
     evaluate_meeting_anomalies,
     fetch_auto_crawled_data,
     mark_records_verified,

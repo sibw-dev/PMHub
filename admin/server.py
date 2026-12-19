@@ -899,7 +899,6 @@ if __name__ == "__main__":
 
     # Drop 82: If DB has 0 downloaded materials but local_docs exists, start background sync
     try:
-        from admin.db.db_manager import get_materials_download_summary
         summary = get_materials_download_summary()
         if summary.get("downloadedCount", 0) == 0:
             local_docs_dir = Path(__file__).resolve().parent.parent / "local_docs"

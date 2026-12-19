@@ -14,7 +14,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "admin"))
 from utils import setup_win32_utf8, normalize_japanese_numbers, load_data_json, validate_council_id, validate_meeting_id
 from crawler import is_sns_pr_url, is_non_pdf_anchor_url, is_generic_material_name
-from batch_normalize_data import scan_dataset_kangxi_stats
+from utils import scan_dataset_kangxi_stats
 from discover_councils import is_single_press_or_notice_url
 setup_win32_utf8()
 

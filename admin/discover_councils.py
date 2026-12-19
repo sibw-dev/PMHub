@@ -30,58 +30,31 @@ setup_win32_utf8()
 # -------------------------------------------------------------
 # Drop 116: モジュール分割（ディスカバリー責務分離 & ファサード互換保証）
 # -------------------------------------------------------------
-try:
-    from admin.discovery_modules import (
-        normalize_ministry_code,
-        infer_council_category,
-        clean_council_name,
-        get_core_council_name,
-        extract_council_name_from_news_title,
-        generate_council_slug_id,
-        MINISTRY_CODE_NORMALIZATION,
-        NOISE_PERSON_ROLES,
-        NOISE_ACTION_PATTERNS,
-        NOISE_INTERNATIONAL_AND_ORGS,
-        NOISE_INTERNATIONAL_REGEX,
-        NOISE_PORTAL_EXACT,
-        PRESS_RELEASE_EXCLUSIVE_PATTERNS,
-        PRESS_RELEASE_EXCLUSIVE_REGEX,
-        is_single_press_or_notice_url,
-        is_individual_meeting_subpage_url,
-        is_non_council_noise,
-        normalize_url,
-        get_url_clean_key,
-        get_max_seq,
-        is_already_registered_or_rejected,
-        fetch_page_and_final_url,
-        resolve_parent_url_from_press_release,
-    )
-except ImportError:
-    from discovery_modules import (
-        normalize_ministry_code,
-        infer_council_category,
-        clean_council_name,
-        get_core_council_name,
-        extract_council_name_from_news_title,
-        generate_council_slug_id,
-        MINISTRY_CODE_NORMALIZATION,
-        NOISE_PERSON_ROLES,
-        NOISE_ACTION_PATTERNS,
-        NOISE_INTERNATIONAL_AND_ORGS,
-        NOISE_INTERNATIONAL_REGEX,
-        NOISE_PORTAL_EXACT,
-        PRESS_RELEASE_EXCLUSIVE_PATTERNS,
-        PRESS_RELEASE_EXCLUSIVE_REGEX,
-        is_single_press_or_notice_url,
-        is_individual_meeting_subpage_url,
-        is_non_council_noise,
-        normalize_url,
-        get_url_clean_key,
-        get_max_seq,
-        is_already_registered_or_rejected,
-        fetch_page_and_final_url,
-        resolve_parent_url_from_press_release,
-    )
+from discovery_modules import (
+    normalize_ministry_code,
+    infer_council_category,
+    clean_council_name,
+    get_core_council_name,
+    extract_council_name_from_news_title,
+    generate_council_slug_id,
+    MINISTRY_CODE_NORMALIZATION,
+    NOISE_PERSON_ROLES,
+    NOISE_ACTION_PATTERNS,
+    NOISE_INTERNATIONAL_AND_ORGS,
+    NOISE_INTERNATIONAL_REGEX,
+    NOISE_PORTAL_EXACT,
+    PRESS_RELEASE_EXCLUSIVE_PATTERNS,
+    PRESS_RELEASE_EXCLUSIVE_REGEX,
+    is_single_press_or_notice_url,
+    is_individual_meeting_subpage_url,
+    is_non_council_noise,
+    normalize_url,
+    get_url_clean_key,
+    get_max_seq,
+    is_already_registered_or_rejected,
+    fetch_page_and_final_url,
+    resolve_parent_url_from_press_release,
+)
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -208,20 +181,12 @@ def _discover_from_ministry_news(
         rejected_ids = set()
     if crawler_config is None:
         crawler_config = {}
-    try:
-        from crawler import (
-            MINISTRY_NEWS_PORTALS, load_ministry_and_host_configs_from_db,
-            resolve_news_portal_urls, extract_news_items_from_html, fetch_url,
-            match_council_from_news_item, normalize_text,
-            reset_waf_blocked_ministries, is_ministry_waf_blocked
-        )
-    except ImportError:
-        from admin.crawler import (
-            MINISTRY_NEWS_PORTALS, load_ministry_and_host_configs_from_db,
-            resolve_news_portal_urls, extract_news_items_from_html, fetch_url,
-            match_council_from_news_item, normalize_text,
-            reset_waf_blocked_ministries, is_ministry_waf_blocked
-        )
+    from crawler import (
+        MINISTRY_NEWS_PORTALS, load_ministry_and_host_configs_from_db,
+        resolve_news_portal_urls, extract_news_items_from_html, fetch_url,
+        match_council_from_news_item, normalize_text,
+        reset_waf_blocked_ministries, is_ministry_waf_blocked
+    )
 
     reset_waf_blocked_ministries()
 
@@ -415,14 +380,9 @@ def _discover_from_ministry_news(
 
     # Drop 81: 決定論的 1ファイル 新着ダイジェスト生成 & 単一リクエスト LLM 判定
     try:
-        try:
-            from llm.digest import build_discovery_digest
-            from llm.client import LLMClient
-            from llm.discovery_judge import judge_discovery_digest
-        except ImportError:
-            from admin.llm.digest import build_discovery_digest
-            from admin.llm.client import LLMClient
-            from admin.llm.discovery_judge import judge_discovery_digest
+        from llm.digest import build_discovery_digest
+        from llm.client import LLMClient
+        from llm.discovery_judge import judge_discovery_digest
 
         digest_doc = build_discovery_digest(
             raw_items=all_raw_news_items,
@@ -1106,14 +1066,9 @@ def run_discovery(progress_callback=None, target_ministry=None, dry_run=False, m
                 print(f"結果を data.json の councils に保存しました（新規追加: {added_count} 件）。")
 
                 # SQLite マスターDB への非破壊差分同期 ＆ 2系統エクスポート (Drop 152)
-                try:
-                    from db.sync_from_json import sync_database, DEFAULT_DB_PATH
-                    from db.seed_db import seed_db
-                    from db.export_data import export_data
-                except ImportError:
-                    from admin.db.sync_from_json import sync_database, DEFAULT_DB_PATH
-                    from admin.db.seed_db import seed_db
-                    from admin.db.export_data import export_data
+                from db.sync_from_json import sync_database, DEFAULT_DB_PATH
+                from db.seed_db import seed_db
+                from db.export_data import export_data
 
                 if DEFAULT_DB_PATH.exists():
                     print("[DB SYNC] SQLite マスターDB (admin/pmhub.db) への非破壊差分同期を実行中...")
@@ -1145,10 +1100,7 @@ def run_discovery(progress_callback=None, target_ministry=None, dry_run=False, m
                 # Drop 152: --crawl-new 指定時は新規発見会議体の初回開催回・配付資料をワンストップ取得
                 if crawl_new and added_count > 0:
                     print(f"\n[CRAWL-NEW] 新規追加 {added_count} 会議体の初回開催回・配付資料クロールを実行中...")
-                    try:
-                        import crawler as crawler_mod
-                    except ImportError:
-                        import admin.crawler as crawler_mod
+                    import crawler as crawler_mod
                     crawler_mod.run_meeting_crawler(
                         workers=2,
                         recent_years="all",

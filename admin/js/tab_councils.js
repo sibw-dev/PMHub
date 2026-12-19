@@ -704,7 +704,7 @@
           renderCards();
         } catch (err) {
           console.error('Failed to load AI report:', err);
-          alert('AIの判定結果 (ai_verification_report.json) の読み込みに失敗しました。先にバックエンドで python ai_autonomous_verifier.py を実行してください。');
+          alert('AIの判定結果 (ai_verification_report.json) の読み込みに失敗しました。admin/ai_verification_report.json が配置されているか確認してください。');
         } finally {
           btnLoadAiReport.disabled = false;
           btnLoadAiReport.textContent = '🤖 AIの自動判定をロードする';

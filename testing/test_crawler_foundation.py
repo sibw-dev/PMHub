@@ -365,6 +365,39 @@ class TestCrawlerFoundation(unittest.TestCase):
             )
         )
 
+    def test_no_internal_dual_import_boilerplate(self):
+        """admin/ および testing/ に内部モジュールの二重 import (try/except ImportError) が残っていないこと"""
+        import ast
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        internal_prefixes = ("admin.", "utils", "crawler", "discovery", "db.", "io_helpers", "llm.", "tools.")
+        offenders = []
+        for sub in ("admin", "testing"):
+            for py_path in sorted((root / sub).rglob("*.py")):
+                tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Try):
+                        for h in node.handlers:
+                            if h.type and ast.unparse(h.type) in (
+                                "ImportError", "ModuleNotFoundError", "(ImportError, ModuleNotFoundError)"
+                            ):
+                                seg = ast.unparse(node)
+                                if any(k in seg for k in internal_prefixes):
+                                    offenders.append(f"{py_path.relative_to(root)}:{node.lineno}")
+        self.assertEqual(offenders, [], f"Internal dual-import fallbacks found: {offenders}")
+
+    def test_migrated_legacy_helpers(self):
+        """R-8 移設後の utils.scan_dataset_kangxi_stats と crawler_modules.filters.is_junk_meeting が動作すること"""
+        from utils import scan_dataset_kangxi_stats
+        from crawler_modules.filters import is_junk_meeting
+        stats = scan_dataset_kangxi_stats({"councils": [{"name": "⾦融審議会"}], "meetings": []})
+        self.assertEqual(stats["councils"], 1)
+        self.assertEqual(stats["total"], 1)
+        is_junk, _ = is_junk_meeting({"name": "委員名簿", "councilId": "fsa-test", "date": "2026/01/01"})
+        self.assertTrue(is_junk)
+        is_junk_ok, _ = is_junk_meeting({"name": "第1回 テスト会議", "councilId": "fsa-test", "date": "2026/01/01"})
+        self.assertFalse(is_junk_ok)
+
 
 if __name__ == "__main__":
     unittest.main()

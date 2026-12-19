@@ -11,24 +11,18 @@ import urllib.parse
 from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 
-try:
-    from admin.utils import (
-        normalize_japanese_numbers,
-        normalize_text,
-        parse_japanese_date,
-    )
-except ImportError:
-    from utils import (
-        normalize_japanese_numbers,
-        normalize_text,
-        parse_japanese_date,
-    )
+from utils import (
+    normalize_japanese_numbers,
+    normalize_text,
+    parse_japanese_date,
+)
 
 from .fetcher import _resolve_crawler_attr, fetch_url
 from .filters import (
     COMMON_NAV_KEYWORDS,
     GENERIC_TITLE_KEYWORDS,
     NAV_EXCLUDE_TEXTS,
+    ORGANIZATION_DOC_KEYWORDS,
     _is_parent_or_nav_url,
     is_generic_index_url,
     is_generic_material_name,
@@ -42,12 +36,6 @@ from .extractors import (
 )
 
 INVALID_DATE_PREFIXES = ("1312",)
-
-ORGANIZATION_DOC_KEYWORDS = frozenset({
-    '設置要綱', '設置要領', '設置根拠', '設置要項', '運営規程', '運営要領', '委員名簿', '構成員名簿',
-    '名簿', '根拠法令', '関係法令', '申し合わせ', '運営規律', '規約', '設置趣旨', '運営方針',
-    '構成員', '審議会の構成', '委員会の構成', 'の構成', '機構図', '組織図'
-})
 
 EXCLUDE_MATERIAL_NAMES = frozenset({
     '本文へ移動します', 'フッターへ移動します', '閉じる', 'メニューを閉じる',

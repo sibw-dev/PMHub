@@ -38,11 +38,10 @@ from .pmm_common import (
 )
 
 # PMHub Database
-try:
-    from ..db.db_manager import load_data_from_db
-except ImportError:
-    sys.path.insert(0, str(BASE_DIR))
-    from admin.db.db_manager import load_data_from_db
+_ADMIN_DIR = str(Path(__file__).resolve().parent.parent)
+if _ADMIN_DIR not in sys.path:
+    sys.path.insert(0, _ADMIN_DIR)
+from db.db_manager import load_data_from_db
 
 LOCK_FILE = BASE_DIR / "admin" / ".normalize.lock"
 

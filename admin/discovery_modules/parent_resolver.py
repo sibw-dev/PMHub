@@ -13,30 +13,14 @@ import ssl
 from typing import Optional, Tuple
 from bs4 import BeautifulSoup
 
-try:
-    from admin.utils import get_browser_headers, decode_html_bytes
-except ImportError:
-    from utils import get_browser_headers, decode_html_bytes
-
-try:
-    from admin.crawler_modules.http_client import fetch_html_page
-except ImportError:
-    from crawler_modules.http_client import fetch_html_page
-
-try:
-    from admin.discovery_modules.name_cleaner import get_core_council_name, clean_council_name
-    from admin.discovery_modules.noise_filters import (
-        is_single_press_or_notice_url,
-        is_non_council_noise,
-        normalize_url,
-    )
-except ImportError:
-    from discovery_modules.name_cleaner import get_core_council_name, clean_council_name
-    from discovery_modules.noise_filters import (
-        is_single_press_or_notice_url,
-        is_non_council_noise,
-        normalize_url,
-    )
+from utils import get_browser_headers, decode_html_bytes
+from crawler_modules.http_client import fetch_html_page
+from .name_cleaner import get_core_council_name, clean_council_name
+from .noise_filters import (
+    is_single_press_or_notice_url,
+    is_non_council_noise,
+    normalize_url,
+)
 
 def fetch_page_and_final_url(url):
     """
@@ -97,10 +81,7 @@ def resolve_parent_url_from_press_release(press_url: str, cand_name: str, min_co
     if not is_press_release:
         return press_url
 
-    try:
-        from crawler import fetch_url
-    except ImportError:
-        from admin.crawler import fetch_url
+    from crawler import fetch_url
 
     html = fetch_url(press_url, timeout=10)
     if not html:

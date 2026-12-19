@@ -10,16 +10,10 @@ import re
 import urllib.parse
 from datetime import datetime
 
-try:
-    from admin.utils import (
-        normalize_ministry_code,
-        normalize_text,
-    )
-except ImportError:
-    from utils import (
-        normalize_ministry_code,
-        normalize_text,
-    )
+from utils import (
+    normalize_ministry_code,
+    normalize_text,
+)
 
 from .fetcher import _resolve_crawler_attr
 from .host_manager import _OTHER_MINISTRY_DOMAINS_MAP

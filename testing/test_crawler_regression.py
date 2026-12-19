@@ -110,10 +110,7 @@ class TestCrawlerManualLockProtection(unittest.TestCase):
         import tempfile
         import sqlite3
         from pathlib import Path
-        try:
-            from db.db_manager import ensure_database
-        except ImportError:
-            from admin.db.db_manager import ensure_database
+        from db.db_manager import ensure_database
 
         temp_dir = tempfile.mkdtemp(prefix="pmhub_test_apply_")
         t_path = Path(temp_dir)
