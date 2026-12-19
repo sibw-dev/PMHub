@@ -448,6 +448,54 @@ class TestDbPipeline(unittest.TestCase):
             fk_val = conn.execute("PRAGMA foreign_keys;").fetchone()[0]
             self.assertEqual(fk_val, 1)
 
+    def test_toggle_manual_lock_in_db_differential_and_pmm_safe(self):
+        """toggle_manual_lock_in_db が差分更新のみ行い PMM 状態と他行を破壊しないこと"""
+        from db.db_manager import toggle_manual_lock_in_db
+
+        # 対象資料に PMM ダウンロード情報を付与
+        self.assertTrue(update_materials_download_batch([
+            {
+                "meeting_id": "test-c1-20260101-001",
+                "url": "https://example.com/c1-01.pdf",
+                "local_path": "local_docs/test/c1/20260101/doc.pdf",
+                "download_status": "downloaded",
+                "file_size": 2048,
+                "downloaded_at": "2026-12-20 00:00:00",
+            }
+        ], db_path=self.db_path))
+
+        # 1. council の manual_lock を True -> False に切り替え（他会議体は不変）
+        self.assertTrue(toggle_manual_lock_in_db("test-c1", "council", True, db_path=self.db_path, run_export=False))
+        conn = sqlite3.connect(str(self.db_path))
+        c1_lock = conn.execute("SELECT manual_lock FROM councils WHERE id = 'test-c1';").fetchone()[0]
+        c2_lock = conn.execute("SELECT manual_lock FROM councils WHERE id = 'test-c2';").fetchone()[0]
+        conn.close()
+        self.assertEqual(c1_lock, 1)
+        self.assertEqual(c2_lock, 0)
+
+        self.assertTrue(toggle_manual_lock_in_db("test-c1", "council", False, db_path=self.db_path, run_export=False))
+        conn = sqlite3.connect(str(self.db_path))
+        c1_lock_after = conn.execute("SELECT manual_lock FROM councils WHERE id = 'test-c1';").fetchone()[0]
+        conn.close()
+        self.assertEqual(c1_lock_after, 0)
+
+        # 2. meeting の manual_lock を True に切り替えると配下 materials に連動し PMM 列は保持される
+        self.assertTrue(toggle_manual_lock_in_db("test-c1-20260101-001", "meeting", True, db_path=self.db_path, run_export=False))
+        conn = sqlite3.connect(str(self.db_path))
+        m_lock = conn.execute("SELECT manual_lock FROM meetings WHERE id = 'test-c1-20260101-001';").fetchone()[0]
+        mat_row = conn.execute(
+            "SELECT manual_lock, download_status, local_path, file_size FROM materials WHERE meeting_id = 'test-c1-20260101-001';"
+        ).fetchone()
+        conn.close()
+        self.assertEqual(m_lock, 1)
+        self.assertEqual(mat_row, (1, "downloaded", "local_docs/test/c1/20260101/doc.pdf", 2048))
+
+        # 3. 存在しない ID は False、不正な target_type は ValueError
+        self.assertFalse(toggle_manual_lock_in_db("non-existent-id", "council", True, db_path=self.db_path, run_export=False))
+        self.assertFalse(toggle_manual_lock_in_db("non-existent-id", "meeting", True, db_path=self.db_path, run_export=False))
+        with self.assertRaises(ValueError):
+            toggle_manual_lock_in_db("test-c1", "invalid_type", True, db_path=self.db_path, run_export=False)
+
 
 if __name__ == "__main__":
     unittest.main()

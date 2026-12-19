@@ -278,6 +278,53 @@ class TestAdminServer(unittest.TestCase):
         finally:
             s1.close()
 
+    def test_route_dispatch_tables_integrity(self):
+        """GET_ROUTES / POST_ROUTES が全て呼び出し可能なハンドラに紐付き、期待ルートを網羅していること"""
+        expected_get = {
+            "/docs/data.json", "/data.json", "/api/admin-data", "/api/materials/status",
+            "/api/materials/view", "/api/discovery-keywords", "/api/discovered-councils",
+            "/api/verification-report", "/api/rejected-councils", "/api/get-crawler-config",
+            "/api/discovery-status", "/api/crawler-status", "/api/unconfirmed-meetings",
+            "/api/new-meetings", "/api/backups",
+        }
+        expected_post = {
+            "/api/materials/download", "/api/materials/sync-status",
+            "/api/save-ministry-updates", "/api/save-verification-report",
+            "/api/save-discovery-keywords", "/api/save-crawler-config",
+            "/api/save-rejected-councils", "/api/reject-council",
+            "/api/revert-rejected-council", "/api/run-discovery",
+            "/api/run-crawler", "/api/stop-crawler",
+            "/api/toggle-manual-lock", "/api/rollback-data",
+        }
+        self.assertEqual(set(server.CustomHandler.GET_ROUTES.keys()), expected_get)
+        self.assertEqual(set(server.CustomHandler.POST_ROUTES.keys()), expected_post)
+        for route, handler in server.CustomHandler.GET_ROUTES.items():
+            self.assertTrue(callable(handler), f"GET route {route} handler is not callable")
+        for route, handler in server.CustomHandler.POST_ROUTES.items():
+            self.assertTrue(callable(handler), f"POST route {route} handler is not callable")
+
+    def test_post_toggle_manual_lock_uses_db_helper(self):
+        """POST /api/toggle-manual-lock が DB 差分更新ヘルパー経由で処理されキャッシュをクリアすること"""
+        from unittest.mock import patch
+        with patch.object(server, "toggle_manual_lock_in_db", return_value=True) as mock_toggle, \
+             patch.object(server, "clear_data_json_cache") as mock_clear:
+            status, _, body = self._request(
+                "/api/toggle-manual-lock",
+                method="POST",
+                data={"id": "cao-test", "type": "council", "manualLock": True},
+            )
+            self.assertEqual(status, 200)
+            data = json.loads(body)
+            self.assertEqual(data.get("status"), "ok")
+            mock_toggle.assert_called_once_with(
+                target_id="cao-test",
+                target_type="council",
+                lock_value=True,
+                db_path=server.DEFAULT_DB_PATH,
+                run_export=True,
+            )
+            mock_clear.assert_called_once_with(server.DATA_JSON_FILE)
+
 
 if __name__ == "__main__":
     unittest.main()
