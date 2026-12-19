@@ -71,6 +71,9 @@ get_council_host = _extract_council_host
 
 extract_host = _extract_council_host
 
+# Shared mutable other-ministry domains map (populated in-place by crawler.load_ministry_and_host_configs_from_db)
+_OTHER_MINISTRY_DOMAINS_MAP = {}
+
 
 def _build_other_ministry_domains_map(ministry_domains_dict):
     """

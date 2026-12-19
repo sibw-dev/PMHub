@@ -287,7 +287,7 @@ class TestCrawlerFoundation(unittest.TestCase):
         ))
 
     def test_no_crawler_module_shadowing(self):
-        """crawler.py に crawler_modules/{filters,extractors,host_manager}.py の重複定義が無いこと"""
+        """crawler.py に crawler_modules 全7サブモジュールの重複定義が無いこと"""
         import ast
         from pathlib import Path
         root = Path(__file__).resolve().parent.parent
@@ -303,7 +303,10 @@ class TestCrawlerFoundation(unittest.TestCase):
                         c_names.add(target.id)
 
         mod_names = set()
-        for mod_file in ("filters.py", "extractors.py", "host_manager.py"):
+        for mod_file in (
+            "filters.py", "extractors.py", "host_manager.py",
+            "fetcher.py", "parent_parser.py", "sync_engine.py", "news_portal.py",
+        ):
             m_src = (root / "admin" / "crawler_modules" / mod_file).read_text(encoding="utf-8")
             m_tree = ast.parse(m_src)
             for node in m_tree.body:
@@ -322,9 +325,15 @@ class TestCrawlerFoundation(unittest.TestCase):
         import crawler as crawler_mod
         filters_mod = sys.modules[crawler_mod.is_generic_index_url.__module__]
         extractors_mod = sys.modules[crawler_mod.recover_material_context.__module__]
+        host_mod = sys.modules[crawler_mod._build_other_ministry_domains_map.__module__]
+        fetcher_mod = sys.modules[crawler_mod.fetch_url.__module__]
         self.assertIs(crawler_mod.MINISTRY_DOMAINS, filters_mod.MINISTRY_DOMAINS)
         self.assertIs(crawler_mod._MINISTRY_EXCLUSIONS_MAP, filters_mod._MINISTRY_EXCLUSIONS_MAP)
         self.assertIs(crawler_mod._MATERIAL_DIR_PREFIX_MAP, extractors_mod._MATERIAL_DIR_PREFIX_MAP)
+        self.assertIs(crawler_mod._OTHER_MINISTRY_DOMAINS_MAP, host_mod._OTHER_MINISTRY_DOMAINS_MAP)
+        self.assertIs(crawler_mod.HOST_RATE_LIMITS, fetcher_mod.HOST_RATE_LIMITS)
+        self.assertIs(crawler_mod._LAST_REQUEST_TIME_BY_HOST, fetcher_mod._LAST_REQUEST_TIME_BY_HOST)
+        self.assertIs(crawler_mod._RUN_HTML_CACHE, fetcher_mod._RUN_HTML_CACHE)
 
     def test_merged_drifted_functions(self):
         """統合済み3関数の最新仕様が crawler_modules 経由で正常動作すること"""
