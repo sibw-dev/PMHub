@@ -218,6 +218,24 @@ class CustomHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=BASE_DIR, **kwargs)
 
+    def translate_path(self, path):
+        parsed_path = urllib.parse.urlparse(path).path
+        if parsed_path in ("/", "/index.html"):
+            return os.path.join(BASE_DIR, "docs", "index.html")
+        resolved = super().translate_path(path)
+        if os.path.exists(resolved):
+            return resolved
+        if not parsed_path.startswith(("/admin/", "/api/", "/docs/")):
+            docs_root = os.path.abspath(os.path.join(BASE_DIR, "docs"))
+            prefixed = "/docs" + (parsed_path if parsed_path.startswith("/") else "/" + parsed_path)
+            docs_candidate = os.path.abspath(super().translate_path(prefixed))
+            try:
+                if os.path.commonpath([docs_root, docs_candidate]) == docs_root and os.path.isfile(docs_candidate):
+                    return docs_candidate
+            except ValueError:
+                pass
+        return resolved
+
     def end_headers(self):
         self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
         self.send_header('Pragma', 'no-cache')

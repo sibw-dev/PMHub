@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
 > **最終更新**: 2026-12-20  
-> **最新 Drop**: **Drop 167**（2026-12-20 完了）  
-> **次期予定 Drop**: **Drop 168**（Track [Compliance] 等）  
+> **最新 Drop**: **Drop 168**（2026-12-20 完了）  
+> **次期予定 Drop**: **Drop 169**（Track [Compliance] 等）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -25,7 +25,7 @@
 | **Track [Core-Policy-Filter]** | **「重要政策会議のみ」絞り込み機能** | **国家の基本方針・中核アジェンダを審議する重要会議体のワンクリック絞り込み**<br>内閣府設置法第18条に基づく重要政策に関する会議（経済財政諮問会議、総合科学技術・イノベーション会議、中央防災会議、男女共同参画会議、国家戦略特区諮問会議等）および主要閣僚会議・基幹審議会を定義。DBへのフラグ/設定追加と公開ポータルUIへのクイック絞り込みトグル新設。 | **1,700超の会議体から最重要アジェンダへ瞬時にアクセス** | **【構想中】** |
 | **Track [Search]** | **全文検索エンジン統合**<br>(PMM資産連携・分離FTS5 DB構築) | **PMM ローカル資産（PDF/HTML・約13.3万件）を活用した分離型全文検索エンジンの構築**<br>マスターDB（`admin/pmhub.db`）の肥大化を防ぐため全文検索専用DB（`admin/pmhub_fts.db`）を分離・`ATTACH` 結合するアーキテクチャを採用。`admin/pmm/text_extractor.py` によるインクリメンタル本文抽出（中断耐性付き）、FTS5 `trigram` インデックス構築、検索API（`/api/search`）、およびローカル管理画面（`admin/admin_dashboard.html`）を主軸としつつローカルサーバー起動時は公開ポータルUIからも全文検索可能なハイブリッドUIの実装（No Leakage 原則厳守） | **約13.3万件の配付資料・会議体資料の高速本文横断検索** | **【構想中】**<br>（DB・PMM基盤完了済 / 着手可能） |
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
-| **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【未着手】**<br>（方針決定: ライセンス種別・権利者名） |
+| **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（Drop 168: C-02 完了 / C-07 一部対応） |
 
 ### 1-2. 各Trackの詳細
 
@@ -88,12 +88,12 @@
   | ID | 重大度 | 観点 | 検出内容 | 是正方針 |
   |:---:|:---:|:---|:---|:---|
   | **C-01** | **高** | リポジトリのライセンス | ルートに `LICENSE`・`NOTICE`・`THIRD_PARTY_LICENSES` が存在せず、README にも記載なし。GitHub の `licenseInfo` は `null`。公開リポジトリは既定で「全権利留保」だが、`docs/index.html` は「メタデータは…自由にご利用いただけます」と案内しており矛盾。 | 公開方針（OSS化／閲覧のみ）を決定し、コードの `LICENSE`（権利者名・年）を追加。データ（`docs/data*.json`）の利用条件をコードと別に定義し README に明記。 |
-  | **C-02** | 中 | プライバシー | `docs/index.html`（ウォッチリスト画面・アバウト）が「外部サーバーへ…送信されることは一切ありません」と断言する一方、`fonts.googleapis.com` / `fonts.gstatic.com` / `cdn.jsdelivr.net` を読み込み、閲覧時に IP・User-Agent が第三者へ送信される。ホスティング側にもアクセスログが残る。 | 文面を実態に合わせて修正、またはフォント・Chart.js を `docs/` へ自社同梱（OFL / MIT のライセンス文を併せて同梱）。 |
+  | **C-02** | 中 | プライバシー | `docs/index.html`（ウォッチリスト画面・アバウト）が「外部サーバーへ…送信されることは一切ありません」と断言する一方、`fonts.googleapis.com` / `fonts.gstatic.com` / `cdn.jsdelivr.net` を読み込み、閲覧時に IP・User-Agent が第三者へ送信される。ホスティング側にもアクセスログが残る。 | **完了（Drop 168）**: Chart.js 4.4.8 を `docs/vendor/chartjs/` へ自社同梱（MIT 同梱）、欧文・等幅フォントを OS 標準システムフォント化、日本語フォント `Noto Sans JP` は Google Fonts CDN 維持とし、CSP・プライバシー文面を実態に整合。 |
   | **C-03** | 中 | 外部データの権利 | 各府省庁の公開情報を収集・再配布しているが、各府省の利用規約（政府標準利用規約2.0等）に沿った出典・加工表示、第三者著作物の例外の扱いが未整備。 | 取得元ごとの利用条件を整理し、サイト・README に出典・加工の旨と再配布範囲（メタデータとリンクのみ）を明記。 |
   | **C-04** | 中 | 外部データの権利 | クローラーに `robots.txt` 参照処理がなく、User-Agent がブラウザ偽装（`Mozilla/5.0 … Chrome/130`）。レート制限（0.35秒以上）は実装済み。 | 識別可能な UA（連絡先付き）へ変更、または `robots.txt`・各省庁規約の遵守ポリシーを策定して `AGENTS.md` に反映。 |
   | **C-05** | 中 | 機密・ローカル情報 | 未追跡の `admin/check.xlsx` の内容が未確認で、`.gitignore` に `*.xlsx` がなく公開リポジトリへの誤コミットのおそれ。 | 内容確認のうえ削除、または `.gitignore` へ追加。 |
   | **C-06** | 中 | 機密情報 | `.gitignore` に `.env*`・`*.pem`・`*.key`・`credentials*` の除外がない（Gemini API キーは環境変数 `GEMINI_API_KEY` 運用）。 | 該当パターンを `.gitignore` へ追加。 |
-  | **C-07** | 低 | 帰属表示 | `THIRD_PARTY_LICENSES` がなく、Chart.js（MIT）・Google Fonts 3ファミリ（SIL OFL 1.1 想定・要一次確認）の表記がない。 | `THIRD_PARTY_LICENSES.md` を作成し、フッターまたはアバウトからリンク。 |
+  | **C-07** | 低 | 帰属表示 | `THIRD_PARTY_LICENSES` がなく、Chart.js（MIT）・Google Fonts 3ファミリ（SIL OFL 1.1 想定・要一次確認）の表記がない。 | **一部対応（Drop 168）**: `docs/vendor/THIRD_PARTY_LICENSES.txt`（Chart.js MIT 全文・システムフォント・Noto Sans JP OFL-1.1 記載）および `docs/vendor/chartjs/LICENSE.txt` を追加し、仕様・収集方針タブからリンク済。 |
   | **C-08** | 低 | 依存関係 | `requirements.txt` に Pillow（`scripts/generate_ogp.py`）の記載漏れ、バージョン下限指定のみでロックなし、コメントの文字化け。`chardet`（LGPL）・`certifi`（MPL-2.0）の間接依存は要一次確認。`google-generativeai` は非推奨SDKの可能性。 | Pillow 追記、バージョン固定とロック導入、`pip-licenses` 等でライセンス棚卸し、コメントの UTF-8 化、SDK 移行要否の確認。 |
   | **C-09** | 低 | アセット | `docs/ogp.png` 生成（`scripts/generate_ogp.py`）に Windows 同梱フォント（BIZ UDGothic / Meiryo / Yu Gothic / MS Gothic）を使用。生成画像の公開が EULA の範囲か未確定。 | EULA を確認。不明な場合は OFL の Noto Sans CJK で再生成。 |
   | **C-10** | 低 | リポジトリ表記 | GitHub の `homepageUrl` が廃止済みの `https://sibw-dev.github.io/PMHub/` のまま、`description` が空。 | ホームページ URL を `https://pmhub.sibw.dev/` に更新し、説明文を設定。 |
@@ -353,6 +353,7 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 165** | **`Track [Refactoring]` 第4弾: `admin_dashboard.js` の6モジュール分割 & イベント委譲化（R-3・優先度：中 完遂）** | **3,162行の管理コンソールJSモノリスを `admin/js/` タブ別分割＋インラインイベント完全撤廃＋旧 `file://` 案内整理**<br>1. **6モジュール分割（`admin/js/`）**: `admin_core.js`（397行）、`tab_crawler.js`（959行）、`tab_meetings.js`（492行）、`tab_councils.js`（828行）、`tab_rejected.js`（191行）、`tab_ministries.js`（267行）へ IIFE スコープ分離し、`admin_dashboard.js` はブートストラップ＆統一イベント委譲専任の **331行** へスリム化。<br>2. **インラインイベント全廃 & 重複/レガシー整理**: `admin_dashboard.html`（23箇所）・JS描画（35箇所）のインラインハンドラを `data-action` / `data-input-action` / `data-change-action` 委譲へ完全置換。重複 `escHtml`/`escAttr`、二重フィルタ登録、三重起動バインド、旧 `file://`＋`showOpenFilePicker` `.js` 正規表現フォールバック3箇所を `submitReportOrBackup()` へ統合撤廃。<br>3. **回帰ガード追加（`run_test_suite.py`, `test_js_runtime.js`）**: ケース1に `admin/js/*.js` 構文検査、ケース3にインラインイベント0件・旧 `file://` 記述0件・描画HTML検査を追加。 | **`admin_dashboard.js` 3,162→331行（−89.5%）、統合10/10ケース＋単体14/14種完全合格（20.13s）** |
 | **Drop 166** | **`Track [Refactoring]` 第5弾: 旧スクリプト整理 & `admin/` 基準単一 import 統一（R-8 + R-6）** | **旧世代スクリプト3本撤去・現役純粋関数移設・内部二重 import ボイラープレート完全撤廃**<br>1. **R-8**: `is_kangxi_or_supplement` / `count_kangxi_chars` / `scan_dataset_kangxi_stats` を `admin/utils.py` へ、`ORGANIZATION_DOC_KEYWORDS` / `_is_ministry_excluded_title` / `is_junk_meeting` を `admin/crawler_modules/filters.py`（DAG維持）へ移設し、`batch_normalize_data.py`・`cleanup_nav_meetings.py`・`ai_autonomous_verifier.py` の3本を削除（`apply_report.py` は現役維持）。<br>2. **R-6**: `admin/_bootstrap.py` 新設およびサブディレクトリCLI群への `_ADMIN_DIR` 登録追加により、`admin/`・`testing/` 全域の内部 `try: from admin.xxx except ImportError` 二重 import および `admin.*` 参照を単一 `admin/` 基準パスへ完全統一。<br>3. **ASTガード追加（`test_crawler_foundation.py`）**: `test_no_internal_dual_import_boilerplate`・`test_migrated_legacy_helpers` を追加。 | **内部二重import 0件・`admin.*` 参照0件・CLI全8種疎通OK、統合10/10ケース＋単体14/14種完全合格（20.43s）** |
 | **Drop 167** | **`Track [Refactoring]` 最終弾: `discover_councils.py` & `run_test_suite.py` モジュール分割（R-7・Track完遂）** | **ディスカバリーパイプライン共通ヘルパー抽出と統合テストスイートの層別モジュール分離**<br>1. **`admin/discovery_modules/pipeline_helpers.py` 新設（435行）**: `SUB_COUNCIL_KEYWORDS`・`is_suffix_duplicate_candidate`・`build_discovery_indexes`・`validate_and_resolve_news_candidate`・`allocate_council_record`・`persist_discovered_councils_and_sync` を分離し、`__init__.py` 経由で互換再エクスポート。`discover_councils.py` は `_run_llm_digest_discovery` / `_merge_normal_discovery_results` / `_emit_discovery_summary` 抽出および到達不能な重複 `return` 削除で 1,133→**749行**（−33.9%）。<br>2. **`testing/suites/` 新設（3モジュール）**: `syntax_and_links.py`（439行: L1+L2、ケース1対象に `crawler_modules` / `discovery_modules` / `tools` / `testing/suites` 追加）、`data_integrity.py`（343行: L3）、`crawler_integrity.py`（257行: L4+L5）へ分離。`run_test_suite.py` はランナー兼再エクスポート専任で 1,432→**439行**（−69.3%）。<br>3. **単体テスト追加（`test_discover_councils.py`）**: `is_suffix_duplicate_candidate`・`build_discovery_indexes`・`allocate_council_record` の検証3件を追加。 | **`discover_councils.py` −33.9%・`run_test_suite.py` −69.3%、統合10/10ケース＋単体14/14種完全合格（20.84s）、`Track [Refactoring]` 完遂** |
+| **Drop 168** | **`Track [Compliance]` C-02 / C-07: Chart.js 自社同梱・欧文/等幅システムフォント化・`Noto Sans JP` CDN 維持 & ローカル配信修正** | **Chart.js 同梱（MIT）＋軽量フォント方針（欧文/等幅 OS 標準・日本語 `Noto Sans JP` Google Fonts 維持）＋ローカルサーバー `/` 解決**<br>1. **Chart.js 4.4.8 自社同梱（`docs/vendor/chartjs/`）**: `chart.umd.min.js`（206,553 bytes / SHA-384 一致確認済）・`LICENSE.txt`（MIT 全文）・`docs/vendor/THIRD_PARTY_LICENSES.txt` を配置し、`<script src="/vendor/chartjs/chart.umd.min.js">` へ切替。<br>2. **フォント方針整合**: `docs/index.html`・`admin/admin_dashboard.html` の Google Fonts 読込を `Noto Sans JP` のみへ整理（`Inter`・`JetBrains Mono` 削除）。`docs/styles.css`・`admin/admin_dashboard.css` の欧文/等幅を OS 標準システムフォントスタックへ置換（`docs/styles.css` 本文のみ `'Noto Sans JP'` 維持）。<br>3. **CSP・文面・キャッシュ・ガード・ローカル配信**: CSP の `script-src`/`connect-src` を `'self'` 基準へ厳格化（`style-src`/`font-src` のみ Google Fonts 許可）。プライバシー方針を実態に整合し `/vendor/THIRD_PARTY_LICENSES.txt` をリンク。`docs/_headers` に `/vendor/*` 長期キャッシュ、`.zap/rules.tsv` 更新、`testing/test_js_runtime.js` 検証更新、`admin/server.py` `translate_path()` によるルート資産解決修正と `test_admin_server.py` 回帰テスト追加。 | **jsDelivr 参照 0 件・増分約206 KB・`Noto Sans JP` CDN 維持・ローカル `/` 配信200 OK、統合10/10ケース＋単体14/14種完全合格** |
 
 ---
 
@@ -5644,3 +5645,35 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
 #### 4. 次回クロール時の挙動・影響とネクストアクション
 - **次回クロールへの影響**: ディスカバリーおよびテストスイートのモジュール分割・互換ファサード維持のみであり、クロール判定ロジック・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷（同一ホスト直列化・0.35秒以上待機）への影響はない。
 - **次回アクション**: **Drop 168** 以降、**Track [Compliance]**（ライセンス・出典表記・プライバシー文面等、方針決定後）または **Track [Core-Policy-Filter]** / **Track [Search]** へ着手可能。
+
+### Drop 168: `Track [Compliance]` C-02 / C-07 — Chart.js 自社同梱・欧文/等幅システムフォント化・`Noto Sans JP` CDN 維持 & ローカル配信修正 (2026-12-20 完了)
+
+#### 1. 背景と目的
+- **プライバシー観点の外部 CDN 整理（C-02）・帰属表示整備（C-07）およびローカル配信不具合解消**:
+  公開ポータル（`docs/index.html`）および管理画面（`admin/admin_dashboard.html`）で外部 CDN（jsDelivr 経由の Chart.js 4.4.8 および Google Fonts 3ファミリ）を利用していた状態に対し、容量と表示品質・プライバシー方針のバランスを踏まえ、**Chart.js 4.4.8（約206 KB）は MIT ライセンス全文とともに自社同梱、欧文・等幅フォント（Inter / JetBrains Mono）は OS 標準システムフォント化、日本語フォント（Noto Sans JP・約5.47 MB）は Google Fonts CDN 維持**とし、プライバシー方針文面を実態に整合させる。
+
+#### 2. 主要な施策・修正内容
+1. **Chart.js 4.4.8 および MIT ライセンス文の自社同梱（`docs/vendor/`）**:
+   - `docs/vendor/chartjs/chart.umd.min.js`（206,553 bytes、SHA-384 `T/4KgSWuZEPozpPz7rnnp/5lDSnpY1VPJCojf1S81uTHS1E38qgLfMgVsAeRCWc4` 一致確認済）。
+   - `docs/vendor/chartjs/LICENSE.txt`（MIT License 全文）および `docs/vendor/THIRD_PARTY_LICENSES.txt`（Chart.js 4.4.8 MIT 全文、欧文・等幅システムフォント、日本語 `Noto Sans JP` Google Fonts / OFL-1.1 記載）を追加。
+2. **HTML・CSP・プライバシー方針文面更新**:
+   - `docs/index.html`: Google Fonts `<link>` を `Noto Sans JP`（wght 400/500/700/800）のみへ整理し、Chart.js を `<script src="/vendor/chartjs/chart.umd.min.js"></script>` へ切替。CSP `<meta>` は `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';` とした（`cdn.jsdelivr.net` を撤去）。仕様・収集方針タブ「プライバシー方針」を実態（ローカルストレージ保存・解析ツール不使用・Chart.js 自社同梱・`Noto Sans JP` 配信で Google Fonts 接続・ホスティングアクセスログ）に合わせて更新し、`/vendor/THIRD_PARTY_LICENSES.txt` へリンク。
+   - `admin/admin_dashboard.html`: Google Fonts `<link>` を `Noto Sans JP`（wght 400/600/700）のみへ整理。
+3. **CSS フォントスタック更新**:
+   - `docs/styles.css` の `body` を `-apple-system, BlinkMacSystemFont, "Segoe UI", 'Noto Sans JP', "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif` へ、`docs/styles.css`（5箇所）・`admin/admin_dashboard.css`（9箇所）の `'JetBrains Mono', monospace` を `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace` へ置換。
+4. **キャッシュ・ZAP ルール・再発防止テスト更新**:
+   - `docs/_headers`: 既存の `*.pages.dev` 向け `X-Robots-Tag: noindex, nofollow` を維持し、`/vendor/*` に `Cache-Control: public, max-age=31536000, immutable` を追記。
+   - `.zap/rules.tsv`: `10017` / `90003` のコメントを確定方針に合わせて更新（TAB 区切り・ルール維持）。
+   - `testing/test_js_runtime.js`: `crypto` による Chart.js SHA-384 一致検証、MIT ライセンスファイル検証、`cdn.jsdelivr.net` 0 件、CSP `script-src`/`connect-src` の `'self'` 制限、Google Fonts の `Noto Sans JP` 限定、CSS 旧欧文/等幅 Web フォント名 0 件チェックを組み込み。
+5. **ローカル管理サーバーのルートパス資産解決対応（`admin/server.py`, `testing/test_admin_server.py`）**:
+   - Drop 159 のルートパス（`/`）基準統一以降、`http://localhost:8000/docs/index.html` 開封時に `/styles.css`・`/app.js`・`/vendor/*`・`/data_archive_*.json` 等が 404 となっていた問題を、`CustomHandler.translate_path()` の `docs/` フォールバック解決（および `/` → `docs/index.html`）で解消。
+   - `testing/test_admin_server.py` に `test_root_portal_and_docs_assets_resolution` 回帰テストを追加（`/`・`/docs/index.html`・`/styles.css?v=20261209`・`/app.js?v=20261209`・`/vendor/chartjs/chart.umd.min.js`・`/vendor/THIRD_PARTY_LICENSES.txt` が 200、未存在パスが 404）。
+
+#### 3. 達成された指標・成果
+- **外部 CDN 整理**: `cdn.jsdelivr.net` 参照 **0件**、Google Fonts 参照は `Noto Sans JP` のみ（`Inter` / `JetBrains Mono` **0件**）。
+- **リポジトリ増分**: Chart.js 4.4.8 本体（206,553 bytes）＋ライセンス文書 2 件のみ（Web フォントバイナリ増分 **0 bytes**）。
+- **ローカル配信整合性**: `/` および `/docs/index.html` 経由の全主要資産が `200 OK` で解決。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**: 公開ポータルおよびローカル管理画面の静的アセット・CSP・CSS・テストガード変更のみであり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷への影響はない。
+- **次回アクション**: `feature/drop168-system-fonts-and-local-chartjs` の `main` マージ・`origin/main` push 可否を確認後、**Drop 169** 以降で `Track [Compliance]` の残課題（C-01 `LICENSE` 方針決定、C-03/C-04、C-05/C-06、C-10 等）へ進む。

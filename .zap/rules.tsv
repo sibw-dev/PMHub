@@ -10,8 +10,8 @@
 10049	IGNORE	(Storable and Cacheable Content - local HTTP server)
 10050	IGNORE	(Retrieved from Cache - local HTTP server)
 10036	IGNORE	(Server Leaks Version Information via Server Header - local Python SimpleHTTP test server)
-10017	IGNORE	(Cross-Domain JavaScript Source File Inclusion - verified Chart.js CDN with SHA-384 SRI)
-90003	IGNORE	(Sub Resource Integrity Attribute Missing - residual alert on dynamic Google Fonts CSS which cannot use static SRI; external JS is enforced via SRI Quality Gate)
+10017	IGNORE	(Cross-Domain JavaScript Source File Inclusion - Drop 168: Chart.js is self-hosted under /vendor/chartjs/; kept as baseline rule)
+90003	IGNORE	(Sub Resource Integrity Attribute Missing - residual alert on dynamic Google Fonts CSS for Noto Sans JP; Chart.js is self-hosted and SHA-384 verified by test_js_runtime.js)
 
 # Security headers typically managed by HTTP server/CDN/Proxy in production (unavailable in python3 http.server; HTML <meta> CSP is enforced in docs/index.html) -> WARN
 10015	WARN	(Re-examine Cache-control Directives)

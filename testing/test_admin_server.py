@@ -325,6 +325,24 @@ class TestAdminServer(unittest.TestCase):
             )
             mock_clear.assert_called_once_with(server.DATA_JSON_FILE)
 
+    def test_root_portal_and_docs_assets_resolution(self):
+        """ルートパス基準の公開ポータル資産が / および /docs/index.html 経由で 200 解決され、未存在パスは 404 になること"""
+        for path in (
+            "/",
+            "/docs/index.html",
+            "/styles.css?v=20261209",
+            "/app.js?v=20261209",
+            "/vendor/chartjs/chart.umd.min.js",
+            "/vendor/THIRD_PARTY_LICENSES.txt",
+        ):
+            status, _, body = self._request(path)
+            self.assertEqual(status, 200, f"Expected 200 OK for {path}, got {status}")
+            if path in ("/", "/docs/index.html"):
+                self.assertIn("政策会議ウォッチ", body)
+
+        status_404, _, _ = self._request("/nonexistent-asset-xyz.css")
+        self.assertEqual(status_404, 404)
+
 
 if __name__ == "__main__":
     unittest.main()
