@@ -14,49 +14,68 @@ document.addEventListener('DOMContentLoaded', async () => {
   let dataLastModified = '';
   let loadSuccess = false;
   let loadErrorMessage = '';
+  const APP_DATA = {
+    councils: [],
+    meetings: [],
+    ministries: {},
+    categories: {},
+    docTypes: {},
+    initialWatchedCouncilIds: [],
+    lastCrawlTime: '',
+    dataLastModified: '',
+    hasArchive: false,
+    archiveFiles: [],
+    totalMeetingsCount: 0,
+    totalMaterialsCount: 0
+  };
+
+  function syncWindowDataGlobals(store) {
+    window.COUNCILS = store.councils;
+    window.MEETINGS = store.meetings;
+    window.MINISTRIES = store.ministries;
+    window.CATEGORIES = store.categories;
+    window.DOC_TYPES = store.docTypes;
+    window.INITIAL_WATCHED_COUNCIL_IDS = store.initialWatchedCouncilIds;
+    window.LAST_CRAWL_TIME = store.lastCrawlTime;
+    window.DATA_LAST_MODIFIED = store.dataLastModified;
+    window.HAS_ARCHIVE = store.hasArchive;
+    window.ARCHIVE_FILES = store.archiveFiles;
+    window.TOTAL_MEETINGS_COUNT = store.totalMeetingsCount;
+    window.TOTAL_MATERIALS_COUNT = store.totalMaterialsCount;
+  }
+
   try {
     const res = await fetch('/data.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}: Failed to load data.json`);
     dataLastModified = (res.headers && typeof res.headers.get === 'function') ? (res.headers.get('Last-Modified') || '') : '';
     const data = await res.json();
-    window.COUNCILS = (data.councils || []).filter(c => c.status !== 'pending');
-    window.MEETINGS = data.meetings || [];
-    window.MINISTRIES = data.ministries || {};
-    window.CATEGORIES = data.categories || {};
-    window.DOC_TYPES = data.docTypes || {};
-    window.INITIAL_WATCHED_COUNCIL_IDS = data.initialWatchedCouncilIds || [];
-    window.LAST_CRAWL_TIME = data.lastCrawlTime || '';
-    window.DATA_LAST_MODIFIED = dataLastModified;
-    window.HAS_ARCHIVE = !!data.hasArchive;
-    window.ARCHIVE_FILES = Array.isArray(data.archiveFiles) ? data.archiveFiles : (data.hasArchive ? ['data_archive.json'] : []);
-    window.TOTAL_MEETINGS_COUNT = typeof data.totalMeetingsCount === 'number' ? data.totalMeetingsCount : (data.meetings || []).length;
-    window.TOTAL_MATERIALS_COUNT = typeof data.totalMaterialsCount === 'number' ? data.totalMaterialsCount : 0;
+    APP_DATA.councils = (data.councils || []).filter(c => c.status !== 'pending');
+    APP_DATA.meetings = data.meetings || [];
+    APP_DATA.ministries = data.ministries || {};
+    APP_DATA.categories = data.categories || {};
+    APP_DATA.docTypes = data.docTypes || {};
+    APP_DATA.initialWatchedCouncilIds = data.initialWatchedCouncilIds || [];
+    APP_DATA.lastCrawlTime = data.lastCrawlTime || '';
+    APP_DATA.dataLastModified = dataLastModified;
+    APP_DATA.hasArchive = !!data.hasArchive;
+    APP_DATA.archiveFiles = Array.isArray(data.archiveFiles) ? data.archiveFiles : (data.hasArchive ? ['data_archive.json'] : []);
+    APP_DATA.totalMeetingsCount = typeof data.totalMeetingsCount === 'number' ? data.totalMeetingsCount : APP_DATA.meetings.length;
+    APP_DATA.totalMaterialsCount = typeof data.totalMaterialsCount === 'number' ? data.totalMaterialsCount : 0;
     loadSuccess = true;
   } catch(e) {
     console.error('Data loading error:', e);
     loadErrorMessage = e.message || 'データ取得エラー';
-    window.COUNCILS = [];
-    window.MEETINGS = [];
-    window.MINISTRIES = {};
-    window.CATEGORIES = {};
-    window.DOC_TYPES = {};
-    window.INITIAL_WATCHED_COUNCIL_IDS = [];
-    window.LAST_CRAWL_TIME = '';
-    window.DATA_LAST_MODIFIED = '';
-    window.HAS_ARCHIVE = false;
-    window.ARCHIVE_FILES = [];
-    window.TOTAL_MEETINGS_COUNT = 0;
-    window.TOTAL_MATERIALS_COUNT = 0;
   }
+  syncWindowDataGlobals(APP_DATA);
 
-  const COUNCILS = window.COUNCILS || [];
-  const MEETINGS = window.MEETINGS || [];
-  const MINISTRIES = window.MINISTRIES || {};
-  const CATEGORIES = window.CATEGORIES || {};
-  const DOC_TYPES = window.DOC_TYPES || {};
-  const INITIAL_WATCHED_COUNCIL_IDS = window.INITIAL_WATCHED_COUNCIL_IDS || [];
-  const LAST_CRAWL_TIME = window.LAST_CRAWL_TIME || '';
-  const DATA_LAST_MODIFIED = window.DATA_LAST_MODIFIED || dataLastModified;
+  const COUNCILS = APP_DATA.councils;
+  const MEETINGS = APP_DATA.meetings;
+  const MINISTRIES = APP_DATA.ministries;
+  const CATEGORIES = APP_DATA.categories;
+  const DOC_TYPES = APP_DATA.docTypes;
+  const INITIAL_WATCHED_COUNCIL_IDS = APP_DATA.initialWatchedCouncilIds;
+  const LAST_CRAWL_TIME = APP_DATA.lastCrawlTime;
+  const DATA_LAST_MODIFIED = APP_DATA.dataLastModified || dataLastModified;
   const validCouncilIdsSet = new Set(COUNCILS.map(c => c.id));
 
   const DEFAULT_CATEGORY_LABELS = {
@@ -693,23 +712,39 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // --- EVENT LISTENERS ---
-  function setupEventListeners() {
-    // Theme toggle
+  function copyCouncilShareUrl(cid) {
+    if (!cid) return;
+    const shareUrl = buildShareUrl({ focusedCouncilId: cid });
+    copyTextToClipboard(shareUrl).then((ok) => {
+      showToast(ok ? '会議体の直リンクURLをコピーしました 🔗' : 'URLのコピーに失敗しました');
+    });
+  }
+
+  function copyMeetingShareUrl(mid) {
+    if (!mid) return;
+    const mObj = MEETINGS.find(m => m && m.id === mid);
+    const shareUrl = buildShareUrl({
+      focusedCouncilId: (mObj && mObj.councilId) || null,
+      focusedMeetingId: mid
+    });
+    copyTextToClipboard(shareUrl).then((ok) => {
+      showToast(ok ? '開催回の直リンクURLをコピーしました 🔗' : 'URLのコピーに失敗しました');
+    });
+  }
+
+  function bindHeaderAndNavEvents() {
     el.themeToggleBtn.addEventListener('click', toggleTheme);
 
-    // AI Summary Feature Flag toggle
     if (el.aiSummaryToggleBtn) {
       updateAiSummaryButtonUI();
       el.aiSummaryToggleBtn.addEventListener('click', toggleAiSummaryFeature);
     }
 
-    // Brand logo reset
     el.brandLogo.addEventListener('click', () => {
       switchTab('main');
       resetFilters();
     });
 
-    // Navigation Tabs
     el.navTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const tabName = tab.getAttribute('data-tab');
@@ -717,7 +752,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
 
-    // Search & Filter listeners
+    if (el.modeByCouncilBtn) {
+      el.modeByCouncilBtn.addEventListener('click', () => switchViewMode('BY_COUNCIL'));
+    }
+    if (el.modeByDateBtn) {
+      el.modeByDateBtn.addEventListener('click', () => switchViewMode('BY_DATE'));
+    }
+
+    if (el.backToAllCouncilsBtn) {
+      el.backToAllCouncilsBtn.addEventListener('click', () => {
+        exitSingleCouncilMode({ rerender: true });
+      });
+    }
+  }
+
+  function bindFilterAndSearchEvents() {
     let searchDebounceTimer = null;
     el.searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value.trim();
@@ -803,7 +852,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderMainView();
     });
 
-    // Quick Keyword Chips
     el.keywordChips.forEach(chip => {
       chip.addEventListener('click', () => {
         const kw = chip.getAttribute('data-keyword');
@@ -821,26 +869,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderMainView();
       });
     });
+  }
 
-    // Mode Toggle Buttons
-    if (el.modeByCouncilBtn) {
-      el.modeByCouncilBtn.addEventListener('click', () => switchViewMode('BY_COUNCIL'));
-    }
-    if (el.modeByDateBtn) {
-      el.modeByDateBtn.addEventListener('click', () => switchViewMode('BY_DATE'));
-    }
-
-    // Export Data Button
+  function bindShareAndExportEvents() {
     el.exportDataBtn.addEventListener('click', exportFilteredData);
 
-    // Back from Single Council Mode
-    if (el.backToAllCouncilsBtn) {
-      el.backToAllCouncilsBtn.addEventListener('click', () => {
-        exitSingleCouncilMode({ rerender: true });
-      });
-    }
-
-    // Share URL Buttons
     if (el.copyShareUrlBtn) {
       el.copyShareUrlBtn.addEventListener('click', async () => {
         const shareUrl = buildShareUrl();
@@ -876,7 +909,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    // Modal close listeners (× button, overlay click, Escape key)
+    if (el.copyCitationBtn) {
+      el.copyCitationBtn.addEventListener('click', copyCitationText);
+    }
+  }
+
+  function bindModalEvents() {
     el.modalCloseBtn.addEventListener('click', closeModal);
     el.documentModalOverlay.addEventListener('click', (e) => {
       if (e.target === el.documentModalOverlay) closeModal();
@@ -886,12 +924,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         closeModal();
       }
     });
+  }
 
-    if (el.copyCitationBtn) {
-      el.copyCitationBtn.addEventListener('click', copyCitationText);
-    }
-
-    // Analytics chart controls
+  function bindAnalyticsEvents() {
     const ministryMetricBtnGroup = document.getElementById('ministryMetricBtnGroup');
     if (ministryMetricBtnGroup) {
       ministryMetricBtnGroup.addEventListener('click', (e) => {
@@ -912,7 +947,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       });
     }
+  }
 
+  function bindDelegatedDocumentEvents() {
     // Delegated UI interactions (replaces inline onclick/onkeydown handlers for CSP compliance)
     document.addEventListener('click', (e) => {
       const target = e.target;
@@ -961,30 +998,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       const shareCouncilBtn = target.closest('[data-share-council-id]');
       if (shareCouncilBtn) {
         if (typeof e.stopPropagation === 'function') e.stopPropagation();
-        const cid = shareCouncilBtn.getAttribute('data-share-council-id');
-        if (cid) {
-          const shareUrl = buildShareUrl({ focusedCouncilId: cid });
-          copyTextToClipboard(shareUrl).then((ok) => {
-            showToast(ok ? '会議体の直リンクURLをコピーしました 🔗' : 'URLのコピーに失敗しました');
-          });
-        }
+        copyCouncilShareUrl(shareCouncilBtn.getAttribute('data-share-council-id'));
         return;
       }
 
       const shareMeetingBtn = target.closest('[data-share-meeting-id]');
       if (shareMeetingBtn) {
         if (typeof e.stopPropagation === 'function') e.stopPropagation();
-        const mid = shareMeetingBtn.getAttribute('data-share-meeting-id');
-        if (mid) {
-          const mObj = MEETINGS.find(m => m && m.id === mid);
-          const shareUrl = buildShareUrl({
-            focusedCouncilId: (mObj && mObj.councilId) || null,
-            focusedMeetingId: mid
-          });
-          copyTextToClipboard(shareUrl).then((ok) => {
-            showToast(ok ? '開催回の直リンクURLをコピーしました 🔗' : 'URLのコピーに失敗しました');
-          });
-        }
+        copyMeetingShareUrl(shareMeetingBtn.getAttribute('data-share-meeting-id'));
         return;
       }
 
@@ -1000,33 +1021,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.addEventListener('keydown', (e) => {
       const target = e.target;
       if (!target || typeof target.closest !== 'function') return;
+
       const shareCouncilBtn = target.closest('[data-share-council-id]');
       if (shareCouncilBtn) {
         if (typeof e.stopPropagation === 'function') e.stopPropagation();
-        const cid = shareCouncilBtn.getAttribute('data-share-council-id');
-        if (cid) {
-          const shareUrl = buildShareUrl({ focusedCouncilId: cid });
-          copyTextToClipboard(shareUrl).then((ok) => {
-            showToast(ok ? '会議体の直リンクURLをコピーしました 🔗' : 'URLのコピーに失敗しました');
-          });
-        }
+        copyCouncilShareUrl(shareCouncilBtn.getAttribute('data-share-council-id'));
         return;
       }
 
       const shareMeetingBtn = target.closest('[data-share-meeting-id]');
       if (shareMeetingBtn) {
         if (typeof e.stopPropagation === 'function') e.stopPropagation();
-        const mid = shareMeetingBtn.getAttribute('data-share-meeting-id');
-        if (mid) {
-          const mObj = MEETINGS.find(m => m && m.id === mid);
-          const shareUrl = buildShareUrl({
-            focusedCouncilId: (mObj && mObj.councilId) || null,
-            focusedMeetingId: mid
-          });
-          copyTextToClipboard(shareUrl).then((ok) => {
-            showToast(ok ? '開催回の直リンクURLをコピーしました 🔗' : 'URLのコピーに失敗しました');
-          });
-        }
+        copyMeetingShareUrl(shareMeetingBtn.getAttribute('data-share-meeting-id'));
         return;
       }
 
@@ -1038,6 +1044,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       }
     });
+  }
+
+  function setupEventListeners() {
+    bindHeaderAndNavEvents();
+    bindFilterAndSearchEvents();
+    bindShareAndExportEvents();
+    bindModalEvents();
+    bindAnalyticsEvents();
+    bindDelegatedDocumentEvents();
   }
 
   // --- TAB SWITCHING ---
@@ -1626,6 +1641,116 @@ document.addEventListener('DOMContentLoaded', async () => {
     syncSelectVisibility(el.categorySelect, activeCategories, state.categoryFilter);
   }
 
+  function buildCouncilCardHTML(c, singleMode) {
+    const minInfo = MINISTRIES[c.ministry] || { name: c.ministry };
+    const isWatching = state.watchedCouncilIds.has(c.id);
+    const pastYearDisplay = formatPastYearCountDisplay(c);
+    const latestDateDisplay = getCouncilLatestDate(c);
+    const isExpanded = singleMode || state.expandedCouncilIds.has(c.id);
+    let councilMeetings = (meetingsByCouncilMap.get(c.id) || []).slice().sort((a, b) => {
+      const da = a.date ? a.date.replace(/-/g, '/') : '';
+      const db = b.date ? b.date.replace(/-/g, '/') : '';
+      return db.localeCompare(da);
+    });
+
+    if (!singleMode && state.searchQuery) {
+      const queries = normalizeForSearch(state.searchQuery).split(/[\s　]+/).filter(k => k);
+      const matchCouncil = queries.every(q => 
+        normalizeForSearch(c.name).includes(q) || 
+        normalizeForSearch(minInfo.name).includes(q) || 
+        normalizeForSearch(c.description).includes(q)
+      );
+      // If the council itself doesn't match all keywords, filter its meetings so we only show the matching ones
+      if (!matchCouncil) {
+        councilMeetings = councilMeetings.filter(m => {
+          const mName = m.name || '';
+          return queries.every(q => {
+            return normalizeForSearch(mName).includes(q) ||
+              (m.summary ? normalizeForSearch(m.summary).includes(q) : false) ||
+              (m.tags ? m.tags.some(t => t && normalizeForSearch(t).includes(q)) : false) ||
+              (m.materials ? m.materials.some(mat => normalizeForSearch(mat.name).includes(q)) : false);
+          });
+        });
+      }
+    }
+
+    // 会議体カードを展開した際は、その会議体のすべての回の資料を表示（ただし検索キーワードに合致するもののみに絞り込み）
+    const meetingsHTML = councilMeetings.length > 0 ? councilMeetings.map(m => {
+      const isNew = Boolean(m.isNewlyDiscovered);
+      return `
+        <div class="meeting-row ${isNew ? 'meeting-row-new' : ''}">
+          <div class="meeting-row-header">
+            <span class="meeting-row-title">
+              ${isNew ? '<span class="badge-new-arrival" style="margin-right: 0.35rem;">新着</span>' : ''}
+              ${escapeHtml(m.name || '')}
+              <a href="${escapeHtml(sanitizeUrl(m.officialUrl))}" target="_blank" rel="noopener noreferrer" class="inline-link-icon" title="一次ソースを開く">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </span>
+            <span class="meeting-row-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              ${formatDate(m.date)}
+              <button class="btn-share-icon" type="button" data-share-meeting-id="${escapeHtml(m.id)}" title="この開催回の直リンクURLをコピー" aria-label="この開催回のURLをコピー">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </button>
+            </span>
+          </div>
+          ${(state.enableAiSummary && m.summary) ? `<div class="meeting-row-summary">${escapeHtml(m.summary)}</div>` : ''}
+          ${renderMaterialsAccordionHTML(m.materials, m.id, m.officialUrl)}
+        </div>
+      `;
+    }).join('') : `<div class="meeting-row-no-data">開催記録はありません</div>`;
+
+    return `
+        <div class="council-accordion-card ${isExpanded ? 'expanded' : ''}${singleMode ? ' single-council-card' : ''}" id="council-card-${c.id}">
+          <div class="council-accordion-header" data-council-id="${escapeHtml(c.id)}" ${singleMode ? '' : `role="button" tabindex="0" aria-expanded="${isExpanded ? 'true' : 'false'}" aria-controls="council-body-${c.id}"`}>
+            <div class="council-header-left">
+              <div class="council-header-top-row">
+                <span class="badge-ministry ${c.ministry}">${minInfo.name}</span>
+                <span class="badge-category">${getCategoryLabel(c.category)}</span>
+                ${(Boolean(c.isNewlyDiscovered) || councilMeetings.some(m => m.isNewlyDiscovered)) ? `<span class="badge-new-arrival">新着${councilMeetings.filter(m => m.isNewlyDiscovered).length > 0 ? ` ${councilMeetings.filter(m => m.isNewlyDiscovered).length}件` : ''}</span>` : ''}
+                <div class="council-top-actions">
+                  <button class="btn-share-inline" type="button" data-share-council-id="${escapeHtml(c.id)}" title="この会議体のURLをコピー">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    URL
+                  </button>
+                  <button class="btn-watchlist-toggle ${isWatching ? 'watching' : ''}" data-watchlist-council-id="${escapeHtml(c.id)}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="${isWatching ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    ${isWatching ? 'ウォッチ中' : 'ウォッチ'}
+                  </button>
+                </div>
+              </div>
+              <span class="council-header-title">
+                ${escapeHtml(c.name)}
+                <a href="${escapeHtml(sanitizeUrl(c.officialUrl))}" target="_blank" rel="noopener noreferrer" class="inline-link-icon" title="公式トップページを開く">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </span>
+              <span class="council-header-desc">${escapeHtml(c.description)}</span>
+            </div>
+            <div class="council-header-right">
+              <div class="council-header-meta">
+                <span>最新開催: <strong>${latestDateDisplay}</strong></span>
+                <span>全期間: <strong>${meetingCounts[c.id] || 0}回</strong></span>
+                <span>過去1年: <strong style="color: var(--accent-secondary);">${pastYearDisplay}</strong></span>
+              </div>
+              <span class="council-expand-arrow">▼</span>
+            </div>
+          </div>
+          <div class="council-meetings-body" id="council-body-${c.id}" role="region" aria-label="${escapeHtml(c.name)}">
+            ${(Array.isArray(c.materials) && c.materials.length > 0) ? `
+              <div class="council-common-materials-wrapper">
+                ${renderMaterialsAccordionHTML(c.materials, 'council-' + c.id, c.officialUrl, '会議体の資料リストを開く（構成員名簿・設置根拠等）')}
+              </div>
+            ` : ''}
+            <div class="council-meetings-list">
+              ${meetingsHTML}
+            </div>
+          </div>
+        </div>
+      `;
+  }
+
   function renderByCouncilView() {
     if (!el.councilsAccordionList) return;
 
@@ -1676,115 +1801,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    el.councilsAccordionList.innerHTML = sorted.map(c => {
-      const minInfo = MINISTRIES[c.ministry] || { name: c.ministry };
-      const isWatching = state.watchedCouncilIds.has(c.id);
-      const pastYearDisplay = formatPastYearCountDisplay(c);
-      const latestDateDisplay = getCouncilLatestDate(c);
-      const isExpanded = singleMode || state.expandedCouncilIds.has(c.id);
-      let councilMeetings = (meetingsByCouncilMap.get(c.id) || []).slice().sort((a, b) => {
-        const da = a.date ? a.date.replace(/-/g, '/') : '';
-        const db = b.date ? b.date.replace(/-/g, '/') : '';
-        return db.localeCompare(da);
-      });
-
-      if (!singleMode && state.searchQuery) {
-        const queries = normalizeForSearch(state.searchQuery).split(/[\s　]+/).filter(k => k);
-        const matchCouncil = queries.every(q => 
-          normalizeForSearch(c.name).includes(q) || 
-          normalizeForSearch(minInfo.name).includes(q) || 
-          normalizeForSearch(c.description).includes(q)
-        );
-        // If the council itself doesn't match all keywords, filter its meetings so we only show the matching ones
-        if (!matchCouncil) {
-          councilMeetings = councilMeetings.filter(m => {
-            const mName = m.name || '';
-            return queries.every(q => {
-              return normalizeForSearch(mName).includes(q) ||
-                (m.summary ? normalizeForSearch(m.summary).includes(q) : false) ||
-                (m.tags ? m.tags.some(t => t && normalizeForSearch(t).includes(q)) : false) ||
-                (m.materials ? m.materials.some(mat => normalizeForSearch(mat.name).includes(q)) : false);
-            });
-          });
-        }
-      }
-
-      // 会議体カードを展開した際は、その会議体のすべての回の資料を表示（ただし検索キーワードに合致するもののみに絞り込み）
-      const meetingsHTML = councilMeetings.length > 0 ? councilMeetings.map(m => {
-        const isNew = Boolean(m.isNewlyDiscovered);
-        return `
-        <div class="meeting-row ${isNew ? 'meeting-row-new' : ''}">
-          <div class="meeting-row-header">
-            <span class="meeting-row-title">
-              ${isNew ? '<span class="badge-new-arrival" style="margin-right: 0.35rem;">新着</span>' : ''}
-              ${escapeHtml(m.name || '')}
-              <a href="${escapeHtml(sanitizeUrl(m.officialUrl))}" target="_blank" rel="noopener noreferrer" class="inline-link-icon" title="一次ソースを開く">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </span>
-            <span class="meeting-row-date">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              ${formatDate(m.date)}
-              <button class="btn-share-icon" type="button" data-share-meeting-id="${escapeHtml(m.id)}" title="この開催回の直リンクURLをコピー" aria-label="この開催回のURLをコピー">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </button>
-            </span>
-          </div>
-          ${(state.enableAiSummary && m.summary) ? `<div class="meeting-row-summary">${escapeHtml(m.summary)}</div>` : ''}
-          ${renderMaterialsAccordionHTML(m.materials, m.id, m.officialUrl)}
-        </div>
-      `;
-      }).join('') : `<div class="meeting-row-no-data">開催記録はありません</div>`;
-
-      return `
-        <div class="council-accordion-card ${isExpanded ? 'expanded' : ''}${singleMode ? ' single-council-card' : ''}" id="council-card-${c.id}">
-          <div class="council-accordion-header" data-council-id="${escapeHtml(c.id)}" ${singleMode ? '' : `role="button" tabindex="0" aria-expanded="${isExpanded ? 'true' : 'false'}" aria-controls="council-body-${c.id}"`}>
-            <div class="council-header-left">
-              <div class="council-header-top-row">
-                <span class="badge-ministry ${c.ministry}">${minInfo.name}</span>
-                <span class="badge-category">${getCategoryLabel(c.category)}</span>
-                ${(Boolean(c.isNewlyDiscovered) || councilMeetings.some(m => m.isNewlyDiscovered)) ? `<span class="badge-new-arrival">新着${councilMeetings.filter(m => m.isNewlyDiscovered).length > 0 ? ` ${councilMeetings.filter(m => m.isNewlyDiscovered).length}件` : ''}</span>` : ''}
-                <div class="council-top-actions">
-                  <button class="btn-share-inline" type="button" data-share-council-id="${escapeHtml(c.id)}" title="この会議体のURLをコピー">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                    URL
-                  </button>
-                  <button class="btn-watchlist-toggle ${isWatching ? 'watching' : ''}" data-watchlist-council-id="${escapeHtml(c.id)}">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="${isWatching ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    ${isWatching ? 'ウォッチ中' : 'ウォッチ'}
-                  </button>
-                </div>
-              </div>
-              <span class="council-header-title">
-                ${escapeHtml(c.name)}
-                <a href="${escapeHtml(sanitizeUrl(c.officialUrl))}" target="_blank" rel="noopener noreferrer" class="inline-link-icon" title="公式トップページを開く">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </span>
-              <span class="council-header-desc">${escapeHtml(c.description)}</span>
-            </div>
-            <div class="council-header-right">
-              <div class="council-header-meta">
-                <span>最新開催: <strong>${latestDateDisplay}</strong></span>
-                <span>全期間: <strong>${meetingCounts[c.id] || 0}回</strong></span>
-                <span>過去1年: <strong style="color: var(--accent-secondary);">${pastYearDisplay}</strong></span>
-              </div>
-              <span class="council-expand-arrow">▼</span>
-            </div>
-          </div>
-          <div class="council-meetings-body" id="council-body-${c.id}" role="region" aria-label="${escapeHtml(c.name)}">
-            ${(Array.isArray(c.materials) && c.materials.length > 0) ? `
-              <div class="council-common-materials-wrapper">
-                ${renderMaterialsAccordionHTML(c.materials, 'council-' + c.id, c.officialUrl, '会議体の資料リストを開く（構成員名簿・設置根拠等）')}
-              </div>
-            ` : ''}
-            <div class="council-meetings-list">
-              ${meetingsHTML}
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
+    el.councilsAccordionList.innerHTML = sorted.map(c => buildCouncilCardHTML(c, singleMode)).join('');
   }
 
   window.toggleCouncilAccordion = function(councilId) {

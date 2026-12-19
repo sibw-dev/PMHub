@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .export_data import export_data
+from .io_helpers import open_db
 from .seed_db import seed_db
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -987,3 +988,60 @@ def get_rejected_identifiers_from_db(
         return set(), set(), set()
     finally:
         conn.close()
+
+
+def toggle_manual_lock_in_db(
+    target_id: str,
+    target_type: str = "council",
+    lock_value: bool = True,
+    db_path: Path = DEFAULT_DB_PATH,
+    run_export: bool = True,
+) -> bool:
+    """
+    Differentially toggle manual_lock for a single council or meeting (and its
+    materials) in SQLite without rewriting unrelated rows or PMM download columns.
+    Returns True if the target record existed and was updated, False otherwise.
+    """
+    if not target_id or not str(target_id).strip():
+        return False
+    if target_type not in ("council", "meeting"):
+        raise ValueError(f"Unsupported target_type: {target_type}")
+
+    tid = str(target_id).strip()
+    lock_int = 1 if lock_value else 0
+
+    if not ensure_database(db_path):
+        return False
+
+    updated = False
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            if target_type == "council":
+                cur.execute(
+                    "UPDATE councils SET manual_lock = ? WHERE id = ?;",
+                    (lock_int, tid),
+                )
+                updated = cur.rowcount > 0
+            else:
+                cur.execute(
+                    "UPDATE meetings SET manual_lock = ? WHERE id = ?;",
+                    (lock_int, tid),
+                )
+                updated = cur.rowcount > 0
+                if updated:
+                    cur.execute(
+                        "UPDATE materials SET manual_lock = ? WHERE meeting_id = ?;",
+                        (lock_int, tid),
+                    )
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to toggle manual_lock in DB ({target_type} {tid}): {e}", file=sys.stderr)
+            return False
+
+    if updated and run_export:
+        if Path(db_path).resolve() == DEFAULT_DB_PATH.resolve():
+            export_data(db_path=db_path)
+
+    return updated
