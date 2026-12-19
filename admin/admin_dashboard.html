@@ -58,14 +58,14 @@
 
     <div class="tabs-nav">
       <div class="tabs-nav-group">
-        <button class="tab-btn active" data-tab="tab-crawler" onclick="switchTab('tab-crawler', this)">⚡ 自動巡回 ＆ システム設定</button>
-        <button class="tab-btn" data-tab="tab-meetings" onclick="switchTab('tab-meetings', this)">📋 会議データ管理</button>
-        <button class="tab-btn" data-tab="tab-councils" onclick="switchTab('tab-councils', this)">🔍 会議体データ管理</button>
-        <button class="tab-btn" data-tab="tab-rejected" onclick="switchTab('tab-rejected', this)">🚫 却下会議体管理</button>
-        <button class="tab-btn" data-tab="tab-ministries" onclick="switchTab('tab-ministries', this)">🏛 省庁メタデータ管理</button>
+        <button class="tab-btn active" data-tab="tab-crawler" data-action="switch-tab">⚡ 自動巡回 ＆ システム設定</button>
+        <button class="tab-btn" data-tab="tab-meetings" data-action="switch-tab">📋 会議データ管理</button>
+        <button class="tab-btn" data-tab="tab-councils" data-action="switch-tab">🔍 会議体データ管理</button>
+        <button class="tab-btn" data-tab="tab-rejected" data-action="switch-tab">🚫 却下会議体管理</button>
+        <button class="tab-btn" data-tab="tab-ministries" data-action="switch-tab">🏛 省庁メタデータ管理</button>
       </div>
       <div>
-        <button class="btn-bulk export-json" onclick="clearCacheAndSyncWithDataJson()" title="ブラウザの古いlocalStorageキャッシュを消去し、docs/data.json の最新データで強制同期します">
+        <button class="btn-bulk export-json" data-action="clear-cache-sync" title="ブラウザの古いlocalStorageキャッシュを消去し、docs/data.json の最新データで強制同期します">
           🔄 キャッシュクリア ＆ 最新データ強制同期
         </button>
       </div>
@@ -87,10 +87,10 @@
             </p>
           </div>
           <div class="header-actions">
-            <button class="btn-bulk btn-danger-action" id="adminRollbackBtn" onclick="if(window.rollbackDataJson){ window.rollbackDataJson(); } else { alert('rollbackDataJson not ready'); }">
+            <button class="btn-bulk btn-danger-action" id="adminRollbackBtn" data-action="rollback-data">
               ⏮ 1世代前のバックアップにロールバック
             </button>
-            <button class="btn-bulk export-json" onclick="if(window.loadBackupStatus){ window.loadBackupStatus(); }" title="バックアップ情報を更新">
+            <button class="btn-bulk export-json" data-action="load-backup-status" title="バックアップ情報を更新">
               🔄
             </button>
           </div>
@@ -109,7 +109,7 @@
               全48省庁の「審議会等ページURL」を自動巡回し、未登録の会議体名称およびトップページURLを自動抽出・検出します。
             </p>
           </div>
-          <button class="btn-crawler btn-bulk export-json btn-crawler-primary" id="btnStartDiscovery" onclick="if(window.startDiscovery){ window.startDiscovery(); } else { alert('startDiscovery function not ready yet!'); }">
+          <button class="btn-crawler btn-bulk export-json btn-crawler-primary" id="btnStartDiscovery" data-action="start-discovery">
             ⚡ 実行
           </button>
         </div>
@@ -190,7 +190,7 @@
               <span style="font-weight: 700; color: var(--color-success);" id="discoveryResultCount">✨ 新規会議体 X 件を検出しました！</span>
               <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 0.5rem;">「会議体データ管理」に未レビューとして追加されました。</span>
             </div>
-            <button class="btn-bulk export-json" onclick="switchTab('tab-councils')" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+            <button class="btn-bulk export-json" data-action="switch-tab" data-tab="tab-councils" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
               🔍 会議体データ管理で確認・レビューする ↗
             </button>
           </div>
@@ -247,10 +247,10 @@
             </p>
           </div>
           <div class="header-actions">
-            <button class="btn-crawler btn-bulk approve-all btn-crawler-primary" id="adminStartCrawlBtn" onclick="if(window.startMeetingCrawl){ window.startMeetingCrawl(); } else { alert('startMeetingCrawl function not ready yet!'); }">
+            <button class="btn-crawler btn-bulk approve-all btn-crawler-primary" id="adminStartCrawlBtn" data-action="start-meeting-crawl">
               ⚡ 実行
             </button>
-            <button class="btn-bulk btn-crawler-stop" id="adminStopCrawlBtn" onclick="if(window.stopMeetingCrawl){ window.stopMeetingCrawl(); } else { alert('stopMeetingCrawl not ready'); }">
+            <button class="btn-bulk btn-crawler-stop" id="adminStopCrawlBtn" data-action="stop-meeting-crawl">
               🛑 クロール停止
             </button>
           </div>
@@ -373,17 +373,17 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
           <h3 class="admin-section-title--success">🤖 自動クロール追加・更新された開催回 (<span id="newlyDiscoveredCount">0</span> 件)</h3>
           <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-            <select id="newMeetingsDaysSelect" onchange="if(window.loadAndRenderNewMeetings) window.loadAndRenderNewMeetings();" class="admin-select" style="width: auto; font-size: 0.78rem; padding: 0.3rem 0.5rem;">
+            <select id="newMeetingsDaysSelect" data-change-action="reload-new-meetings" class="admin-select" style="width: auto; font-size: 0.78rem; padding: 0.3rem 0.5rem;">
               <option value="7">直近 7 日以内の自動追加・更新</option>
               <option value="30">直近 30 日以内の自動追加・更新</option>
               <option value="0">最新クロール新着フラグのみ</option>
               <option value="-1">すべての自動クロール履歴</option>
             </select>
             <label class="admin-checkbox-label" style="font-size: 0.78rem; color: var(--text-secondary);">
-              <input type="checkbox" id="newMeetingsUnverifiedOnly" checked onchange="if(window.loadAndRenderNewMeetings) window.loadAndRenderNewMeetings();" />
+              <input type="checkbox" id="newMeetingsUnverifiedOnly" checked data-change-action="reload-new-meetings" />
               未補正 (manualLock=OFF) のみ
             </label>
-            <button type="button" class="btn-secondary" onclick="if(window.jumpToAutoCrawledMeetings) window.jumpToAutoCrawledMeetings();" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;">
+            <button type="button" class="btn-secondary" data-action="jump-auto-crawled-meeting" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;">
               📋 会議データ管理で一覧・AI補正対象を確認 ↗
             </button>
           </div>
@@ -443,10 +443,10 @@
             </p>
           </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn-bulk btn-save-direct" id="btnSyncPmmStatus" onclick="if(window.syncPmmStatus){ window.syncPmmStatus(); } else { alert('PMM not ready'); }" title="ダウンロードを行わず、local_docs/ 配下の実ファイルを走査してDBステータスを最新化します">
+            <button class="btn-bulk btn-save-direct" id="btnSyncPmmStatus" data-action="sync-pmm-status" title="ダウンロードを行わず、local_docs/ 配下の実ファイルを走査してDBステータスを最新化します">
               🔄 格納状況を再スキャンして同期
             </button>
-            <button class="btn-bulk export-json" id="btnStartPmmDownload" onclick="if(window.startPmmDownload){ window.startPmmDownload(); } else { alert('PMM not ready'); }">
+            <button class="btn-bulk export-json" id="btnStartPmmDownload" data-action="start-pmm-download">
               ⚡ 未取得資料の一括ローカル保存を開始
             </button>
           </div>
@@ -484,7 +484,7 @@ JSON データを読み込み中...
       <!-- Meetings Bulk Actions -->
       <div class="bulk-actions">
         <button class="btn-bulk check-urls" id="btnCheckAllMeetingMats">🔗 全会議の資料を一括疎通チェック</button>
-        <button class="btn-bulk btn-save-direct" onclick="saveMeetingUrlsDirectToDataJson()">💾 docs/data.json に直接反映</button>
+        <button class="btn-bulk btn-save-direct" data-action="save-meetings-direct">💾 docs/data.json に直接反映</button>
         <button class="btn-bulk export-json" id="btnExportMeetingsJson">📥 変更をJSONエクスポート</button>
       </div>
 
@@ -537,7 +537,7 @@ JSON データを読み込み中...
         <button class="btn-bulk check-urls btn-ai-load" id="btnLoadAiReport">🤖 AIの自動判定をロードする</button>
         <button class="btn-bulk check-urls" id="btnCheckUrls">🔗 URL一括疎通チェック</button>
         <button class="btn-bulk approve-all" id="btnApproveAll">✅ 未レビューを全て承認</button>
-        <button class="btn-bulk btn-save-direct" id="btnSaveCouncilDirect" onclick="saveCouncilDirectToDataJson()">💾 docs/data.json に直接反映</button>
+        <button class="btn-bulk btn-save-direct" id="btnSaveCouncilDirect" data-action="save-councils-direct">💾 docs/data.json に直接反映</button>
         <button class="btn-bulk export-json" id="btnExportJson">📥 承認済をJSONエクスポート</button>
       </div>
 
@@ -580,8 +580,8 @@ JSON データを読み込み中...
 
       <!-- Rejected Bulk Actions -->
       <div class="bulk-actions">
-        <button class="btn-bulk btn-save-direct" onclick="saveRejectedCouncilsDirect()">💾 却下リストを保存 (rejected_councils.json)</button>
-        <button class="btn-bulk export-json" onclick="exportRejectedJson()">📥 却下リストをJSONエクスポート</button>
+        <button class="btn-bulk btn-save-direct" data-action="save-rejected-direct">💾 却下リストを保存 (rejected_councils.json)</button>
+        <button class="btn-bulk export-json" data-action="export-rejected-json">📥 却下リストをJSONエクスポート</button>
       </div>
 
       <!-- Rejected Filters -->
@@ -601,8 +601,8 @@ JSON データを読み込み中...
     <!-- ── TAB 5: 省庁メタデータ管理 ── -->
     <div id="tab-ministries" class="tab-content">
       <div class="bulk-actions" style="margin-bottom: 1rem;">
-        <button class="btn-bulk btn-save-direct" onclick="saveDirectToDataJson()">💾 docs/data.json に直接反映</button>
-        <button class="btn-bulk export-json" onclick="exportMinistryJson()">📥 変更をJSONエクスポート</button>
+        <button class="btn-bulk btn-save-direct" data-action="save-ministries-direct">💾 docs/data.json に直接反映</button>
+        <button class="btn-bulk export-json" data-action="export-ministries-json">📥 変更をJSONエクスポート</button>
       </div>
       <div id="ministryListContainer"></div>
     </div>
@@ -610,6 +610,12 @@ JSON データを読み込み中...
   </main>
 
 
+  <script src="js/admin_core.js"></script>
+  <script src="js/tab_crawler.js"></script>
+  <script src="js/tab_meetings.js"></script>
+  <script src="js/tab_councils.js"></script>
+  <script src="js/tab_rejected.js"></script>
+  <script src="js/tab_ministries.js"></script>
   <script src="admin_dashboard.js"></script>
 </body>
 </html>

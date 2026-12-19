@@ -170,6 +170,7 @@ def check_syntax_errors():
         ("docs", "*.html"),
         ("admin", "*.py"),
         ("admin", "*.js"),
+        ("admin/js", "*.js"),
         ("admin", "*.html"),
         ("admin/db", "*.py"),
         ("admin/llm", "*.py"),
