@@ -8,15 +8,8 @@ import re
 import urllib.parse
 from typing import Tuple, List, Set, Optional
 
-try:
-    from admin.utils import normalize_url_for_matching
-except ImportError:
-    from utils import normalize_url_for_matching
-
-try:
-    from admin.discovery_modules.name_cleaner import clean_council_name, get_core_council_name, normalize_ministry_code
-except ImportError:
-    from discovery_modules.name_cleaner import clean_council_name, get_core_council_name, normalize_ministry_code
+from utils import normalize_url_for_matching
+from .name_cleaner import clean_council_name, get_core_council_name, normalize_ministry_code
 
 # 非会議体ノイズキーワード・パターン定義 (CR-187)
 NOISE_PERSON_ROLES = r"(?:大臣|副大臣|政務官|長官|総理|知事|教授|名誉教授|代表|委員)"

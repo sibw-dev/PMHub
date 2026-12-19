@@ -18,10 +18,10 @@ import sys
 import time
 from pathlib import Path
 
-try:
-    from .io_helpers import resolve_archive_paths
-except ImportError:
-    from io_helpers import resolve_archive_paths
+_ADMIN_DIR = str(Path(__file__).resolve().parent.parent)
+if _ADMIN_DIR not in sys.path:
+    sys.path.insert(0, _ADMIN_DIR)
+from db.io_helpers import resolve_archive_paths
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -373,7 +373,7 @@ def seed_db(
             if local_docs_dir.exists() and any(f for f in local_docs_dir.iterdir() if not f.name.startswith(".")):
                 conn.close()
                 try:
-                    from admin.pmm.downloader import sync_local_materials_status
+                    from pmm.downloader import sync_local_materials_status
                     print("[INFO] Fresh database seeded and local_docs exists. Synchronizing local material status...", file=sys.stderr)
                     sync_local_materials_status(output_base=local_docs_dir, db_path=db_path)
                 except Exception as e_sync:

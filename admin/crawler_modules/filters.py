@@ -14,10 +14,7 @@ filters.py:
 
 import re
 import urllib.parse
-try:
-    from admin.utils import normalize_ministry_code
-except ImportError:
-    from utils import normalize_ministry_code
+from utils import normalize_ministry_code
 
 
 # Shared mutable ministry domains registry (populated in-place by crawler.load_ministry_and_host_configs_from_db)
@@ -458,3 +455,59 @@ def is_preliminary_notice_page(url, title="", check_generic=True):
         return True
 
     return False
+
+
+ORGANIZATION_DOC_KEYWORDS = frozenset({
+    '設置要綱', '設置要領', '設置根拠', '設置要項', '運営規程', '運営要領', '委員名簿', '構成員名簿',
+    '名簿', '根拠法令', '関係法令', '申し合わせ', '運営規律', '規約', '設置趣旨', '運営方針',
+    '構成員', '審議会の構成', '委員会の構成', 'の構成', '機構図', '組織図'
+})
+
+
+def _is_ministry_excluded_title(text, ministry=None):
+    """省庁別除外タイトルキーワード（admin_configs.ministries）に一致するかを判定"""
+    if ministry:
+        m_cfg = _MINISTRY_EXCLUSIONS_MAP.get(ministry.upper(), {})
+        return any(kw in text for kw in m_cfg.get("exclude_title_keywords", ()))
+    for m_cfg in _MINISTRY_EXCLUSIONS_MAP.values():
+        for kw in m_cfg.get("exclude_title_keywords", ()):
+            if kw in text:
+                return True
+    return False
+
+
+def is_junk_meeting(m, council_ministry_map=None):
+    """開催回が共通ナビ・広報・組織常設資料のゴミデータであるかを厳格に判定する"""
+    name = (m.get("name") or "").strip()
+    cid = m.get("councilId", "")
+    ministry = (council_ministry_map or {}).get(cid) or (cid.split("-")[0].upper() if "-" in cid else None)
+
+    name_clean = re.sub(r'\s*\([^\)]*開催日不明[^\)]*\)$', '', name).strip()
+    name_clean = re.sub(r'^[0-9０-９一二三四五六七八九十]+[．.、\s]+', '', name_clean).strip()
+
+    # 1. 組織常設資料（会議体資料であり個別の開催回ではない）
+    if any(k in name_clean for k in ORGANIZATION_DOC_KEYWORDS) or any(k in name for k in ['報告書', '活動状況', '視察概要', '名簿']):
+        if not re.search(r'第\s*\d+\s*回', name):
+            return True, f"組織常設資料・報告書等（{name}）"
+
+    # 2. 共通ナビゲーション・広報リンク・UI操作テキスト・省庁別除外キーワード
+    if (
+        any(k in name_clean for k in COMMON_NAV_KEYWORDS) or
+        any(k in name for k in ['メニュー開閉', '政策情報（会議・統計等）', '会議・委員会等']) or
+        _is_ministry_excluded_title(name_clean, ministry=ministry)
+    ):
+        if not re.search(r'第\s*\d+\s*回', name):
+            return True, f"共通ナビ・広報・UIリンク（{name}）"
+
+    if name_clean in NAV_EXCLUDE_TEXTS or name in NAV_EXCLUDE_TEXTS or name_clean in ('２０２６年', '1.経緯'):
+        if not re.search(r'第\s*\d+\s*回', name):
+            return True, f"除外アンカーテキスト一致（{name}）"
+
+    # 3. 日付不明かつジェネリックタイトル（親会議体名そのまま + 開催日不明等）
+    if m.get("isDateUnconfirmed") or m.get("date") == "2099/01/01":
+        if any(kw == name_clean or kw in name_clean for kw in GENERIC_TITLE_KEYWORDS) or is_generic_title_text(name_clean, ministry=ministry):
+            return True, f"日付不明ジェネリックタイトル（{name}）"
+        if not re.search(r'第\s*\d+\s*回', name) and '開催日不明' in name:
+            return True, f"回次なし日付不明プレースホルダー（{name}）"
+
+    return False, ""

@@ -19,18 +19,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 
-try:
-    from admin.utils import (
-        decode_html_bytes,
-        get_browser_headers,
-        normalize_ministry_code,
-    )
-except ImportError:
-    from utils import (
-        decode_html_bytes,
-        get_browser_headers,
-        normalize_ministry_code,
-    )
+from utils import (
+    decode_html_bytes,
+    get_browser_headers,
+    normalize_ministry_code,
+)
 
 ADMIN_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGS_DIR = os.path.abspath(os.path.join(ADMIN_DIR, "logs"))

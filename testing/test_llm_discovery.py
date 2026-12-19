@@ -24,9 +24,9 @@ if str(BASE_DIR) not in sys.path:
 if str(ADMIN_DIR) not in sys.path:
     sys.path.insert(0, str(ADMIN_DIR))
 
-from admin.llm.digest import build_discovery_digest
-from admin.llm.client import LLMClient
-from admin.llm.discovery_judge import judge_discovery_digest
+from llm.digest import build_discovery_digest
+from llm.client import LLMClient
+from llm.discovery_judge import judge_discovery_digest
 
 SCHEMA_PATH = ADMIN_DIR / "db" / "schema.sql"
 

@@ -46,20 +46,14 @@ from .pmm_common import (
 )
 
 # PMHub Database
-try:
-    from ..db.db_manager import (
-        load_data_from_db,
-        update_materials_download_batch,
-        update_council_materials_download_batch,
-    )
-except ImportError:
-    # Standalone execution fallback
-    sys.path.insert(0, str(BASE_DIR))
-    from admin.db.db_manager import (
-        load_data_from_db,
-        update_materials_download_batch,
-        update_council_materials_download_batch,
-    )
+_ADMIN_DIR = str(Path(__file__).resolve().parent.parent)
+if _ADMIN_DIR not in sys.path:
+    sys.path.insert(0, _ADMIN_DIR)
+from db.db_manager import (
+    load_data_from_db,
+    update_materials_download_batch,
+    update_council_materials_download_batch,
+)
 
 
 def resolve_existing_target_path(path: Path) -> Optional[Path]:

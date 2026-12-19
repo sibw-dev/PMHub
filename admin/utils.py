@@ -334,10 +334,7 @@ def load_data_json(target_file=DEFAULT_DATA_JSON_PATH, cached=False):
     is_main_data_json = (abs_path == os.path.abspath(DEFAULT_DATA_JSON_PATH))
     if is_main_data_json and os.path.exists(db_path):
         try:
-            try:
-                from db.db_manager import load_data_from_db
-            except ImportError:
-                from admin.db.db_manager import load_data_from_db
+            from db.db_manager import load_data_from_db
             db_data = load_data_from_db(Path(db_path))
             if db_data and "councils" in db_data:
                 if cached:
@@ -354,10 +351,7 @@ def load_data_json(target_file=DEFAULT_DATA_JSON_PATH, cached=False):
         # DB 不在時の JSON フォールバックでもシャード分割されたアーカイブ開催回を補完
         if is_main_data_json and isinstance(data_dict, dict):
             try:
-                try:
-                    from admin.db.io_helpers import load_archive_meetings
-                except ImportError:
-                    from db.io_helpers import load_archive_meetings
+                from db.io_helpers import load_archive_meetings
                 archived_meetings = load_archive_meetings(data_dict, Path(abs_path))
                 if archived_meetings:
                     existing_meetings = data_dict.setdefault("meetings", [])
@@ -473,10 +467,7 @@ def save_data_json_with_backup(data, target_file=DEFAULT_DATA_JSON_PATH, backup_
         # Drop 63 & Drop 94: メインデータの場合は SQLite マスターDBへ同期し自動エクスポート
         if is_main_data_json and sync_db and not db_path:
             try:
-                try:
-                    from db.db_manager import save_data_to_db
-                except ImportError:
-                    from admin.db.db_manager import save_data_to_db
+                from db.db_manager import save_data_to_db
                 db_success = save_data_to_db(data, run_export=True)
                 if db_success:
                     clear_data_json_cache(target_file)
@@ -485,10 +476,7 @@ def save_data_json_with_backup(data, target_file=DEFAULT_DATA_JSON_PATH, backup_
                 print(f"[WARN] DB sync failed in save_data_json_with_backup ({e_db}), falling back to direct JSON save.", file=sys.stderr)
         elif db_path and sync_db:
             try:
-                try:
-                    from db.db_manager import save_data_to_db
-                except ImportError:
-                    from admin.db.db_manager import save_data_to_db
+                from db.db_manager import save_data_to_db
                 save_data_to_db(data, db_path=Path(db_path), run_export=False)
             except Exception as e_db:
                 print(f"[WARN] Custom DB save failed in save_data_json_with_backup ({e_db})", file=sys.stderr)
@@ -601,10 +589,7 @@ def load_rejected_councils(rejected_file=DEFAULT_REJECTED_COUNCILS_PATH, db_path
     """
     if os.path.exists(db_path):
         try:
-            try:
-                from db.db_manager import load_rejected_councils_from_db
-            except ImportError:
-                from admin.db.db_manager import load_rejected_councils_from_db
+            from db.db_manager import load_rejected_councils_from_db
             res = load_rejected_councils_from_db(Path(db_path))
             if res:
                 return res
@@ -627,10 +612,7 @@ def save_rejected_councils(rejected_data, rejected_file=DEFAULT_REJECTED_COUNCIL
     """
     if os.path.exists(db_path):
         try:
-            try:
-                from db.db_manager import save_rejected_councils_to_db
-            except ImportError:
-                from admin.db.db_manager import save_rejected_councils_to_db
+            from db.db_manager import save_rejected_councils_to_db
             return save_rejected_councils_to_db(rejected_data, Path(db_path), export=True)
         except Exception as e_db:
             print(f"[WARN] Failed to save rejected councils to DB, falling back to JSON: {e_db}", file=sys.stderr)
@@ -660,10 +642,7 @@ def get_rejected_identifiers(rejected_file=DEFAULT_REJECTED_COUNCILS_PATH, db_pa
     """
     if os.path.exists(db_path):
         try:
-            try:
-                from db.db_manager import get_rejected_identifiers_from_db
-            except ImportError:
-                from admin.db.db_manager import get_rejected_identifiers_from_db
+            from db.db_manager import get_rejected_identifiers_from_db
             ids, names, urls = get_rejected_identifiers_from_db(Path(db_path))
             if ids or names or urls:
                 return ids, names, urls
@@ -706,10 +685,7 @@ def add_to_rejected_councils(target_id, council=None, reason="Admin rejected cou
 
     if os.path.exists(db_path):
         try:
-            try:
-                from db.db_manager import add_rejected_council_to_db, get_rejected_identifiers_from_db
-            except ImportError:
-                from admin.db.db_manager import add_rejected_council_to_db, get_rejected_identifiers_from_db
+            from db.db_manager import add_rejected_council_to_db, get_rejected_identifiers_from_db
             rej_ids, _, _ = get_rejected_identifiers_from_db(Path(db_path))
             if target_id in rej_ids:
                 return False
@@ -774,3 +750,73 @@ def normalize_ministry_code(code):
         return ""
     c = str(code).upper().strip()
     return MINISTRY_CODE_NORMALIZATION.get(c, c)
+
+
+def is_kangxi_or_supplement(ch):
+    """康煕部首（U+2F00〜U+2FD5）またはCJK部首補助（U+2E80〜U+2EF3）であるかを判定"""
+    cp = ord(ch)
+    return (0x2F00 <= cp <= 0x2FD5) or (0x2E80 <= cp <= 0x2EF3)
+
+
+def count_kangxi_chars(text):
+    """テキスト内に含まれる康煕部首・部首補助文字の数を集計"""
+    if not text or not isinstance(text, str):
+        return 0
+    return sum(1 for ch in text if is_kangxi_or_supplement(ch))
+
+
+def scan_dataset_kangxi_stats(data):
+    """データセット全体の康煕部首の出現統計を集計"""
+    stats = {
+        "councils": 0,
+        "meetings": 0,
+        "materials": 0,
+        "total": 0,
+        "unique_chars": set(),
+    }
+
+    for c in data.get("councils", []):
+        for field in ["name", "description"]:
+            val = c.get(field, "")
+            cnt = count_kangxi_chars(val)
+            if cnt:
+                stats["councils"] += cnt
+                for ch in val:
+                    if is_kangxi_or_supplement(ch):
+                        stats["unique_chars"].add(ch)
+
+    for m in data.get("meetings", []):
+        for field in ["name", "summary"]:
+            val = m.get(field, "")
+            cnt = count_kangxi_chars(val)
+            if cnt:
+                stats["meetings"] += cnt
+                for ch in val:
+                    if is_kangxi_or_supplement(ch):
+                        stats["unique_chars"].add(ch)
+        for t in m.get("tags", []):
+            cnt = count_kangxi_chars(t)
+            if cnt:
+                stats["meetings"] += cnt
+                for ch in t:
+                    if is_kangxi_or_supplement(ch):
+                        stats["unique_chars"].add(ch)
+        for a in m.get("agenda", []):
+            cnt = count_kangxi_chars(a)
+            if cnt:
+                stats["meetings"] += cnt
+                for ch in a:
+                    if is_kangxi_or_supplement(ch):
+                        stats["unique_chars"].add(ch)
+
+        for mat in m.get("materials", []):
+            val = mat.get("name", "")
+            cnt = count_kangxi_chars(val)
+            if cnt:
+                stats["materials"] += cnt
+                for ch in val:
+                    if is_kangxi_or_supplement(ch):
+                        stats["unique_chars"].add(ch)
+
+    stats["total"] = stats["councils"] + stats["meetings"] + stats["materials"]
+    return stats

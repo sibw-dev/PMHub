@@ -151,10 +151,7 @@ class LLMClient:
                 return {"status": "error", "data": {}, "error": str(e)}
 
         # 4. Execute via Gemini API
-        try:
-            from crawler import get_gemini_model
-        except ImportError:
-            from admin.crawler import get_gemini_model
+        from crawler import get_gemini_model
 
         model = get_gemini_model()
         if not model:

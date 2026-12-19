@@ -7,10 +7,7 @@ name_cleaner.py:
 import re
 import unicodedata
 
-try:
-    from admin.utils import normalize_text
-except ImportError:
-    from utils import normalize_text
+from utils import normalize_text
 
 MINISTRY_CODE_NORMALIZATION = {
     "ENV": "MOE",
@@ -74,10 +71,6 @@ def clean_council_name(name):
     """
     if not name:
         return ""
-    try:
-        from crawler import normalize_text
-    except ImportError:
-        from admin.crawler import normalize_text
     n = normalize_text(name).strip()
     
     # 0. 省庁カテゴリ・ラベルプレフィックスの除去 (CR-186)
@@ -132,10 +125,6 @@ def get_core_council_name(name: str) -> str:
     """
     if not name:
         return ""
-    try:
-        from crawler import normalize_text
-    except ImportError:
-        from admin.crawler import normalize_text
     c = normalize_text(name).strip()
     # 括弧内の補足を除去 (例: （令和8年～）, (平成21年度廃止前), （京都コングレス）)
     c = re.sub(r'[（(][^）)]*[）)]?', '', c)
@@ -152,10 +141,6 @@ def get_core_council_name(name: str) -> str:
 
 def extract_council_name_from_news_title(title: str, keywords: list) -> str:
     """ニュース記事タイトルから会議体名称を抽出・クレンジング (CR-186)"""
-    try:
-        from crawler import normalize_text
-    except ImportError:
-        from admin.crawler import normalize_text
     t = normalize_text(title).strip()
 
     # 0. 省庁カテゴリラベルの除去 (CR-186)

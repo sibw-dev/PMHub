@@ -359,8 +359,10 @@ def mark_records_verified(
         conn.close()
 
     if export and (updated_meetings > 0 or updated_councils > 0):
-        sys.path.insert(0, str(BASE_DIR))
-        from admin.db.export_data import export_data
+        admin_dir = str(BASE_DIR / "admin")
+        if admin_dir not in sys.path:
+            sys.path.insert(0, admin_dir)
+        from db.export_data import export_data
         export_data(db_path=db_path)
 
     return {

@@ -16,10 +16,7 @@ import urllib.parse
 import ssl
 from typing import Optional, Tuple, Dict, Any
 
-try:
-    from admin.utils import get_browser_headers, decode_html_bytes
-except ImportError:
-    from utils import get_browser_headers, decode_html_bytes
+from utils import get_browser_headers, decode_html_bytes
 
 # レートリミット管理用グローバルロック・ホスト別最終リクエスト時刻
 _HTTP_LOCK = threading.Lock()

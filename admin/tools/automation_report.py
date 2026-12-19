@@ -22,13 +22,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-try:
-    from admin.db.io_helpers import load_archive_meetings
-except ImportError:
-    _admin_db_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "db")
-    if _admin_db_dir not in sys.path:
-        sys.path.insert(0, _admin_db_dir)
-    from io_helpers import load_archive_meetings
+_ADMIN_DIR = str(Path(__file__).resolve().parent.parent)
+if _ADMIN_DIR not in sys.path:
+    sys.path.insert(0, _ADMIN_DIR)
+from db.io_helpers import load_archive_meetings
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

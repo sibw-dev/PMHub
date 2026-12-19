@@ -27,16 +27,13 @@ import sys
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
-try:
-    from .io_helpers import (
-        load_archive_meetings as _load_archive_meetings_shared,
-        open_db,
-    )
-except ImportError:
-    from io_helpers import (
-        load_archive_meetings as _load_archive_meetings_shared,
-        open_db,
-    )
+_ADMIN_DIR = str(Path(__file__).resolve().parent.parent)
+if _ADMIN_DIR not in sys.path:
+    sys.path.insert(0, _ADMIN_DIR)
+from db.io_helpers import (
+    load_archive_meetings as _load_archive_meetings_shared,
+    open_db,
+)
 
 # Ensure UTF-8 output on Windows CP932
 if hasattr(sys.stdout, "reconfigure"):

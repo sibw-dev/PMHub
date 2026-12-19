@@ -111,10 +111,7 @@ def judge_discovery_digest(
                 rejected_low_confidence, rejected_existing_match, rejected_noise,
                 ignored_unknown_id}
     """
-    try:
-        from discover_councils import clean_council_name, is_non_council_noise
-    except ImportError:
-        from admin.discover_councils import clean_council_name, is_non_council_noise
+    from discover_councils import clean_council_name, is_non_council_noise
 
     items = digest_doc.get("items", [])
     items_by_id = digest_doc.get("items_by_id") or {it["id"]: it for it in items if "id" in it}

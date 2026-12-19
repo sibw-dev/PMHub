@@ -15,10 +15,11 @@ from datetime import datetime
 
 # プロジェクトルートのパスを sys.path に追加
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
+ADMIN_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if ADMIN_DIR not in sys.path:
+    sys.path.insert(0, ADMIN_DIR)
 
-from admin.db.export_data import export_data
+from db.export_data import export_data
 
 
 def validate_council_id(council_id: str) -> bool:

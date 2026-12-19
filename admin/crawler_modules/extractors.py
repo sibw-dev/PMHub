@@ -15,31 +15,16 @@ import re
 import urllib.parse
 from datetime import datetime
 
-try:
-    from admin.utils import (
-        normalize_text,
-        parse_japanese_date,
-        normalize_japanese_numbers,
-    )
-except ImportError:
-    from utils import (
-        normalize_text,
-        parse_japanese_date,
-        normalize_japanese_numbers,
-    )
-
-try:
-    from admin.crawler_modules.filters import (
-        is_generic_title_text,
-        is_generic_material_name,
-        GOV_SUFFIX_REGEX,
-    )
-except ImportError:
-    from crawler_modules.filters import (
-        is_generic_title_text,
-        is_generic_material_name,
-        GOV_SUFFIX_REGEX,
-    )
+from utils import (
+    normalize_text,
+    parse_japanese_date,
+    normalize_japanese_numbers,
+)
+from .filters import (
+    is_generic_title_text,
+    is_generic_material_name,
+    GOV_SUFFIX_REGEX,
+)
 
 # Shared mutable material dir prefix registry (populated in-place by crawler.load_ministry_and_host_configs_from_db)
 _MATERIAL_DIR_PREFIX_MAP = {}

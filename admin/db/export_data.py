@@ -19,10 +19,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-try:
-    from .io_helpers import open_db, safe_write_json
-except ImportError:
-    from io_helpers import open_db, safe_write_json
+_ADMIN_DIR = str(Path(__file__).resolve().parent.parent)
+if _ADMIN_DIR not in sys.path:
+    sys.path.insert(0, _ADMIN_DIR)
+from db.io_helpers import open_db, safe_write_json
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
