@@ -771,12 +771,26 @@ async function testAdminDashboardRuntime(sampleData, sampleRejected) {
     return false;
   }
 
+  const adminInlineEventRegex = /\bon(?:click|change|input|submit|keydown|keyup)\s*=/i;
+  if (adminInlineEventRegex.test(adminHtml)) {
+    logFail("admin_dashboard.html にインラインイベントハンドラ属性が残存しています");
+    return false;
+  }
+
   let executionError = null;
   for (const sm of srcMatches) {
     const srcPath = path.resolve(path.dirname(ADMIN_HTML_PATH), sm[1]);
     if (fs.existsSync(srcPath)) {
       try {
         const srcCode = fs.readFileSync(srcPath, 'utf8');
+        if (adminInlineEventRegex.test(srcCode)) {
+          logFail(`${sm[1]} にインラインイベントハンドラ属性が残存しています`);
+          return false;
+        }
+        if (/file:\/\/|apply_report\.py/i.test(srcCode)) {
+          logFail(`${sm[1]} に旧 file:// / apply_report.py フォールバック記述が残存しています`);
+          return false;
+        }
         eval(srcCode);
       } catch (err) {
         executionError = err;
@@ -787,6 +801,7 @@ async function testAdminDashboardRuntime(sampleData, sampleRejected) {
       return false;
     }
   }
+  logPass(`管理コンソール静的品質ガード: 外部JS ${srcMatches.length}本・インラインイベント0件・旧file://案内0件を検証完了`);
 
   if (!executionError) {
     for (const m of inlineMatches) {
@@ -893,6 +908,20 @@ async function testAdminDashboardRuntime(sampleData, sampleRejected) {
   } catch (err) {
     logFail(`[TAB 5] 省庁メタデータ管理 (renderMinistryList) 実行時にクラッシュ: ${err.stack || err.message}`);
     allTabsPassed = false;
+  }
+
+  // 描画済みHTMLにもインラインイベント属性が含まれないことを検証
+  const renderedAdminHtml = [
+    elements['councilList']?.innerHTML || '',
+    elements['meetingsList']?.innerHTML || '',
+    elements['rejectedList']?.innerHTML || '',
+    elements['ministryListContainer']?.innerHTML || '',
+  ].join('\n');
+  if (adminInlineEventRegex.test(renderedAdminHtml)) {
+    logFail("管理コンソールの描画結果HTMLにインラインイベントハンドラ属性が残存しています");
+    allTabsPassed = false;
+  } else {
+    logPass("管理コンソール全4一覧タブ描画HTMLにインラインイベント属性0件を検証完了");
   }
 
   return allTabsPassed;

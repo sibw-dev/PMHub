@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
 > **最終更新**: 2026-12-20  
-> **最新 Drop**: **Drop 164**（2026-12-20 完了）  
-> **次期予定 Drop**: **Drop 165**（Track [Refactoring]: R-3 `admin/admin_dashboard.js` 分割＆イベント委譲化）  
+> **最新 Drop**: **Drop 165**（2026-12-20 完了）  
+> **次期予定 Drop**: **Drop 166**（Track [Refactoring] フェーズ3 優先度：低 R-6/R-7/R-8 または Track [Compliance] 等）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -26,7 +26,7 @@
 | **Track [Search]** | **全文検索エンジン統合**<br>(PMM資産連携・分離FTS5 DB構築) | **PMM ローカル資産（PDF/HTML・約13.3万件）を活用した分離型全文検索エンジンの構築**<br>マスターDB（`admin/pmhub.db`）の肥大化を防ぐため全文検索専用DB（`admin/pmhub_fts.db`）を分離・`ATTACH` 結合するアーキテクチャを採用。`admin/pmm/text_extractor.py` によるインクリメンタル本文抽出（中断耐性付き）、FTS5 `trigram` インデックス構築、検索API（`/api/search`）、およびローカル管理画面（`admin/admin_dashboard.html`）を主軸としつつローカルサーバー起動時は公開ポータルUIからも全文検索可能なハイブリッドUIの実装（No Leakage 原則厳守） | **約13.3万件の配付資料・会議体資料の高速本文横断検索** | **【構想中】**<br>（DB・PMM基盤完了済 / 着手可能） |
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
 | **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【未着手】**<br>（方針決定: ライセンス種別・権利者名） |
-| **Track [Refactoring]** | **コードベース構造改善・重複解消・責務分離**<br>(R-1〜R-8 / 優先度：高〜低) | **肥大化モジュール・二重定義・重複I/O・レガシー処理の段階的解消**<br>全69ファイル・42,847行の静的分析に基づき、①優先度高（R-1 `crawler.py` シャドーイング撤廃＆分割、R-2 アーカイブ読込・DB接続・JSON保存共通化）、②優先度中（R-3 `admin_dashboard.js`、R-4 `docs/app.js`、R-5 `server.py` 分割・近代化）、③優先度低（R-6 import統一、R-7 `discover_councils.py`/`run_test_suite.py` 分割、R-8 レガシー整理）を3フェーズで推進。 | **二重保守・潜在バグの根絶と保守性・変更容易性の向上** | **【進行中】**<br>（Drop 162〜164 完了 / 残 R-3・R-6〜R-8） |
+| **Track [Refactoring]** | **コードベース構造改善・重複解消・責務分離**<br>(R-1〜R-8 / 優先度：高〜低) | **肥大化モジュール・二重定義・重複I/O・レガシー処理の段階的解消**<br>全69ファイル・42,847行の静的分析に基づき、①優先度高（R-1 `crawler.py` シャドーイング撤廃＆分割、R-2 アーカイブ読込・DB接続・JSON保存共通化）、②優先度中（R-3 `admin_dashboard.js`、R-4 `docs/app.js`、R-5 `server.py` 分割・近代化）、③優先度低（R-6 import統一、R-7 `discover_councils.py`/`run_test_suite.py` 分割、R-8 レガシー整理）を3フェーズで推進。 | **二重保守・潜在バグの根絶と保守性・変更容易性の向上** | **【進行中】**<br>（Drop 162〜165 完了・優先度高／中 完遂 / 残 R-6〜R-8） |
 
 ### 1-2. 各Trackの詳細
 
@@ -130,7 +130,7 @@
   | **R-1a** | **高** | `admin/crawler.py`, `admin/crawler_modules/` | `import` 後に16関数・14定数を再定義しシャドーイング（3関数でドリフト、2箇所で未定義グローバル参照）。 | 最新実装を `crawler_modules/` へ一本化し、`crawler.py` の重複33ノードを削除＋再発防止ASTテスト追加。 | **完了（Drop 162）** |
   | **R-1b** | **高** | `admin/crawler.py` | 残余巨大関数（`run_meeting_crawler` 478行、`sync_new_meetings_from_crawl` 401行、`run_ministry_news_discovery` 369行等）。 | `fetcher.py` / `news_portal.py` / `parent_parser.py` / `sync_engine.py` へ責務別分離。 | **完了（Drop 163）** |
   | **R-2** | **高** | `admin/db/io_helpers.py` ほか6ファイル | シャード読込が4ファイル重複、`utils.py` フォールバックがシャード未対応、`sqlite3.connect` が16ファイルに分散。 | `io_helpers.py` に `open_db` / `safe_write_json` / `resolve_archive_paths` / `load_archive_meetings` を集約し統一。 | **完了（Drop 162）** |
-  | **R-3** | 中 | `admin/admin_dashboard.js`（3,162行） | 巨大関数（`renderCards` 487行等）、インライン `onclick`/`onchange` 28箇所、旧 `file://` 案内残存。 | `admin/js/` タブ別分割、`data-action` イベント委譲化、旧案内整理。 | 未着手 |
+  | **R-3** | 中 | `admin/admin_dashboard.js`（3,162行） | 巨大関数（`renderCards` 487行等）、インライン `onclick`/`onchange` 28箇所、旧 `file://` 案内残存。 | `admin/js/` タブ別6モジュール分割、`data-action` イベント委譲化、旧案内整理・`submitReportOrBackup` 共通化。 | **完了（Drop 165）** |
   | **R-4** | 中 | `docs/app.js`（2,662行） | `setupEventListeners` 約348行、`window.*` 直接代入21箇所、共有URLコピー重複。 | `APP_DATA` ストア集約＋`syncWindowDataGlobals`、6機能別バインダー分割、`copyCouncilShareUrl`/`copyMeetingShareUrl`・`buildCouncilCardHTML` 抽出。 | **完了（Drop 164）** |
   | **R-5** | 中 | `admin/server.py`（852行） | `do_GET` 230行 / `do_POST` 324行の長大 `if/elif`、`/api/toggle-manual-lock` の全件再読込・再保存。 | `GET_ROUTES`/`POST_ROUTES` ディスパッチテーブル化と `toggle_manual_lock_in_db` 単一レコード差分 SQL 更新化。 | **完了（Drop 164）** |
   | **R-6** | 低 | `admin/` 全般 | `try: from admin.xxx except ImportError: from xxx` の二重記述とデュアルモジュール問題。 | `python -m admin.xxx` 実行または単一 bootstrap へ統一。 | 未着手 |
@@ -139,7 +139,7 @@
 
 - **フェーズ構成**:
   1. **フェーズ 1（優先度：高・完了）**: R-1a + R-2（**Drop 162**）、R-1b（**Drop 163**・優先度：高を全完遂）。
-  2. **フェーズ 2（優先度：中・進行中）**: R-4 + R-5（**Drop 164 完了**）、残 R-3（**Drop 165** 予定）。
+  2. **フェーズ 2（優先度：中・完了）**: R-4 + R-5（**Drop 164**）、R-3（**Drop 165**・優先度：中を全完遂）。
   3. **フェーズ 3（優先度：低）**: R-6（import 統一）・R-7（`discover_councils.py`/`run_test_suite.py` 分割）・R-8（レガシー整理）。
 
 ---
@@ -374,6 +374,7 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 162** | **`Track [Refactoring]` 第1弾: `crawler.py` シャドーイング撤廃 & `io_helpers.py` 共通化（R-1a + R-2）** | **`crawler_modules/` 一本化（33ノード重複削除・ドリフト解消）と DB・JSON・シャード読込ヘルパー集約**<br>1. **R-1a（`crawler.py`, `crawler_modules/`）**: `crawler.py` で再定義されていた16関数・14定数・共有辞書再代入3件を削除し、`_build_other_ministry_domains_map` 戻り値欠落・`_extract_date_from_url`（`kai`/`meeting`/`giji`+8桁）・`is_preliminary_notice_page`（`check_generic`＋訂正/公表除外）のドリフトと `MINISTRY_DOMAINS` / `_MATERIAL_DIR_PREFIX_MAP` 未定義参照を解消。<br>2. **R-2（`admin/db/io_helpers.py` 新設ほか6ファイル）**: `open_db` / `safe_write_json` / `resolve_archive_paths` / `load_archive_meetings` を集約し、`export_data.py`・`sync_from_json.py`・`seed_db.py`・`automation_report.py`・`run_test_suite.py`・`utils.py`（フォールバック時のシャード補完バグ解消）を統一。<br>3. **回帰・単体テスト追加（`test_crawler_foundation.py`, `test_db_pipeline.py`, `test_crawler_regression.py`）**: シャドーイング再発防止ASTテスト・共有辞書同一性テスト・`io_helpers` 単体テストを追加。 | **`crawler.py` −872行（重複0件）、統合10/10ケース＋単体14/14種完全合格（20.01s）** |
 | **Drop 163** | **`Track [Refactoring]` 第2弾: `crawler.py` の4責務別サブモジュール分割（R-1b・優先度：高 完遂）** | **肥大化していた `admin/crawler.py`（5,497行）を 2,161行のオーケストレータ兼ファサードへ分離**<br>1. **4新規サブモジュール新設（`admin/crawler_modules/`）**: `fetcher.py`（871行: HTTP/WAF/SSL/キャッシュ/レート制限/ログ）、`parent_parser.py`（1,293行: 親テーブル/セクション/サブページ/日付/資料抽出）、`sync_engine.py`（832行: 開催回生成/同期マージ/重複排除/成否判定）、`news_portal.py`（701行: 新着ポータルURL解決/記事抽出/名寄せ/未マッチ処理）を純粋DAG構造で分離。<br>2. **後方互換100%ファサード（`__init__.py`, `crawler.py`, `host_manager.py`）**: `_OTHER_MINISTRY_DOMAINS_MAP` 共有化・`set_default_host_interval`・`_resolve_crawler_attr` により既存テストの `patch('crawler.xxx')` を無修正で完全維持。<br>3. **ガードテスト拡張（`test_crawler_foundation.py`）**: 全7サブモジュール重複ゼロ検査・共有辞書同一性検証を拡張。 | **`crawler.py` 累計 6,363→2,161行（−66%）、統合10/10ケース＋単体14/14種完全合格（19.33s）** |
 | **Drop 164** | **`Track [Refactoring]` 第3弾: `server.py` ルートテーブル化 & DB差分更新・`docs/app.js` 構造整理（R-5 + R-4）** | **管理サーバーのディスパッチ表化・`manual_lock` 差分 SQL 更新化と公開ポータル JS の責務整理**<br>1. **R-5（`admin/server.py`, `admin/db/db_manager.py`）**: `do_GET`（15パス）/ `do_POST`（14パス）の長大 `if/elif` を `_handle_get_*` / `_handle_post_*` と `GET_ROUTES` / `POST_ROUTES` へ分離。`toggle_manual_lock_in_db()` を新設し、`/api/toggle-manual-lock` を全件JSON再保存から単一レコード差分 SQL 更新＋キャッシュクリアへ置換（PMM 状態列保護）。<br>2. **R-4（`docs/app.js`）**: `APP_DATA` ストア集約＋`syncWindowDataGlobals()`、`copyCouncilShareUrl()` / `copyMeetingShareUrl()` 重複排除、`setupEventListeners()` の6機能別バインダー分割、`buildCouncilCardHTML()` 抽出を実施（CSP・単一配信・既存グローバル互換100%維持）。<br>3. **単体テスト追加（`test_db_pipeline.py`, `test_admin_server.py`）**: 差分更新＆PMM保護・ルートテーブル網羅性・DBヘルパー呼出検証を追加。 | **統合10/10ケース＋単体14/14種完全合格（20.33s）** |
+| **Drop 165** | **`Track [Refactoring]` 第4弾: `admin_dashboard.js` の6モジュール分割 & イベント委譲化（R-3・優先度：中 完遂）** | **3,162行の管理コンソールJSモノリスを `admin/js/` タブ別分割＋インラインイベント完全撤廃＋旧 `file://` 案内整理**<br>1. **6モジュール分割（`admin/js/`）**: `admin_core.js`（397行）、`tab_crawler.js`（959行）、`tab_meetings.js`（492行）、`tab_councils.js`（828行）、`tab_rejected.js`（191行）、`tab_ministries.js`（267行）へ IIFE スコープ分離し、`admin_dashboard.js` はブートストラップ＆統一イベント委譲専任の **331行** へスリム化。<br>2. **インラインイベント全廃 & 重複/レガシー整理**: `admin_dashboard.html`（23箇所）・JS描画（35箇所）のインラインハンドラを `data-action` / `data-input-action` / `data-change-action` 委譲へ完全置換。重複 `escHtml`/`escAttr`、二重フィルタ登録、三重起動バインド、旧 `file://`＋`showOpenFilePicker` `.js` 正規表現フォールバック3箇所を `submitReportOrBackup()` へ統合撤廃。<br>3. **回帰ガード追加（`run_test_suite.py`, `test_js_runtime.js`）**: ケース1に `admin/js/*.js` 構文検査、ケース3にインラインイベント0件・旧 `file://` 記述0件・描画HTML検査を追加。 | **`admin_dashboard.js` 3,162→331行（−89.5%）、統合10/10ケース＋単体14/14種完全合格（20.13s）** |
 
 ---
 
@@ -5577,3 +5578,34 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
 #### 4. 次回クロール時の挙動・影響とネクストアクション
 - **次回クロールへの影響**: 管理サーバー API および公開ポータル JS の構造整理のみであり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷への影響はない。
 - **次回アクション**: **Drop 165** として `Track [Refactoring]` 優先度：中の残り **R-3**（`admin/admin_dashboard.js` の分割・イベント委譲化・旧 `file://` 案内整理）へ進む。
+
+### Drop 165: `Track [Refactoring]` 第4弾 — `admin_dashboard.js` の6モジュール分割 & イベント委譲化（R-3・優先度：中 完遂） (2026-12-20 完了)
+
+#### 1. 背景と目的
+- **管理ダッシュボード巨大モノリス・インラインハンドラ・旧 `file://` 記述の解消**:
+  `admin/admin_dashboard.js`（3,162行）は全5タブの描画・API 通信・設定管理が1ファイルに混在し、`escHtml`/`escAttr` の重複定義、フィルタリスナーの二重登録、起動ボタンの三重バインド、さらに `admin_dashboard.html`（23箇所）および JS 内（35箇所）のインラインイベントハンドラ、旧 `file://` 直開き＋`showOpenFilePicker` による `.js` 正規表現置換フォールバック3箇所が残存していた。
+
+#### 2. 主要な施策・修正内容
+1. **6モジュール分割（`admin/js/`、すべて `window.AdminApp` IIFE スコープ分離）**:
+   - `admin/js/admin_core.js`（397行）: 共有状態 `App.state`、XSS/URL/正規化ヘルパー、`saveJsonFile`、`submitReportOrBackup`（旧 `file://` 3箇所の統合先）、`switchTab`（`data-tab` 基準）、`clearCacheAndSyncWithDataJson`、`populateFilterDropdowns`、`integrateDiscoveredCouncils`。
+   - `admin/js/tab_crawler.js`（959行）: バックアップ＆ロールバック、PMM 状況・同期・保存、ディスカバリー、開催回クロール、新着プレビュー、キーワード/AI/LLM 設定、ステータスダッシュボード。
+   - `admin/js/tab_meetings.js`（492行）: `buildMeetingCardHTML` / `renderMeetingsList`、無限スクロール、URL 補正・保存、資料疎通チェック。
+   - `admin/js/tab_councils.js`（828行）: `buildCouncilCardHTML` / `renderCards`、`updateStats`、承認/却下/保護/共通資料管理、一括チェック/AI 判定読込/全承認/JSON 出力（重複フィルタ登録を解消）。
+   - `admin/js/tab_rejected.js`（191行）: 却下会議体ロード・描画・却下解除・保存・エクスポート。
+   - `admin/js/tab_ministries.js`（267行）: 省庁メタデータ一覧・URL 追加/削除・保存・エクスポート。
+   - `admin/admin_dashboard.js`（331行）: `DOMContentLoaded` 初期化・統一 `click`/`input`/`change` イベント委譲専任（既存 `window.*` エクスポート互換100%維持）。
+2. **`admin/admin_dashboard.html` のイベント委譲化・分割読込**:
+   - 23箇所のインライン `onclick`/`onchange` を `data-action` / `data-change-action` へ置換し、`<head>` のテーマ初期化 `<script>` は維持。
+   - `js/admin_core.js` 〜 `js/tab_ministries.js` を `admin_dashboard.js` の前に順次読み込み。
+3. **回帰ガードテスト拡充**:
+   - `testing/run_test_suite.py`: ケース1（構文チェック）の対象パターンに `("admin/js", "*.js")` を追加。
+   - `testing/test_js_runtime.js`: `testAdminDashboardRuntime` へ全外部 JS・HTML・描画後 HTML のインラインイベント属性0件チェックおよび旧 `file://` / `apply_report.py` 記述0件チェックを追加。
+
+#### 3. 達成された指標・成果
+- **`admin/admin_dashboard.js` 行数**: 3,162行 → **331行**（**−89.5%**、`admin/js/` 6モジュール合計3,134行）。
+- **静的・描画品質**: 管理 HTML/JS および全4一覧タブ描画結果のインラインイベント属性 **0件**、旧 `file://` / `apply_report.py` フォールバック **0件**、重複 `escHtml`/`escAttr` **0件**。
+- **統合テストスイート（`testing/run_test_suite.py --all-layers`）**: 統合 **10/10ケース**＋単体 **14/14種** 完全合格（所要時間 **20.13秒**）。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**: ローカル管理コンソール（HTML/JS）のモジュール分割・イベント委譲化およびテストガード追加のみであり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷への影響はない。
+- **次回アクション**: `Track [Refactoring]` **優先度：高／中を全完遂**。次は優先度：低（**R-6** import 統一・**R-7** `discover_councils.py`/`run_test_suite.py` 分割・**R-8** 旧世代スクリプト整理）または **Track [Compliance]** への着手を判断する。
