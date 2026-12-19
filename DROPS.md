@@ -5665,6 +5665,9 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
    - `docs/_headers`: 既存の `*.pages.dev` 向け `X-Robots-Tag: noindex, nofollow` を維持し、`/vendor/*` に `Cache-Control: public, max-age=31536000, immutable` を追記。
    - `.zap/rules.tsv`: `10017` / `90003` のコメントを実態に合わせて更新（TAB 区切り・ルール維持）。
    - `testing/test_js_runtime.js`: `crypto` による Chart.js SHA-384 一致検証、MIT ライセンスファイル検証、外部 CDN 参照 0 件、CSP `'self'` 厳格化、旧 Web フォント名残存 0 件チェックを Security Quality Gate に組み込み。
+5. **ローカル管理サーバーのルートパス資産解決対応（`admin/server.py`, `testing/test_admin_server.py`）**:
+   - Drop 159 のルートパス（`/`）基準統一以降、`http://localhost:8000/docs/index.html` 開封時に `/styles.css`・`/app.js`・`/vendor/*`・`/data_archive_*.json` 等が 404 となっていた問題を、`CustomHandler.translate_path()` の `docs/` フォールバック解決（および `/` → `docs/index.html`）で解消。
+   - `testing/test_admin_server.py` に `test_root_portal_and_docs_assets_resolution` 回帰テストを追加（`/`・`/docs/index.html`・`/styles.css?v=20261209`・`/app.js?v=20261209`・`/vendor/chartjs/chart.umd.min.js`・`/vendor/THIRD_PARTY_LICENSES.txt` が 200、未存在パスが 404）。
 
 #### 3. 達成された指標・成果
 - **外部 CDN 参照**: `docs/index.html`・`admin/admin_dashboard.html`・CSP `<meta>` ともに **0件**。
