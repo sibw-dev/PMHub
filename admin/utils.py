@@ -351,6 +351,25 @@ def load_data_json(target_file=DEFAULT_DATA_JSON_PATH, cached=False):
             data = json.load(f)
             data_dict = data if isinstance(data, dict) else {}
 
+        # DB 不在時の JSON フォールバックでもシャード分割されたアーカイブ開催回を補完
+        if is_main_data_json and isinstance(data_dict, dict):
+            try:
+                try:
+                    from admin.db.io_helpers import load_archive_meetings
+                except ImportError:
+                    from db.io_helpers import load_archive_meetings
+                archived_meetings = load_archive_meetings(data_dict, Path(abs_path))
+                if archived_meetings:
+                    existing_meetings = data_dict.setdefault("meetings", [])
+                    existing_ids = {m.get("id") for m in existing_meetings if isinstance(m, dict) and m.get("id")}
+                    for am in archived_meetings:
+                        am_id = am.get("id") if isinstance(am, dict) else None
+                        if am_id and am_id not in existing_ids:
+                            existing_meetings.append(am)
+                            existing_ids.add(am_id)
+            except Exception as e_arc:
+                print(f"[WARN] Failed to merge archived meetings in load_data_json ({e_arc}).", file=sys.stderr)
+
         # admin_data.json が存在し、読み込み対象が data.json の場合は管理情報をマージ
         if is_main_data_json and os.path.exists(admin_path):
             try:

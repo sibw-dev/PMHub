@@ -585,22 +585,12 @@ def check_sqlite_and_split_export_sync(data=None):
         print(f"  [FAIL] JSON パースエラー: {e}")
         return False
 
+    try:
+        from admin.db.io_helpers import resolve_archive_paths
+    except ImportError:
+        from db.io_helpers import resolve_archive_paths
     docs_dir = Path(PROJECT_ROOT) / "docs"
-    archive_files = pub_data.get("archiveFiles")
-    arc_paths = []
-    if isinstance(archive_files, list) and archive_files:
-        arc_paths = [docs_dir / fname for fname in archive_files]
-    else:
-        def _arc_shard_key(p: Path):
-            m = re.search(r"data_archive_(\d+)\.json$", p.name)
-            return (0, int(m.group(1))) if m else (1, p.name)
-        shard_paths = sorted(docs_dir.glob("data_archive_*.json"), key=_arc_shard_key)
-        if shard_paths:
-            arc_paths = shard_paths
-        else:
-            legacy_arc = docs_dir / "data_archive.json"
-            if legacy_arc.exists():
-                arc_paths = [legacy_arc]
+    arc_paths = resolve_archive_paths(pub_data, Path(public_path))
 
     arc_meetings = []
     for arc_p in arc_paths:

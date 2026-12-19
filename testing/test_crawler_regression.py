@@ -454,9 +454,9 @@ class TestCrawlerManualLockProtection(unittest.TestCase):
         self.assertFalse(is_generic_title_text("第1回 正常な会議タイトル", rule=rule))
 
     def test_generic_constants_purity(self):
-        """crawler.py の汎用定数内に特定省庁・特定会議体パターンが混入していないこと"""
+        """crawler_modules/filters.py の汎用定数内に特定省庁・特定会議体パターンが混入していないこと"""
         import re
-        crawler_path = os.path.join(ADMIN_DIR, "crawler.py")
+        crawler_path = os.path.join(ADMIN_DIR, "crawler_modules", "filters.py")
         with open(crawler_path, "r", encoding="utf-8") as f:
             crawler_code = f.read()
 

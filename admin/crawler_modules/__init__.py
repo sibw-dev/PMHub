@@ -30,9 +30,11 @@ from .host_manager import (
     get_council_host,
     extract_host,
     _extract_council_host,
+    _build_other_ministry_domains_map,
 )
 
 from .filters import (
+    MINISTRY_DOMAINS,
     is_sns_pr_url,
     is_non_pdf_anchor_url,
     is_generic_index_url,
@@ -57,6 +59,7 @@ from .filters import (
 
 from .extractors import (
     DEFAULT_DATE_REGEX,
+    _MATERIAL_DIR_PREFIX_MAP,
     clean_meeting_title,
     recover_material_context,
     parse_txt_minutes,
@@ -78,6 +81,9 @@ __all__ = [
     "get_council_host",
     "extract_host",
     "_extract_council_host",
+    "_build_other_ministry_domains_map",
+    "MINISTRY_DOMAINS",
+    "_MATERIAL_DIR_PREFIX_MAP",
     "is_sns_pr_url",
     "is_non_pdf_anchor_url",
     "is_generic_index_url",

@@ -20,6 +20,9 @@ except ImportError:
     from utils import normalize_ministry_code
 
 
+# Shared mutable ministry domains registry (populated in-place by crawler.load_ministry_and_host_configs_from_db)
+MINISTRY_DOMAINS = {}
+
 GENERIC_TITLE_KEYWORDS = frozenset({
     '会議資料詳細', '資料詳細', '会議詳細', 'トップページ', '目次', 'ホーム', '配付資料一覧',
     '政策について', '国立国会図書館インターネット資料収集保存事業（WARP）',
@@ -333,7 +336,7 @@ NAV_EXCLUDE_TEXTS = frozenset({
     '新型コロナウイルス感染症に関する情報一覧', '感染症に関する情報一覧',
     '御意見・御感想', 'ご意見・ご感想', '会見記録', '記者会見',
     '開催通知', '開催案内', '開催告知', '開催通知等', '開催案内等', '開催告知等',
-    '傍聴案内', '傍聴申込', '傍聴申込み', '傍聴について'
+    '傍聴案内', '傍聴申込', '傍聴申込み', '傍聴について', '一部訂正', '訂正のお知らせ', '正誤表'
 })
 
 def is_generic_index_url(url, title="", ministry=None, rule=None):
@@ -392,7 +395,7 @@ def is_generic_index_url(url, title="", ministry=None, rule=None):
 
     return False
 
-def is_preliminary_notice_page(url, title=""):
+def is_preliminary_notice_page(url, title="", check_generic=True):
     """
     開催案内・事前告知ページ（例: .../kaisai/index.html, .../annai/..., .../kaisaiannai/..., 〜の開催について）や資料未添付の議事要旨・議事録単体ページであるかを判定。
     これらは資料が掲載される会議ページではないため、独立した会議として追加しない（AGENTS.md 第11条・第12条）。
@@ -441,15 +444,17 @@ def is_preliminary_notice_page(url, title=""):
     if re.search(r'を開催します[\s\u3000]*[\(（][^\)）]*案内', t_raw):
         return True
 
-    # 5. 非会議タイトル（セミナー、調査、公表資料・告示・意見等 & 省庁別除外設定連動）
+    # 5. 非会議タイトル（セミナー、調査、公表資料・告示・意見・資料訂正・報告書公表等 & 省庁別除外設定連動）
     if any(kw in t_raw for kw in [
         '調査の実施について', '問い合わせ先', '情報配信サービス',
         'イベント概要', 'セミナーのご案内',
-        '指定研修機関の指定等について', '研修内容に関する意見', '基準に関する意見'
-    ]):
+        '指定研修機関の指定等について', '研修内容に関する意見', '基準に関する意見',
+        '一部訂正', '一部訂正しました', 'を一部訂正しました', '訂正のお知らせ', '正誤表について', '正誤表',
+        'の公表について', 'を公表しました', 'を取りまとめました', 'とりまとめを公表'
+    ]) and not re.search(r'第\s*\d+\s*回', t_raw):
         return True
 
-    if url and is_generic_index_url(url, t_raw):
+    if check_generic and url and is_generic_index_url(url, t_raw):
         return True
 
     return False

@@ -92,3 +92,4 @@ def _build_other_ministry_domains_map(ministry_domains_dict):
                 continue
             others.append(d)
         other_map[m_code] = tuple(others)
+    return other_map
