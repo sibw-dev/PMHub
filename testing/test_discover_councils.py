@@ -474,6 +474,113 @@ class TestDiscoverCouncils(unittest.TestCase):
             "「学校給食衛生管理基準」の在り方に関する有識者会議"
         )
 
+    def test_r7_is_suffix_duplicate_candidate(self):
+        """R-7: pipeline_helpers.is_suffix_duplicate_candidate の完全一致・サフィックス・別省庁・extra_names 判定"""
+        existing = [
+            {"ministry": "METI", "name": "産業構造審議会 産業技術環境分科会 研究開発・イノベーション小委員会"},
+            {"ministry": "MIC", "name": "情報通信審議会 電波利用環境委員会"},
+        ]
+        # 完全一致（空白無視）
+        self.assertTrue(discover_councils.is_suffix_duplicate_candidate(
+            "情報通信審議会電波利用環境委員会", "MIC", existing
+        ))
+        # 同一省庁の短縮サフィックス一致
+        self.assertTrue(discover_councils.is_suffix_duplicate_candidate(
+            "イノベーション小委員会", "METI", existing
+        ))
+        # 別省庁は同名・サフィックスでも許可
+        self.assertFalse(discover_councils.is_suffix_duplicate_candidate(
+            "電波利用環境委員会", "METI", existing
+        ))
+        # extra_names 経由で一致検出
+        self.assertTrue(discover_councils.is_suffix_duplicate_candidate(
+            "仮称プロジェクト会議", "METI", existing, extra_names=("研究開発・イノベーション小委員会",)
+        ))
+
+    def test_r7_build_discovery_indexes(self):
+        """R-7: pipeline_helpers.build_discovery_indexes のポータルURL除外・却下セット構築・next_seq 算出"""
+        portal_url = "https://www.fsa.go.jp/singi/index.html"
+        council_url = "https://www.fsa.go.jp/singi/sample/index.html"
+        rule_url = "https://www.fsa.go.jp/singi/rule_only/index.html"
+        ministries = {
+            "FSA": {"councilsUrls": [portal_url]},
+        }
+        existing_councils = [
+            {"id": "fsa-10", "ministry": "FSA", "name": "サンプル審議会", "officialUrl": council_url},
+            {"id": "fsa-portal", "ministry": "FSA", "name": "ポータル誤登録", "officialUrl": portal_url},
+        ]
+        scraping_rules = {
+            "fsa-rule_slug": {"officialUrl": rule_url},
+            "fsa-portal_rule": {"officialUrl": portal_url},
+        }
+        rejected_data = [
+            {"id": "fsa-99", "name": "却下検討会（令和8年）", "officialUrl": "https://www.fsa.go.jp/singi/rej/index.html"},
+        ]
+
+        idx = discover_councils.build_discovery_indexes(
+            ministries, existing_councils, scraping_rules, rejected_data
+        )
+        # 一覧ポータルURLは url_to_slug_map から除外されること
+        norm_portal = discover_councils.normalize_url_for_matching(portal_url)
+        norm_council = discover_councils.normalize_url_for_matching(council_url)
+        norm_rule = discover_councils.normalize_url_for_matching(rule_url)
+        self.assertNotIn(norm_portal, idx["url_to_slug_map"])
+        self.assertEqual(idx["url_to_slug_map"].get(norm_council), "fsa-10")
+        self.assertEqual(idx["url_to_slug_map"].get(norm_rule), "fsa-rule_slug")
+
+        # 却下セットが ID / 名称 / クレンジング名 / URL で構築されること
+        self.assertIn("fsa-99", idx["rejected_ids"])
+        self.assertIn("却下検討会（令和8年）", idx["rejected_names"])
+        self.assertTrue(len(idx["rejected_urls"]) == 1)
+        self.assertTrue(len(idx["rejected_core_names"]) == 1)
+
+        # next_seq は get_max_seq の下限(183)を踏まえた最大連番 + 1
+        self.assertEqual(idx["next_seq"], 184)
+        self.assertIn("fsa-10", idx["used_council_ids"])
+
+        # 下限を超える連番がある場合はその最大値 + 1 になること
+        idx_high = discover_councils.build_discovery_indexes(
+            ministries,
+            existing_councils + [{"id": "fsa-250", "ministry": "FSA", "name": "高連番会議", "officialUrl": "https://www.fsa.go.jp/singi/high/index.html"}],
+            scraping_rules,
+            rejected_data,
+        )
+        self.assertEqual(idx_high["next_seq"], 251)
+
+    def test_r7_allocate_council_record(self):
+        """R-7: pipeline_helpers.allocate_council_record のスラグ継承・新規採番・used_council_ids 更新・discoverySource"""
+        url_inherited = "https://www.fsa.go.jp/singi/inherited/index.html"
+        url_new = "https://www.fsa.go.jp/singi/new-council/index.html"
+        url_to_slug_map = {
+            discover_councils.normalize_url_for_matching(url_inherited): "fsa-inherited_slug",
+        }
+        used_ids = {"fsa-10"}
+
+        # 1. 既存スラグ継承
+        rec1, next_seq1, is_inh1 = discover_councils.allocate_council_record(
+            "FSA", "継承審議会", "審議会", url_inherited,
+            url_to_slug_map, used_ids, 11,
+            discovery_source="news", discovered_at="2026/12/20 06:00",
+        )
+        self.assertTrue(is_inh1)
+        self.assertEqual(rec1["id"], "fsa-inherited_slug")
+        self.assertEqual(rec1["discoverySource"], "news")
+        self.assertEqual(rec1["discoveredAt"], "2026/12/20 06:00")
+        self.assertEqual(next_seq1, 11)
+        self.assertIn("fsa-inherited_slug", used_ids)
+
+        # 2. 同一URLが使用済みになった後の再採番は継承せず新規採番へ
+        rec2, next_seq2, is_inh2 = discover_councils.allocate_council_record(
+            "FSA", "新規検討会", "検討会", url_new,
+            url_to_slug_map, used_ids, next_seq1,
+            discovery_source="rule", discovered_at="2026/12/20 06:05",
+        )
+        self.assertFalse(is_inh2)
+        self.assertEqual(rec2["id"], "fsa-new_council")
+        self.assertEqual(rec2["discoverySource"], "rule")
+        self.assertEqual(next_seq2, 11)
+        self.assertIn("fsa-new_council", used_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

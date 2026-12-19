@@ -49,6 +49,15 @@ from .parent_resolver import (
     resolve_parent_url_from_press_release,
 )
 
+from .pipeline_helpers import (
+    SUB_COUNCIL_KEYWORDS,
+    is_suffix_duplicate_candidate,
+    build_discovery_indexes,
+    validate_and_resolve_news_candidate,
+    allocate_council_record,
+    persist_discovered_councils_and_sync,
+)
+
 __all__ = [
     "normalize_ministry_code",
     "infer_council_category",
@@ -73,4 +82,10 @@ __all__ = [
     "is_already_registered_or_rejected",
     "fetch_page_and_final_url",
     "resolve_parent_url_from_press_release",
+    "SUB_COUNCIL_KEYWORDS",
+    "is_suffix_duplicate_candidate",
+    "build_discovery_indexes",
+    "validate_and_resolve_news_candidate",
+    "allocate_council_record",
+    "persist_discovered_councils_and_sync",
 ]
