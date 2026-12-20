@@ -314,6 +314,35 @@ function testUiDomStructureAndNoLeakage() {
   }
   logPass(`OGP / Twitter Card (summary_large_image, ogp.png ${ogpWidth}x${ogpHeight})・URLコピーUI・フッター導線検証完了`);
 
+  // License Consistency Gate (Drop 169 / Track [Compliance] C-01)
+  const licensePath = path.join(PROJECT_ROOT, 'LICENSE');
+  if (!fs.existsSync(licensePath)) {
+    logFail("ライセンス検証失敗: ルート LICENSE ファイルが存在しません");
+    return false;
+  }
+  const licenseText = fs.readFileSync(licensePath, 'utf8');
+  if (!licenseText.includes('MIT License') || !licenseText.includes('Copyright (c) 2026 Kozzy (sibw.dev)')) {
+    logFail("ライセンス検証失敗: LICENSE に 'MIT License' または 'Copyright (c) 2026 Kozzy (sibw.dev)' が含まれていません");
+    return false;
+  }
+  const pkgPath = path.join(PROJECT_ROOT, 'package.json');
+  const pkgJson = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  if (pkgJson.license !== 'MIT') {
+    logFail(`ライセンス検証失敗: package.json の license が 'MIT' ではありません (${pkgJson.license})`);
+    return false;
+  }
+  const readmePath = path.join(PROJECT_ROOT, 'README.md');
+  const readmeText = fs.readFileSync(readmePath, 'utf8');
+  if (!readmeText.includes('MIT License') || !readmeText.includes('CC BY 4.0')) {
+    logFail("ライセンス検証失敗: README.md に 'MIT License' または 'CC BY 4.0' の表記がありません");
+    return false;
+  }
+  if (!htmlText.includes('MIT License') || !htmlText.includes('CC BY 4.0')) {
+    logFail("ライセンス検証失敗: docs/index.html に 'MIT License' または 'CC BY 4.0' の表記がありません");
+    return false;
+  }
+  logPass("License Consistency Gate (Drop 169 / C-01): LICENSE (MIT / Kozzy (sibw.dev))・package.json・README.md・docs/index.html (CC BY 4.0) 整合性検証完了");
+
   return true;
 }
 

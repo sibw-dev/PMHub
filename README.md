@@ -35,6 +35,7 @@
 
 ```text
 PMHub/
+├── LICENSE
 ├── package.json
 ├── README.md
 ├── AGENTS.md
@@ -177,4 +178,14 @@ PMHub では、継続的改善・機能拡充を **「Drop（ドロップ）」*
 ## セキュリティスキャン (OWASP ZAP DAST)
 
 GitHub Actions (`.github/workflows/zap-dast.yml`) により、PR / `main` プッシュ時のベースラインスキャンおよび定期フルスキャンを実施します。ローカル再現手順・`.zap/rules.tsv` の調整方法は [guide/security-scan.md](guide/security-scan.md) を参照してください。
+
+## ライセンス（License）
+
+本リポジトリは、ソースコードと集約メタデータ・原資料でライセンス区分を分けて運用しています。
+
+- **ソースコード**: MIT License（[LICENSE](LICENSE) / `Copyright (c) 2026 Kozzy (sibw.dev)`）
+- **集約メタデータ（`docs/data.json`, `docs/data_archive_*.json` 等）**: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ja)
+  - 出典（政策会議ウォッチ / PMHub および各所管府省庁）と加工の旨を明記のうえ、学術研究・報道・政策分析・二次開発等で利用可能です。
+- **原資料（各府省庁の配付資料・議事録・公式ページ）**: 著作権は各府省庁および原著作者に帰属します。原資料の利用にあたっては、各府省庁の利用規約（政府標準利用規約 2.0 等）および第三者著作物の例外規定を遵守してください。
+- **同梱サードパーティライブラリ**: [docs/vendor/THIRD_PARTY_LICENSES.txt](docs/vendor/THIRD_PARTY_LICENSES.txt) を参照してください。
 

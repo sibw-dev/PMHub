@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
 > **最終更新**: 2026-12-20  
-> **最新 Drop**: **Drop 168**（2026-12-20 完了）  
-> **次期予定 Drop**: **Drop 169**（Track [Compliance] 等）  
+> **最新 Drop**: **Drop 169**（2026-12-20 完了）  
+> **次期予定 Drop**: **Drop 170**（Track [Compliance] 残課題等）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -25,7 +25,7 @@
 | **Track [Core-Policy-Filter]** | **「重要政策会議のみ」絞り込み機能** | **国家の基本方針・中核アジェンダを審議する重要会議体のワンクリック絞り込み**<br>内閣府設置法第18条に基づく重要政策に関する会議（経済財政諮問会議、総合科学技術・イノベーション会議、中央防災会議、男女共同参画会議、国家戦略特区諮問会議等）および主要閣僚会議・基幹審議会を定義。DBへのフラグ/設定追加と公開ポータルUIへのクイック絞り込みトグル新設。 | **1,700超の会議体から最重要アジェンダへ瞬時にアクセス** | **【構想中】** |
 | **Track [Search]** | **全文検索エンジン統合**<br>(PMM資産連携・分離FTS5 DB構築) | **PMM ローカル資産（PDF/HTML・約13.3万件）を活用した分離型全文検索エンジンの構築**<br>マスターDB（`admin/pmhub.db`）の肥大化を防ぐため全文検索専用DB（`admin/pmhub_fts.db`）を分離・`ATTACH` 結合するアーキテクチャを採用。`admin/pmm/text_extractor.py` によるインクリメンタル本文抽出（中断耐性付き）、FTS5 `trigram` インデックス構築、検索API（`/api/search`）、およびローカル管理画面（`admin/admin_dashboard.html`）を主軸としつつローカルサーバー起動時は公開ポータルUIからも全文検索可能なハイブリッドUIの実装（No Leakage 原則厳守） | **約13.3万件の配付資料・会議体資料の高速本文横断検索** | **【構想中】**<br>（DB・PMM基盤完了済 / 着手可能） |
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
-| **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（Drop 168: C-02 完了 / C-07 一部対応） |
+| **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（Drop 168: C-02/C-07一部, Drop 169: C-01完了） |
 | **Track [Stale-Zero-Audit]** | **長期未更新・配付資料0件の省庁・会議体精査**<br>（`admin/check.xlsx` 更新・精査） | **長期未更新および開催回0件／配付資料0件のまま残存する省庁・会議体の棚卸しと原因別是正**<br>ローカル点検ワークブック `admin/check.xlsx` を最新 DB（`admin/pmhub.db`）の状態へ更新し、公式ページと突合して「廃止・終了」「URL移転」「スクレイピングルール不適合」「誤登録ノイズ」「正常（一時休止・非公開等）」へ分類・精査の上、是正と再発防止ガードへ横展開する。 | **省庁別の取得漏れ・廃止判定・URL不整合を解消し、クロール対象と公開データの網羅性を最新化** | **【未着手】** |
 
 ### 1-2. 各Trackの詳細
@@ -88,7 +88,7 @@
 
   | ID | 重大度 | 観点 | 検出内容 | 是正方針 |
   |:---:|:---:|:---|:---|:---|
-  | **C-01** | **高** | リポジトリのライセンス | ルートに `LICENSE`・`NOTICE`・`THIRD_PARTY_LICENSES` が存在せず、README にも記載なし。GitHub の `licenseInfo` は `null`。公開リポジトリは既定で「全権利留保」だが、`docs/index.html` は「メタデータは…自由にご利用いただけます」と案内しており矛盾。 | 公開方針（OSS化／閲覧のみ）を決定し、コードの `LICENSE`（権利者名・年）を追加。データ（`docs/data*.json`）の利用条件をコードと別に定義し README に明記。 |
+  | **C-01** | **高** | リポジトリのライセンス | ルートに `LICENSE`・`NOTICE`・`THIRD_PARTY_LICENSES` が存在せず、README にも記載なし。GitHub の `licenseInfo` は `null`。公開リポジトリは既定で「全権利留保」だが、`docs/index.html` は「メタデータは…自由にご利用いただけます」と案内しており矛盾。 | **完了（Drop 169）**: ソースコードに MIT License（ルート `LICENSE` / `Copyright (c) 2026 Kozzy (sibw.dev)` / `package.json`）、集約メタデータに CC BY 4.0（`README.md` / `docs/index.html`）を設定し整合。 |
   | **C-02** | 中 | プライバシー | `docs/index.html`（ウォッチリスト画面・アバウト）が「外部サーバーへ…送信されることは一切ありません」と断言する一方、`fonts.googleapis.com` / `fonts.gstatic.com` / `cdn.jsdelivr.net` を読み込み、閲覧時に IP・User-Agent が第三者へ送信される。ホスティング側にもアクセスログが残る。 | **完了（Drop 168）**: Chart.js 4.4.8 を `docs/vendor/chartjs/` へ自社同梱（MIT 同梱）、欧文・等幅フォントを OS 標準システムフォント化、日本語フォント `Noto Sans JP` は Google Fonts CDN 維持とし、CSP・プライバシー文面を実態に整合。 |
   | **C-03** | 中 | 外部データの権利 | 各府省庁の公開情報を収集・再配布しているが、各府省の利用規約（政府標準利用規約2.0等）に沿った出典・加工表示、第三者著作物の例外の扱いが未整備。 | 取得元ごとの利用条件を整理し、サイト・README に出典・加工の旨と再配布範囲（メタデータとリンクのみ）を明記。 |
   | **C-04** | 中 | 外部データの権利 | クローラーに `robots.txt` 参照処理がなく、User-Agent がブラウザ偽装（`Mozilla/5.0 … Chrome/130`）。レート制限（0.35秒以上）は実装済み。 | 識別可能な UA（連絡先付き）へ変更、または `robots.txt`・各省庁規約の遵守ポリシーを策定して `AGENTS.md` に反映。 |
@@ -115,7 +115,7 @@
   7. Cloudflare Pages 側「Web Analytics」自動挿入の有無。
   8. `admin/check.xlsx` の内容。
   9. 公開 JSON に含まれる個人名（資料名・議題中の委員名等）の全件確認（今回はメール・電話・郵便番号パターンと会議名の簡易検索のみ）。
-  10. `LICENSE` に記載する権利者名・年（個人 `m03k0103` か組織 `sibw-dev` か）。
+  10. ~~`LICENSE` に記載する権利者名・年（個人 `m03k0103` か組織 `sibw-dev` か）。~~ → **確定・対応済（Drop 169: `Copyright (c) 2026 Kozzy (sibw.dev)`）**
 - **対象外**: 関連ツール `Giin` / `world-blocs` / `fundmesh` のリポジトリ。
 
 #### 【Track: Stale-Zero-Audit】長期未更新・配付資料0件の省庁・会議体精査（`admin/check.xlsx` 更新・精査）
@@ -370,6 +370,7 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 166** | **`Track [Refactoring]` 第5弾: 旧スクリプト整理 & `admin/` 基準単一 import 統一（R-8 + R-6）** | **旧世代スクリプト3本撤去・現役純粋関数移設・内部二重 import ボイラープレート完全撤廃**<br>1. **R-8**: `is_kangxi_or_supplement` / `count_kangxi_chars` / `scan_dataset_kangxi_stats` を `admin/utils.py` へ、`ORGANIZATION_DOC_KEYWORDS` / `_is_ministry_excluded_title` / `is_junk_meeting` を `admin/crawler_modules/filters.py`（DAG維持）へ移設し、`batch_normalize_data.py`・`cleanup_nav_meetings.py`・`ai_autonomous_verifier.py` の3本を削除（`apply_report.py` は現役維持）。<br>2. **R-6**: `admin/_bootstrap.py` 新設およびサブディレクトリCLI群への `_ADMIN_DIR` 登録追加により、`admin/`・`testing/` 全域の内部 `try: from admin.xxx except ImportError` 二重 import および `admin.*` 参照を単一 `admin/` 基準パスへ完全統一。<br>3. **ASTガード追加（`test_crawler_foundation.py`）**: `test_no_internal_dual_import_boilerplate`・`test_migrated_legacy_helpers` を追加。 | **内部二重import 0件・`admin.*` 参照0件・CLI全8種疎通OK、統合10/10ケース＋単体14/14種完全合格（20.43s）** |
 | **Drop 167** | **`Track [Refactoring]` 最終弾: `discover_councils.py` & `run_test_suite.py` モジュール分割（R-7・Track完遂）** | **ディスカバリーパイプライン共通ヘルパー抽出と統合テストスイートの層別モジュール分離**<br>1. **`admin/discovery_modules/pipeline_helpers.py` 新設（435行）**: `SUB_COUNCIL_KEYWORDS`・`is_suffix_duplicate_candidate`・`build_discovery_indexes`・`validate_and_resolve_news_candidate`・`allocate_council_record`・`persist_discovered_councils_and_sync` を分離し、`__init__.py` 経由で互換再エクスポート。`discover_councils.py` は `_run_llm_digest_discovery` / `_merge_normal_discovery_results` / `_emit_discovery_summary` 抽出および到達不能な重複 `return` 削除で 1,133→**749行**（−33.9%）。<br>2. **`testing/suites/` 新設（3モジュール）**: `syntax_and_links.py`（439行: L1+L2、ケース1対象に `crawler_modules` / `discovery_modules` / `tools` / `testing/suites` 追加）、`data_integrity.py`（343行: L3）、`crawler_integrity.py`（257行: L4+L5）へ分離。`run_test_suite.py` はランナー兼再エクスポート専任で 1,432→**439行**（−69.3%）。<br>3. **単体テスト追加（`test_discover_councils.py`）**: `is_suffix_duplicate_candidate`・`build_discovery_indexes`・`allocate_council_record` の検証3件を追加。 | **`discover_councils.py` −33.9%・`run_test_suite.py` −69.3%、統合10/10ケース＋単体14/14種完全合格（20.84s）、`Track [Refactoring]` 完遂** |
 | **Drop 168** | **`Track [Compliance]` C-02 / C-07: Chart.js 自社同梱・欧文/等幅システムフォント化・`Noto Sans JP` CDN 維持 & ローカル配信修正** | **Chart.js 同梱（MIT）＋軽量フォント方針（欧文/等幅 OS 標準・日本語 `Noto Sans JP` Google Fonts 維持）＋ローカルサーバー `/` 解決**<br>1. **Chart.js 4.4.8 自社同梱（`docs/vendor/chartjs/`）**: `chart.umd.min.js`（206,553 bytes / SHA-384 一致確認済）・`LICENSE.txt`（MIT 全文）・`docs/vendor/THIRD_PARTY_LICENSES.txt` を配置し、`<script src="/vendor/chartjs/chart.umd.min.js">` へ切替。<br>2. **フォント方針整合**: `docs/index.html`・`admin/admin_dashboard.html` の Google Fonts 読込を `Noto Sans JP` のみへ整理（`Inter`・`JetBrains Mono` 削除）。`docs/styles.css`・`admin/admin_dashboard.css` の欧文/等幅を OS 標準システムフォントスタックへ置換（`docs/styles.css` 本文のみ `'Noto Sans JP'` 維持）。<br>3. **CSP・文面・キャッシュ・ガード・ローカル配信**: CSP の `script-src`/`connect-src` を `'self'` 基準へ厳格化（`style-src`/`font-src` のみ Google Fonts 許可）。プライバシー方針を実態に整合し `/vendor/THIRD_PARTY_LICENSES.txt` をリンク。`docs/_headers` に `/vendor/*` 長期キャッシュ、`.zap/rules.tsv` 更新、`testing/test_js_runtime.js` 検証更新、`admin/server.py` `translate_path()` によるルート資産解決修正と `test_admin_server.py` 回帰テスト追加。 | **jsDelivr 参照 0 件・増分約206 KB・`Noto Sans JP` CDN 維持・ローカル `/` 配信200 OK、統合10/10ケース＋単体14/14種完全合格** |
+| **Drop 169** | **`Track [Compliance]` C-01: リポジトリのライセンス整備（MIT License / CC BY 4.0 分離定義）** | **ソースコード（MIT）と集約メタデータ（CC BY 4.0）・原資料の権利区分を明文化し表記を統一**<br>1. **ルート `LICENSE` 新設 & `package.json` 更新**: 標準 MIT License（`Copyright (c) 2026 Kozzy (sibw.dev)`）を追加し、`package.json` に `"license": "MIT"` を設定。<br>2. **`README.md`・`docs/index.html` 表記整合**: `README.md` に `## ライセンス（License）` セクション（ソースコード MIT / 集約メタデータ CC BY 4.0 / 原資料は各府省庁・原著作者帰属 / 同梱ライブラリ）を追加し、ツリーへ `LICENSE` を追記。`docs/index.html`「二次利用・報道引用ガイド」を CC BY 4.0 / MIT License / 各府省庁利用規約の整合表記へ更新。<br>3. **再発防止ガード追加（`testing/test_js_runtime.js`）**: `LICENSE`・`package.json`・`README.md`・`docs/index.html` のライセンス整合性検証を追加。 | **重大度「高」C-01 解消、統合10/10ケース＋単体14/14種完全合格** |
 
 ---
 
@@ -5693,3 +5694,27 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
 #### 4. 次回クロール時の挙動・影響とネクストアクション
 - **次回クロールへの影響**: 公開ポータルおよびローカル管理画面の静的アセット・CSP・CSS・テストガード変更のみであり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷への影響はない。
 - **次回アクション**: `feature/drop168-system-fonts-and-local-chartjs` の `main` マージ・`origin/main` push 可否を確認後、**Drop 169** 以降で `Track [Compliance]` の残課題（C-01 `LICENSE` 方針決定、C-03/C-04、C-05/C-06、C-10 等）へ進む。
+
+### Drop 169: `Track [Compliance]` C-01 — リポジトリのライセンス整備（MIT License / CC BY 4.0 分離定義） (2026-12-20 完了)
+
+#### 1. 背景と目的
+- **コンプライアンス監査指摘 C-01（重大度：高）の解消**:
+  ルートに `LICENSE` が存在せず `README.md` にもライセンス記載がなかったため、GitHub の `licenseInfo` が `null`（既定で全権利留保）である一方、`docs/index.html` では「メタデータは…自由にご利用いただけます」と案内しており矛盾が生じていた。ソースコードと集約メタデータ・原資料の権利区分を明確に分離し、リポジトリ全体で表記事項を統一する。
+
+#### 2. 主要な施策・修正内容
+1. **ルート `LICENSE` 新設 & `package.json` 更新**:
+   - 標準 MIT License 全文（`Copyright (c) 2026 Kozzy (sibw.dev)`）でルート `LICENSE` を作成。
+   - `package.json` に `"license": "MIT"` を追加。
+2. **`README.md` & `docs/index.html` のライセンス表記統一**:
+   - `README.md`: ディレクトリ構成ツリーに `LICENSE` を追記し、末尾に `## ライセンス（License）` セクション（①ソースコード: MIT License、②集約メタデータ `docs/data*.json` 等: CC BY 4.0、③原資料: 各府省庁および原著作者に帰属・各府省庁利用規約準拠、④同梱サードパーティライブラリ: `docs/vendor/THIRD_PARTY_LICENSES.txt`）を追加。
+   - `docs/index.html`: 「仕様・収集方針」タブ「二次利用・報道引用ガイド」に CC BY 4.0（出典・加工の旨明記）、MIT License（GitHub リポジトリリンク）、原資料の著作権帰属・利用規約確認の案内を反映。
+3. **再発防止ガード追加（`testing/test_js_runtime.js`）**:
+   - `testUiDomStructureAndNoLeakage()` に `LICENSE`（`MIT License`・`Copyright (c) 2026 Kozzy (sibw.dev)`）、`package.json`（`license === 'MIT'`）、`README.md` および `docs/index.html`（`MIT License`・`CC BY 4.0`）の整合性チェックを追加。
+
+#### 3. 達成された指標・成果
+- **C-01（重大度：高）解消**: ソースコード（MIT）、集約メタデータ（CC BY 4.0）、原資料（各府省庁・原著作者帰属）、同梱ライブラリ（`THIRD_PARTY_LICENSES.txt`）の 4 区分を完全分離・明文化。
+- **一次情報確認項目 10 解消**: 権利者名・年（`2026 Kozzy (sibw.dev)`）を確定・反映。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**: ライセンス文書・`package.json`・`README.md`・`docs/index.html`・テストガードの変更のみであり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷への影響はない。
+- **次回アクション**: `feature/drop169-repository-license` の `main` マージ・`origin/main` push 後に `gh api repos/sibw-dev/PMHub --jq '.license.spdx_id'` で `MIT` 自動認識を確認する。以降は **Drop 170** として `Track [Compliance]` の残課題（C-03/C-04、C-05/C-06、C-10 等）または `Track [Stale-Zero-Audit]` へ進む。
