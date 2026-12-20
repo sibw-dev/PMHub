@@ -25,7 +25,7 @@
 | **Track [Core-Policy-Filter]** | **「重要政策会議のみ」絞り込み機能** | **国家の基本方針・中核アジェンダを審議する重要会議体のワンクリック絞り込み**<br>内閣府設置法第18条に基づく重要政策に関する会議（経済財政諮問会議、総合科学技術・イノベーション会議、中央防災会議、男女共同参画会議、国家戦略特区諮問会議等）および主要閣僚会議・基幹審議会を定義。DBへのフラグ/設定追加と公開ポータルUIへのクイック絞り込みトグル新設。 | **1,700超の会議体から最重要アジェンダへ瞬時にアクセス** | **【構想中】** |
 | **Track [Search]** | **全文検索エンジン統合**<br>(PMM資産連携・分離FTS5 DB構築) | **PMM ローカル資産（PDF/HTML・約13.3万件）を活用した分離型全文検索エンジンの構築**<br>マスターDB（`admin/pmhub.db`）の肥大化を防ぐため全文検索専用DB（`admin/pmhub_fts.db`）を分離・`ATTACH` 結合するアーキテクチャを採用。`admin/pmm/text_extractor.py` によるインクリメンタル本文抽出（中断耐性付き）、FTS5 `trigram` インデックス構築、検索API（`/api/search`）、およびローカル管理画面（`admin/admin_dashboard.html`）を主軸としつつローカルサーバー起動時は公開ポータルUIからも全文検索可能なハイブリッドUIの実装（No Leakage 原則厳守） | **約13.3万件の配付資料・会議体資料の高速本文横断検索** | **【構想中】**<br>（DB・PMM基盤完了済 / 着手可能） |
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
-| **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（Drop 168: C-02/C-07一部, Drop 169: C-01完了） |
+| **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（残10件） |
 | **Track [Stale-Zero-Audit]** | **長期未更新・配付資料0件の省庁・会議体精査**<br>（`admin/check.xlsx` 更新・精査） | **長期未更新および開催回0件／配付資料0件のまま残存する省庁・会議体の棚卸しと原因別是正**<br>ローカル点検ワークブック `admin/check.xlsx` を最新 DB（`admin/pmhub.db`）の状態へ更新し、公式ページと突合して「廃止・終了」「URL移転」「スクレイピングルール不適合」「誤登録ノイズ」「正常（一時休止・非公開等）」へ分類・精査の上、是正と再発防止ガードへ横展開する。 | **省庁別の取得漏れ・廃止判定・URL不整合を解消し、クロール対象と公開データの網羅性を最新化** | **【未着手】** |
 
 ### 1-2. 各Trackの詳細
@@ -88,34 +88,29 @@
 
   | ID | 重大度 | 観点 | 検出内容 | 是正方針 |
   |:---:|:---:|:---|:---|:---|
-  | **C-01** | **高** | リポジトリのライセンス | ルートに `LICENSE`・`NOTICE`・`THIRD_PARTY_LICENSES` が存在せず、README にも記載なし。GitHub の `licenseInfo` は `null`。公開リポジトリは既定で「全権利留保」だが、`docs/index.html` は「メタデータは…自由にご利用いただけます」と案内しており矛盾。 | **完了（Drop 169）**: ソースコードに MIT License（ルート `LICENSE` / `Copyright (c) 2026 Kozzy (sibw.dev)` / `package.json`）、集約メタデータに CC BY 4.0（`README.md` / `docs/index.html`）を設定し整合。 |
-  | **C-02** | 中 | プライバシー | `docs/index.html`（ウォッチリスト画面・アバウト）が「外部サーバーへ…送信されることは一切ありません」と断言する一方、`fonts.googleapis.com` / `fonts.gstatic.com` / `cdn.jsdelivr.net` を読み込み、閲覧時に IP・User-Agent が第三者へ送信される。ホスティング側にもアクセスログが残る。 | **完了（Drop 168）**: Chart.js 4.4.8 を `docs/vendor/chartjs/` へ自社同梱（MIT 同梱）、欧文・等幅フォントを OS 標準システムフォント化、日本語フォント `Noto Sans JP` は Google Fonts CDN 維持とし、CSP・プライバシー文面を実態に整合。 |
   | **C-03** | 中 | 外部データの権利 | 各府省庁の公開情報を収集・再配布しているが、各府省の利用規約（政府標準利用規約2.0等）に沿った出典・加工表示、第三者著作物の例外の扱いが未整備。 | 取得元ごとの利用条件を整理し、サイト・README に出典・加工の旨と再配布範囲（メタデータとリンクのみ）を明記。 |
   | **C-04** | 中 | 外部データの権利 | クローラーに `robots.txt` 参照処理がなく、User-Agent がブラウザ偽装（`Mozilla/5.0 … Chrome/130`）。レート制限（0.35秒以上）は実装済み。 | 識別可能な UA（連絡先付き）へ変更、または `robots.txt`・各省庁規約の遵守ポリシーを策定して `AGENTS.md` に反映。 |
   | **C-05** | 中 | 機密・ローカル情報 | 未追跡の `admin/check.xlsx` の内容が未確認で、`.gitignore` に `*.xlsx` がなく公開リポジトリへの誤コミットのおそれ。 | 内容確認のうえ削除、または `.gitignore` へ追加。 |
   | **C-06** | 中 | 機密情報 | `.gitignore` に `.env*`・`*.pem`・`*.key`・`credentials*` の除外がない（Gemini API キーは環境変数 `GEMINI_API_KEY` 運用）。 | 該当パターンを `.gitignore` へ追加。 |
-  | **C-07** | 低 | 帰属表示 | `THIRD_PARTY_LICENSES` がなく、Chart.js（MIT）・Google Fonts 3ファミリ（SIL OFL 1.1 想定・要一次確認）の表記がない。 | **一部対応（Drop 168）**: `docs/vendor/THIRD_PARTY_LICENSES.txt`（Chart.js MIT 全文・システムフォント・Noto Sans JP OFL-1.1 記載）および `docs/vendor/chartjs/LICENSE.txt` を追加し、仕様・収集方針タブからリンク済。 |
+  | **C-07** | 低 | 帰属表示 | `THIRD_PARTY_LICENSES` がなく、Chart.js（MIT）・Google Fonts 3ファミリ（SIL OFL 1.1 想定・要一次確認）の表記がない。 | **残作業**: `Noto Sans JP`（OFL-1.1）一次確認および npm/Python 依存パッケージ分のライセンス棚卸し（公開同梱分は `docs/vendor/THIRD_PARTY_LICENSES.txt` 配置済）。 |
   | **C-08** | 低 | 依存関係 | `requirements.txt` に Pillow（`scripts/generate_ogp.py`）の記載漏れ、バージョン下限指定のみでロックなし、コメントの文字化け。`chardet`（LGPL）・`certifi`（MPL-2.0）の間接依存は要一次確認。`google-generativeai` は非推奨SDKの可能性。 | Pillow 追記、バージョン固定とロック導入、`pip-licenses` 等でライセンス棚卸し、コメントの UTF-8 化、SDK 移行要否の確認。 |
   | **C-09** | 低 | アセット | `docs/ogp.png` 生成（`scripts/generate_ogp.py`）に Windows 同梱フォント（BIZ UDGothic / Meiryo / Yu Gothic / MS Gothic）を使用。生成画像の公開が EULA の範囲か未確定。 | EULA を確認。不明な場合は OFL の Noto Sans CJK で再生成。 |
   | **C-10** | 低 | リポジトリ表記 | GitHub の `homepageUrl` が廃止済みの `https://sibw-dev.github.io/PMHub/` のまま、`description` が空。 | ホームページ URL を `https://pmhub.sibw.dev/` に更新し、説明文を設定。 |
   | **C-11** | 低 | サプライチェーン | `.github/workflows/*.yml` の Actions がタグ固定のみ（`checkout@v4` 等）で SHA 固定でない。 | 自動 push を行う `crawl.yml` から SHA 固定、または Dependabot を有効化。 |
   | **C-12** | 低 | 公開範囲 | `AGENTS.md`・`.agents/rules/*`・`DROPS.md`（約0.8MB）・`admin/admin_data.json`（約10MB、スクレイピングルール）が公開リポジトリに含まれる。秘密情報は検出なし。 | 公開してよい情報かを方針として決定し、非公開化する場合は別リポジトリ化または `.gitignore` 化。 |
 
-- **フェーズ構成**:
-  1. **フェーズ 1（高・中の公開文面／機密保護）**: C-01（方針決定を含む）、C-02、C-05、C-06、C-10。
+- **フェーズ構成（残課題）**:
+  1. **フェーズ 1（機密保護・リポジトリ表記）**: C-05、C-06、C-10。
   2. **フェーズ 2（外部データ利用条件）**: C-03、C-04。
   3. **フェーズ 3（依存・アセット・運用の棚卸し）**: C-07、C-08、C-09、C-11、C-12。
-- **一次情報の確認が必要な項目（リポジトリ内で確定不可）**:
-  1. Chart.js 4.4.8 のライセンス全文（jsDelivr 配信ファイル、MIT と認識）。
-  2. Google Fonts 3ファミリ（Inter / Noto Sans JP / JetBrains Mono）の各ライセンス。
-  3. 各府省庁サイトの利用規約・`robots.txt`・著作権表示（約21省庁と外局）、第三者著作物の扱い。
-  4. Python 依存の実バージョンとライセンス（直接: `requests` / `beautifulsoup4` / `chardet` / `google-generativeai` / `Pillow`、間接: `urllib3` / `certifi` 等）。
-  5. Gemini API の利用規約・データ取扱い条件（クロール時の LLM フォールバックで HTML を送信する運用）。
-  6. Windows 同梱フォントの EULA。
-  7. Cloudflare Pages 側「Web Analytics」自動挿入の有無。
-  8. `admin/check.xlsx` の内容。
-  9. 公開 JSON に含まれる個人名（資料名・議題中の委員名等）の全件確認（今回はメール・電話・郵便番号パターンと会議名の簡易検索のみ）。
-  10. ~~`LICENSE` に記載する権利者名・年（個人 `m03k0103` か組織 `sibw-dev` か）。~~ → **確定・対応済（Drop 169: `Copyright (c) 2026 Kozzy (sibw.dev)`）**
+- **一次情報の確認が必要な項目（リポジトリ内で確定不可・未確認分）**:
+  1. 各府省庁サイトの利用規約・`robots.txt`・著作権表示（約21省庁と外局）、第三者著作物の扱い。
+  2. Python 依存の実バージョンとライセンス（直接: `requests` / `beautifulsoup4` / `chardet` / `google-generativeai` / `Pillow`、間接: `urllib3` / `certifi` 等）。
+  3. Gemini API の利用規約・データ取扱い条件（クロール時の LLM フォールバックで HTML を送信する運用）。
+  4. Windows 同梱フォントの EULA。
+  5. Cloudflare Pages 側「Web Analytics」自動挿入の有無。
+  6. `admin/check.xlsx` の内容。
+  7. 公開 JSON に含まれる個人名（資料名・議題中の委員名等）の全件確認（今回はメール・電話・郵便番号パターンと会議名の簡易検索のみ）。
 - **対象外**: 関連ツール `Giin` / `world-blocs` / `fundmesh` のリポジトリ。
 
 #### 【Track: Stale-Zero-Audit】長期未更新・配付資料0件の省庁・会議体精査（`admin/check.xlsx` 更新・精査）
