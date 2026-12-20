@@ -1,0 +1,2 @@
+# Preserve exact upstream bytes for vendored minified assets (SHA-384 integrity)
+docs/vendor/chartjs/chart.umd.min.js -text
