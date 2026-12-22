@@ -2519,8 +2519,7 @@
       "name": "人工知能(AI)技術の利用と消費者問題に関する専門調査会",
       "officialUrl": "https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/index.html",
       "description": "生成AI等の人工知能技術の利用に伴う消費者問題やリスク対応、消費者保護ルールを調査審議する専門調査会。",
-      "pastYearCount": 17,
-      "isNewlyDiscovered": true
+      "pastYearCount": 17
     },
     {
       "id": "cao-barrier_free_universal",
@@ -5750,7 +5749,8 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 こどものケアニーズに応じた支援の在り方に関する専門委員会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shakai_katei/care-needs",
-      "pastYearCount": 0
+      "pastYearCount": 9,
+      "isNewlyDiscovered": true
     },
     {
       "id": "cfa-cdr_seidonoarikata",
@@ -5982,7 +5982,8 @@
       "category": "COUNCIL",
       "name": "こども家庭審議会 障害児支援部会",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien",
-      "pastYearCount": 0
+      "pastYearCount": 23,
+      "isNewlyDiscovered": true
     },
     {
       "id": "cfa-tokubetsu_yoshi",
@@ -6524,6 +6525,15 @@
       "pastYearCount": 0,
       "isClosed": true,
       "closedReason": "廃止・終了（デジタル庁公式ページにて終了表記）"
+    },
+    {
+      "id": "digital-mynumbercard_pqc",
+      "ministry": "DIGITAL",
+      "category": "STUDY",
+      "name": "個人番号カードにおけるPQC対応研究会",
+      "officialUrl": "https://www.digital.go.jp/councils/mynumbercard_pqc",
+      "pastYearCount": 2,
+      "isNewlyDiscovered": true
     },
     {
       "id": "digital-oss_kentoukai",
@@ -8669,8 +8679,7 @@
       "category": "WORKING_GROUP",
       "name": "ディスクロージャーワーキング・グループ",
       "officialUrl": "https://www.fsa.go.jp/singi/singi_kinyu/disclosure_wg/disclosure_wg_index.html",
-      "pastYearCount": 29,
-      "isNewlyDiscovered": true
+      "pastYearCount": 29
     },
     {
       "id": "fsa-kinyu_fair_disclosure_tf",
@@ -9975,8 +9984,7 @@
       "name": "農薬第一専門調査会",
       "officialUrl": "https://www.fsc.go.jp/senmon/nouyaku/nou_dai1_senmon_susa_index.html",
       "description": "食品安全委員会における農薬第一専門調査会。",
-      "pastYearCount": 55,
-      "isNewlyDiscovered": true
+      "pastYearCount": 55
     },
     {
       "id": "fsc-nouyaku_dai2",
@@ -12170,7 +12178,8 @@
       "name": "教科用図書検定調査審議会総会",
       "officialUrl": "https://www.mext.go.jp/b_menu/shingi/tosho/mext_00174.html",
       "description": "教科用図書検定調査審議会の総会。教科用図書の検定基準や検定結果等の審議を行う。",
-      "pastYearCount": 9
+      "pastYearCount": 7,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mext-715",
@@ -13182,8 +13191,7 @@
       "category": "COUNCIL",
       "name": "厚生科学審議会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-kousei_127703.html",
-      "pastYearCount": 21,
-      "isNewlyDiscovered": true
+      "pastYearCount": 21
     },
     {
       "id": "mhlw-815",
@@ -14868,7 +14876,8 @@
       "category": "COMMITTEE",
       "name": "医薬品等行政評価・監視委員会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/0000167071_450973_00001.html",
-      "pastYearCount": 28
+      "pastYearCount": 29,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-jcho_houjin_seido_kento",
@@ -15199,7 +15208,7 @@
       "name": "労働政策審議会 労働条件分科会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-rousei_126969_00004.html",
       "description": "労働基準法、賃金支払確保法、労働時間制度等の労働条件全般に係る重要施策・法改正事項を調査審議する労働政策審議会の主要分科会。",
-      "pastYearCount": 31,
+      "pastYearCount": 34,
       "materials": [
         {
           "name": "参考資料No.1 労働条件分科会委員名簿［PDF形式：128KB］",
@@ -15213,7 +15222,8 @@
           "name": "参考資料No.1 労働条件分科会委員名簿［PDF形式：321KB］",
           "url": "https://www.mhlw.go.jp/content/11201250/001691997.pdf"
         }
-      ]
+      ],
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-ryouyou_byoushou_bukai",
@@ -15273,7 +15283,8 @@
       "name": "社会保障審議会 介護保険部会",
       "officialUrl": "https://www.mhlw.go.jp/stf/shingi/shingi-hosho_126734.html",
       "description": "厚生労働省社会保障審議会における社会保障審議会 介護保険部会。",
-      "pastYearCount": 51
+      "pastYearCount": 54,
+      "isNewlyDiscovered": true
     },
     {
       "id": "mhlw-shakai_hosho_kaigo_kyuufu",
@@ -19477,6 +19488,36 @@
       "materials": []
     },
     {
+      "id": "cfa-care_needs-20261224-009",
+      "councilId": "cfa-care_needs",
+      "name": "第9回 こども家庭審議会 こどものケアニーズに応じた支援の在り方に関する専門委員会",
+      "date": "2026/12/24",
+      "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shakai_katei/tokubetsu-yoshi/5ae252c6",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "資料2:特別養子縁組成立前の支援について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/5ae252c6-2b3c-4920-a7ef-14cff6b4628f/cb83530f/20261221_councils_shingikai_shakai_katei_tokubetsu-yoshi_5ae252c6_01.pdf"
+        },
+        {
+          "name": "資料3:特別養子縁組成立後の支援について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/5ae252c6-2b3c-4920-a7ef-14cff6b4628f/1ed79cf8/20261221_councils_shingikai_shakai_katei_tokubetsu-yoshi_5ae252c6_02.pdf"
+        },
+        {
+          "name": "参考資料1:委員名簿",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/5ae252c6-2b3c-4920-a7ef-14cff6b4628f/666896a3/20261221_councils_shingikai_shakai_katei_tokubetsu-yoshi_5ae252c6_03.pdf"
+        },
+        {
+          "name": "参考資料2:関連告示・通知集",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/5ae252c6-2b3c-4920-a7ef-14cff6b4628f/e0779d47/20261221_councils_shingikai_shakai_katei_tokubetsu-yoshi_5ae252c6_04.pdf"
+        },
+        {
+          "name": "参考資料3:特別養子縁組の現状",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/5ae252c6-2b3c-4920-a7ef-14cff6b4628f/a00d0901/20261221_councils_shingikai_shakai_katei_tokubetsu-yoshi_5ae252c6_05.pdf"
+        }
+      ]
+    },
+    {
       "id": "moe-ariake_yatsushiro-20261224-057",
       "councilId": "moe-ariake_yatsushiro",
       "name": "第57回有明海・八代海等総合調査評価委員会",
@@ -19555,7 +19596,166 @@
       "name": "第23回 こども家庭審議会 障害児支援部会",
       "date": "2026/12/22",
       "officialUrl": "https://www.cfa.go.jp/councils/shingikai/shougaiji_shien/1b066bcc",
-      "materials": []
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/ed39650c/20261221_councils_shingikai_shougaiji_shien_1b066bcc_00.pdf"
+        },
+        {
+          "name": "資料1 障害福祉報酬改定検討チームの議論の状況について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/29c0dc99/20261221_councils_shingikai_shougaiji_shien_1b066bcc_01.pdf"
+        },
+        {
+          "name": "資料2 令和9年度障害福祉報酬改定の基本的な方向性について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/484b2031/20261221_councils_shingikai_shougaiji_shien_1b066bcc_02.pdf"
+        },
+        {
+          "name": "資料3 補足給付等について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/33d22822/20261221_councils_shingikai_shougaiji_shien_1b066bcc_03.pdf"
+        },
+        {
+          "name": "資料4 障害福祉分野における運営指導・監査の状況等(令和7年度)について(報告)",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/deb2bafb/20261221_councils_shingikai_shougaiji_shien_1b066bcc_04.pdf"
+        },
+        {
+          "name": "資料5 ICD-11への移行に係る精神疾患における対応について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/36b4a181/20261221_councils_shingikai_shougaiji_shien_1b066bcc_05.pdf"
+        },
+        {
+          "name": "資料6 次世代医療基盤法における加工困難な医療等情報の利活用及び公的DBとの連結解析について",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/ba9d7bf0/20261221_councils_shingikai_shougaiji_shien_1b066bcc_06.pdf"
+        },
+        {
+          "name": "参考資料1 障害福祉報酬改定検討チームの議論の状況について(児者共管関係)",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/66c3c327/20261221_councils_shingikai_shougaiji_shien_1b066bcc_07.pdf"
+        },
+        {
+          "name": "参考資料2 令和8年障害福祉サービス等経営実態調査結果の概要",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/6aa08fbf/20261221_councils_shingikai_shougaiji_shien_1b066bcc_08.pdf"
+        },
+        {
+          "name": "参考資料3 令和8年度障害福祉サービス等経営実態調査結果",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/0c6d3313/20261221_councils_shingikai_shougaiji_shien_1b066bcc_09.pdf"
+        },
+        {
+          "name": "参考資料4 令和8年度障害福祉従事者の処遇状況等に関する調査結果のポイント",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/ca2f0e7f/20261221_councils_shingikai_shougaiji_shien_1b066bcc_10.pdf"
+        },
+        {
+          "name": "参考資料5 令和8年度障害福祉従事者処遇状況等調査結果の概要",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/04d9ec88/20261221_councils_shingikai_shougaiji_shien_1b066bcc_11.pdf"
+        },
+        {
+          "name": "参考資料6 障害福祉サービス等の最近の動向",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/16d05eb3/20261221_councils_shingikai_shougaiji_shien_1b066bcc_12.pdf"
+        },
+        {
+          "name": "参考資料7 障害者自立支援法違憲訴訟団定期協議要請書",
+          "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/1b066bcc-6082-4286-baad-26fd804ca232/1742c435/20261221_councils_shingikai_shougaiji_shien_1b066bcc_13.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-iyakuhin_gyousei_monitoring-20261222-026",
+      "councilId": "mhlw-iyakuhin_gyousei_monitoring",
+      "name": "第26回医薬品等行政評価・監視委員会",
+      "date": "2026/12/22",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78225.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "【議事次第】[67KB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783375.pdf"
+        },
+        {
+          "name": "【資料1】一般用医薬品の濫用に対する取組について[1.5MB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783080.pdf"
+        },
+        {
+          "name": "【資料2-1】アバコパン製剤の使用に当たっての留意事項について[322KB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783170.pdf"
+        },
+        {
+          "name": "【資料2-2】タブネオスカプセル10mg に係る製造販売承認の取消し等について[224KB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783411.pdf"
+        },
+        {
+          "name": "【資料2-3】「タブネオスカプセル10mg」に係る安全性速報(ブルーレター)発出に至る経緯(肝機能障害の死亡症例)[629KB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783173.pdf"
+        },
+        {
+          "name": "【資料2-4】「タブネオスカプセル10mg」に係る肝機能障害死亡例の症例一覧(2026年11月末時点)[81KB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783174.pdf"
+        },
+        {
+          "name": "【資料3】HPVワクチンについて[1.2MB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783176.pdf"
+        },
+        {
+          "name": "【資料4】予防接種データベースに関連した施策の検討状況について[1.2MB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783177.pdf"
+        },
+        {
+          "name": "【資料5】医薬局からの定期報告[984KB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783178.pdf"
+        },
+        {
+          "name": "【資料6】医薬品等行政評価・監視委員会における海外調査(個別医薬品の欧米での承認状況)[1.2MB]",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783179.pdf"
+        },
+        {
+          "name": "【参考資料1-1】「タブネオスカプセル 10mg」投与患者における重篤な肝機能障害に関する注意喚起について",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783027.pdf"
+        },
+        {
+          "name": "【参考資料1-2】医薬品・医療機器等安全性情報 No.430",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783028.pdf"
+        },
+        {
+          "name": "【参考資料2-1】HPVワクチン(シルガード9)の副反応疑い報告状況について",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783029.pdf"
+        },
+        {
+          "name": "【参考資料2-2】ワクチン接種後の後遺症報告一覧",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783030.pdf"
+        },
+        {
+          "name": "【参考資料2-3】ワクチン接種後の急性散在性脳脊髄炎(ADEM)報告一覧",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783031.pdf"
+        },
+        {
+          "name": "【参考資料2-4】ワクチン接種後のギラン・バレー症候群(GBS)報告一覧",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783032.pdf"
+        },
+        {
+          "name": "【参考資料2-5】ワクチン接種後のアナフィラキシー報告一覧",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783033.pdf"
+        },
+        {
+          "name": "【参考資料2-6】ワクチン接種後の死亡報告一覧",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783390.pdf"
+        },
+        {
+          "name": "【参考資料3】医薬品等行政評価・監視委員会の概要等",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783424.pdf"
+        },
+        {
+          "name": "【参考資料4】医薬品等行政評価・監視委員会運営規程",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783425.pdf"
+        },
+        {
+          "name": "【参考資料5】医薬品等行政評価・監視委員会における利益相反の取扱い規程",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783426.pdf"
+        },
+        {
+          "name": "【参考資料6】全般的な利益相反の定期的な開示 概要",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783427.pdf"
+        },
+        {
+          "name": "出席委員からの申告書(寄附金等の受取額)",
+          "url": "https://www.mhlw.go.jp/content/10601000/001783423.pdf"
+        }
+      ]
     },
     {
       "id": "fsa-kinyu_disclosure_wg-20261221-008",
@@ -19563,7 +19763,6 @@
       "name": "金融審議会「ディスクロージャーワーキング・グループ」(第8回) (2026年)",
       "date": "2026/12/21",
       "officialUrl": "https://www.fsa.go.jp/singi/singi_kinyu/disclosure_wg/shiryou/20261221.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "国立大学法人 九州大学 資料",
@@ -19584,6 +19783,84 @@
         {
           "name": "意見書(田代委員)",
           "url": "https://www.fsa.go.jp/singi/singi_kinyu/disclosure_wg/shiryou/20261221/05.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mext-714-20261221-005",
+      "councilId": "mext-714",
+      "name": "第5回 教科用図書検定調査審議会総会",
+      "date": "2026/12/21",
+      "officialUrl": "https://www.mext.go.jp/b_menu/shingi/tosho/016-5/siryo/1414759_00005.htm",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "【資料1】本日のタイムスケジュール",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_01-1.pdf"
+        },
+        {
+          "name": "【資料2-1】教科書検定の改善に関する各部会における主な御意見(概要)",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_02-1.pdf"
+        },
+        {
+          "name": "【資料2-2】教科書検定の改善に関する各部会における主な御意見(第4,8,9,10部会)",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_02-2-2.pdf"
+        },
+        {
+          "name": "【資料3】各部会における個別の検討事項(第4,8,9,10部会)",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_03-1.pdf"
+        },
+        {
+          "name": "【資料4-1】公益社団法人日本PTA全国協議会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-1.pdf"
+        },
+        {
+          "name": "【資料4-2】全国特別支援学校長会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-2-1.pdf"
+        },
+        {
+          "name": "【資料4-3】全国都道府県教育委員会連合会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-3.pdf"
+        },
+        {
+          "name": "【資料4-4】全国都市教育長協議会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-4-1.pdf"
+        },
+        {
+          "name": "【資料4-5】全国町村教育長会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-5-1.pdf"
+        },
+        {
+          "name": "【資料4-6】日本私立中学高等学校連合会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-6-1.pdf"
+        },
+        {
+          "name": "【資料4-7】一般社団法人全国高等学校PTA連合会意見書",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_04-7-1.pdf"
+        },
+        {
+          "name": "【資料5】次期学習指導要領の実施に向けた教科書の改善 主な検討課題についての方向性(たたき台)",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_05-1.pdf"
+        },
+        {
+          "name": "【資料6】各教科固有の条件に関する見直しに係る対応の方向性",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_06-1.pdf"
+        },
+        {
+          "name": "【資料7】デジタルな形態を含む新たな教科書に対応した検定審査に係る第一次論点整理の更新について(たたき台)",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_07.pdf"
+        },
+        {
+          "name": "【参考資料1】次期学習指導要領の実施に向けた教科書検定の改善に関する検討課題",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_08.pdf"
+        },
+        {
+          "name": "【参考資料2】教科用図書検定調査審議会総括部会委員名簿",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_09.pdf"
+        },
+        {
+          "name": "【参考資料3】教科用図書検定調査審議会令",
+          "url": "https://www.mext.go.jp/content/20261221-mxt_kyokasyo02-000054159_10.pdf"
         }
       ]
     },
@@ -19617,6 +19894,74 @@
         {
           "name": "【参考資料2】職業安定分科会雇用対策基本部会委員名簿",
           "url": "https://www.mhlw.go.jp/content/11601000/001782232.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-rousei_roudoujouken-20261221-219",
+      "councilId": "mhlw-rousei_roudoujouken",
+      "name": "第219回 労働政策審議会 労働条件分科会",
+      "date": "2026/12/21",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78210.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/11201250/001782755.pdf"
+        },
+        {
+          "name": "資料No.1-1 労働条件の明示方法について",
+          "url": "https://www.mhlw.go.jp/content/11201250/001782756.pdf"
+        },
+        {
+          "name": "資料No.1-2 労働条件の明示方法に関する参考資料",
+          "url": "https://www.mhlw.go.jp/content/11201250/001782757.pdf"
+        },
+        {
+          "name": "資料No.2-1 労働時間法制の具体的課題に関する検討の論点について(勤務間インターバル制度、労働時間の把握、集団的労使コミュニケーションの在り方(過半数労働組合・過半数代表者等)、年次有給休暇)",
+          "url": "https://www.mhlw.go.jp/content/11201250/001782758.pdf"
+        },
+        {
+          "name": "資料No.2-2 労働時間法制の具体的課題について(勤務間インターバル制度、労働時間の把握、集団的労使コミュニケーションの在り方(過半数労働組合・過半数代表者等)、年次有給休暇)",
+          "url": "https://www.mhlw.go.jp/content/11201250/001782759.pdf"
+        },
+        {
+          "name": "参考資料No.1 労働条件分科会委員名簿",
+          "url": "https://www.mhlw.go.jp/content/11201250/001782760.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mhlw-shakai_hosho_kaigo_hoken-20261221-142",
+      "councilId": "mhlw-shakai_hosho_kaigo_hoken",
+      "name": "第142回 社会保障審議会 介護保険部会",
+      "date": "2026/12/21",
+      "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78207.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "資料1 介護保険制度の見直しに関する意見(案)",
+          "url": "https://www.mhlw.go.jp/content/12300000/001782695.pdf"
+        },
+        {
+          "name": "資料2 介護サービスの継続的な提供体制確保のための介護事業者の連携強化について",
+          "url": "https://www.mhlw.go.jp/content/12300000/001782696.pdf"
+        },
+        {
+          "name": "資料3 次世代医療基盤法における加工困難な医療等情報の利活用及び公的DBとの連結解析について(報告)",
+          "url": "https://www.mhlw.go.jp/content/12300000/001782697.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.mhlw.go.jp/content/12300000/001782699.pdf"
+        },
+        {
+          "name": "委員名簿",
+          "url": "https://www.mhlw.go.jp/content/12300000/001782700.pdf"
+        },
+        {
+          "name": "座席図",
+          "url": "https://www.mhlw.go.jp/content/12300000/001782701.pdf"
         }
       ]
     },
@@ -19725,7 +20070,6 @@
       "name": "令和8年度第2回厚生科学審議会疾病対策部会(持ち回り開催)",
       "date": "2026/12/18",
       "officialUrl": "https://www.mhlw.go.jp/stf/newpage_78086.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19791,7 +20135,6 @@
       "name": "第17回 人工知能(AI)技術の利用と消費者問題に関する専門調査会",
       "date": "2026/12/17",
       "officialUrl": "https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/017/shiryou/index.html",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -19867,7 +20210,6 @@
       "name": "第56回農薬第一専門調査会",
       "date": "2026/12/17",
       "officialUrl": "https://www.fsc.go.jp/fsciis/meetingMaterial/show/kai20261217no1",
-      "isNewlyDiscovered": true,
       "materials": [
         {
           "name": "議事次第",
@@ -24146,6 +24488,15 @@
       ]
     },
     {
+      "id": "digital-mynumbercard_pqc-20261201-002",
+      "councilId": "digital-mynumbercard_pqc",
+      "name": "個人番号カードにおけるPQC対応研究会(第2回)",
+      "date": "2026/12/01",
+      "officialUrl": "https://www.digital.go.jp/councils/mynumbercard_pqc/bf4adaaf-af9f-4962-9a01-5cc2a9026aed",
+      "isNewlyDiscovered": true,
+      "materials": []
+    },
+    {
       "id": "fsc-honkaigi-20261201-1044",
       "councilId": "fsc-honkaigi",
       "name": "第1044回 食品安全委員会",
@@ -26318,6 +26669,10 @@
         {
           "name": "【資料4】事務局説明資料",
           "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/51c8f805-29b4-404e-8332-29d0d753708f/ebdfec23/20261124_meeting_ai-digital-expert_outline_04.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/51c8f805-29b4-404e-8332-29d0d753708f/e6e46fad/20261124_meeting_ai-digital-expert_minutes_01.pdf"
         }
       ]
     },
@@ -31983,6 +32338,20 @@
         {
           "name": "議事要旨",
           "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1029gijiyoushi.pdf"
+        }
+      ]
+    },
+    {
+      "id": "digital-mynumbercard_pqc-20261029-001",
+      "councilId": "digital-mynumbercard_pqc",
+      "name": "個人番号カードにおけるPQC対応研究会(第1回)",
+      "date": "2026/10/29",
+      "officialUrl": "https://www.digital.go.jp/councils/mynumbercard_pqc/99d37edb-0e22-4edf-9795-fb4b80b2220c",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "資料1_個人番号カードにおけるPQC対応研究会について",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/99d37edb-0e22-4edf-9795-fb4b80b2220c/7304e01d/20261029_meeting_mynumbercardpqc_pdf_01.pdf"
         }
       ]
     },
@@ -228320,13 +228689,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2026/12/21 00:08",
+  "lastCrawlTime": "2026/12/22 02:32",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 26051,
-  "totalMaterialsCount": 165827
+  "totalMeetingsCount": 26058,
+  "totalMaterialsCount": 165900
 }
