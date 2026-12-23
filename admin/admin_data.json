@@ -1,5 +1,5 @@
 {
-  "lastCrawlTime": "2026/12/22 02:32",
+  "lastCrawlTime": "2026/12/23 00:58",
   "scrapingRuleTemplates": {
     "tpl-general-round-subpage": {
       "subpage_discovery_pattern": "(?:dai\\d+|\\d+kai|kaisai|gijisidai|gijiroku|haifu|session|meeting|\\b\\d{3,4}\\.html|\\d{2,3}/(?:index\\.html)?)",
@@ -10473,7 +10473,7 @@
       "manualLockActive": true
     },
     "cao-kisei_startup_wg": {
-      "lastAttempt": "2026-12-22 02:32:22",
+      "lastAttempt": "2026-12-23 00:57:23",
       "result": "success",
       "resultReason": "開催回 54 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -13916,7 +13916,7 @@
       "manualLockActive": true
     },
     "cfa-care_needs": {
-      "lastAttempt": "2026-12-22 02:32:08",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
       "resultReason": "省庁新着ポータルから直接抽出",
       "extractionMethod": "ministry_news_direct",
@@ -14037,7 +14037,7 @@
       "manualLockActive": true
     },
     "cfa-internet_kaigi": {
-      "lastAttempt": "2026-12-22 02:32:26",
+      "lastAttempt": "2026-12-23 00:57:24",
       "result": "success",
       "resultReason": "PDF配付資料 3 件・開催日 1 件を正常取得",
       "extractionMethod": "rule",
@@ -14213,7 +14213,7 @@
       "manualLockActive": true
     },
     "cfa-shougaiji_shien": {
-      "lastAttempt": "2026-12-22 02:32:08",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
       "resultReason": "省庁新着ポータルから直接抽出",
       "extractionMethod": "ministry_news_direct",
@@ -14532,12 +14532,12 @@
       "manualLockActive": false
     },
     "digital-421": {
-      "lastAttempt": "2026-12-18 21:49:14",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
-      "resultReason": "開催回 3 件を検出（資料・日付完備）",
-      "extractionMethod": "rule",
-      "materialsCount": 16,
-      "datesCount": 5,
+      "resultReason": "省庁新着ポータルから直接抽出",
+      "extractionMethod": "ministry_news_direct",
+      "materialsCount": 3,
+      "datesCount": 1,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
@@ -20109,7 +20109,7 @@
       "manualLockActive": false
     },
     "mext-714": {
-      "lastAttempt": "2026-12-22 02:32:08",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
       "resultReason": "省庁新着ポータルから直接抽出",
       "extractionMethod": "ministry_news_direct",
@@ -20824,11 +20824,11 @@
       "manualLockActive": false
     },
     "mhlw-2859": {
-      "lastAttempt": "2026-12-18 21:53:50",
+      "lastAttempt": "2026-12-23 00:57:31",
       "result": "success",
-      "resultReason": "開催回 6 件を検出（資料・日付完備）",
+      "resultReason": "開催回 7 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 20,
+      "materialsCount": 23,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -21495,7 +21495,7 @@
       "manualLockActive": false
     },
     "mhlw-814": {
-      "lastAttempt": "2026-12-22 02:32:28",
+      "lastAttempt": "2026-12-23 00:57:32",
       "result": "success",
       "resultReason": "開催回 19 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -22122,7 +22122,7 @@
       "manualLockActive": false
     },
     "mhlw-872": {
-      "lastAttempt": "2026-12-22 02:32:33",
+      "lastAttempt": "2026-12-23 00:57:36",
       "result": "success",
       "resultReason": "開催回 70 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -22210,12 +22210,12 @@
       "manualLockActive": false
     },
     "mhlw-880": {
-      "lastAttempt": "2026-12-18 22:02:38",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
-      "resultReason": "開催回 62 件を検出（資料・日付完備）",
-      "extractionMethod": "rule",
-      "materialsCount": 188,
-      "datesCount": 5,
+      "resultReason": "省庁新着ポータルから直接抽出",
+      "extractionMethod": "ministry_news_direct",
+      "materialsCount": 5,
+      "datesCount": 1,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
@@ -22375,7 +22375,7 @@
       "manualLockActive": false
     },
     "mhlw-896": {
-      "lastAttempt": "2026-12-22 02:32:29",
+      "lastAttempt": "2026-12-23 00:57:33",
       "result": "success",
       "resultReason": "開催回 5 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -22628,12 +22628,12 @@
       "manualLockActive": false
     },
     "mhlw-919": {
-      "lastAttempt": "2026-12-18 22:05:57",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
-      "resultReason": "開催回 47 件を検出（資料・日付完備）",
-      "extractionMethod": "rule",
-      "materialsCount": 117,
-      "datesCount": 5,
+      "resultReason": "省庁新着ポータルから直接抽出",
+      "extractionMethod": "ministry_news_direct",
+      "materialsCount": 12,
+      "datesCount": 1,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
@@ -22771,11 +22771,11 @@
       "manualLockActive": false
     },
     "mhlw-934": {
-      "lastAttempt": "2026-12-17 01:43:34",
+      "lastAttempt": "2026-12-23 00:57:29",
       "result": "success",
       "resultReason": "開催回 40 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 86,
+      "materialsCount": 94,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -22804,9 +22804,9 @@
       "manualLockActive": false
     },
     "mhlw-937": {
-      "lastAttempt": "2026-12-18 22:07:55",
+      "lastAttempt": "2026-12-23 00:57:26",
       "result": "success",
-      "resultReason": "開催回 38 件を検出（資料・日付完備）",
+      "resultReason": "開催回 39 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
       "materialsCount": 81,
       "datesCount": 5,
@@ -23024,7 +23024,7 @@
       "manualLockActive": false
     },
     "mhlw-957": {
-      "lastAttempt": "2026-12-22 02:32:39",
+      "lastAttempt": "2026-12-23 00:58:21",
       "result": "success",
       "resultReason": "開催回 22 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -23431,7 +23431,7 @@
       "manualLockActive": false
     },
     "mhlw-995": {
-      "lastAttempt": "2026-12-22 02:32:44",
+      "lastAttempt": "2026-12-23 00:58:26",
       "result": "success",
       "resultReason": "開催回 22 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -23453,7 +23453,7 @@
       "manualLockActive": false
     },
     "mhlw-997": {
-      "lastAttempt": "2026-12-22 02:32:08",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
       "resultReason": "省庁新着ポータルから直接抽出",
       "extractionMethod": "ministry_news_direct",
@@ -23794,7 +23794,7 @@
       "manualLockActive": false
     },
     "mhlw-iyakuhin_gyousei_monitoring": {
-      "lastAttempt": "2026-12-22 02:32:08",
+      "lastAttempt": "2026-12-23 00:57:12",
       "result": "success",
       "resultReason": "省庁新着ポータルから直接抽出",
       "extractionMethod": "ministry_news_direct",
@@ -24157,7 +24157,7 @@
       "manualLockActive": true
     },
     "mhlw-roudou_seisaku_shingikai": {
-      "lastAttempt": "2026-12-22 02:32:34",
+      "lastAttempt": "2026-12-23 00:58:08",
       "result": "success",
       "resultReason": "開催回 14 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -24179,7 +24179,7 @@
       "manualLockActive": true
     },
     "mhlw-rousei_roudoujouken": {
-      "lastAttempt": "2026-12-22 02:32:38",
+      "lastAttempt": "2026-12-23 00:58:20",
       "result": "success",
       "resultReason": "開催回 28 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -24245,33 +24245,33 @@
       "manualLockActive": true
     },
     "mhlw-shakai_hosho_iryou_hoken": {
-      "lastAttempt": "2026-12-17 01:43:31",
+      "lastAttempt": "2026-12-23 00:58:03",
       "result": "success",
-      "resultReason": "開催回 40 件を検出（資料・日付完備）",
+      "resultReason": "開催回 41 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 329,
+      "materialsCount": 336,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "mhlw-shakai_hosho_kaigo_hoken": {
-      "lastAttempt": "2026-12-22 02:32:08",
+      "lastAttempt": "2026-12-23 00:58:07",
       "result": "success",
-      "resultReason": "省庁新着ポータルから直接抽出",
-      "extractionMethod": "ministry_news_direct",
-      "materialsCount": 6,
-      "datesCount": 1,
+      "resultReason": "開催回 6 件を検出（資料・日付完備）",
+      "extractionMethod": "rule",
+      "materialsCount": 27,
+      "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "mhlw-shakai_hosho_kaigo_kyuufu": {
-      "lastAttempt": "2026-12-21 00:07:59",
+      "lastAttempt": "2026-12-23 00:58:15",
       "result": "success",
       "resultReason": "開催回 29 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 84,
+      "materialsCount": 88,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -27017,7 +27017,7 @@
       "manualLockActive": true
     },
     "moe-chuo_kankyo_junkan_shakai": {
-      "lastAttempt": "2026-12-22 02:32:47",
+      "lastAttempt": "2026-12-23 00:58:29",
       "result": "success",
       "resultReason": "開催回 4 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -27523,7 +27523,7 @@
       "manualLockActive": true
     },
     "mof-jgbsp": {
-      "lastAttempt": "2026-12-22 02:32:26",
+      "lastAttempt": "2026-12-23 00:57:24",
       "result": "partial",
       "resultReason": "開催日未取得（資料のみ検出）",
       "extractionMethod": "rule",
@@ -29151,63 +29151,63 @@
       "egc.meti.go.jp": 6.0
     },
     "ministryLastCrawlTime": {
-      "CAO": "2026/12/22 02:32",
-      "CAS": "2026/12/22 02:32",
-      "DIGITAL": "2026/12/22 02:32",
-      "CFA": "2026/12/22 02:32",
-      "PPC": "2026/12/22 02:32",
-      "FSA": "2026/12/22 02:32",
-      "CAA": "2026/12/22 02:32",
-      "FSC": "2026/12/22 02:32",
-      "MIC": "2026/12/22 02:32",
-      "FDMA": "2026/12/22 02:32",
-      "MOJ": "2026/12/22 02:32",
-      "MOF": "2026/12/22 02:32",
-      "MEXT": "2026/12/22 02:32",
-      "MHLW": "2026/12/22 02:32",
-      "MAFF": "2026/12/22 02:32",
-      "RINYA": "2026/12/22 02:32",
-      "JFA": "2026/12/22 02:32",
-      "METI": "2026/12/22 02:32",
-      "MLIT": "2026/12/22 02:32",
-      "MOE": "2026/12/22 02:32",
-      "NRA": "2026/12/22 02:32",
-      "MOD": "2026/12/22 02:32",
-      "RA": "2026/12/22 02:32",
-      "NPA": "2026/12/22 02:32",
-      "ISA": "2026/12/22 02:32",
-      "JSA": "2026/12/22 02:32",
-      "ACA": "2026/12/22 02:32",
-      "ANRE": "2026/12/22 02:32",
-      "SMEA": "2026/12/22 02:32",
-      "NTA": "2026/12/22 02:32",
-      "ATLA": "2026/12/22 02:32"
+      "CAO": "2026/12/23 00:58",
+      "CAS": "2026/12/23 00:58",
+      "DIGITAL": "2026/12/23 00:58",
+      "CFA": "2026/12/23 00:58",
+      "PPC": "2026/12/23 00:58",
+      "FSA": "2026/12/23 00:58",
+      "CAA": "2026/12/23 00:58",
+      "FSC": "2026/12/23 00:58",
+      "MIC": "2026/12/23 00:58",
+      "FDMA": "2026/12/23 00:58",
+      "MOJ": "2026/12/23 00:58",
+      "MOF": "2026/12/23 00:58",
+      "MEXT": "2026/12/23 00:58",
+      "MHLW": "2026/12/23 00:58",
+      "MAFF": "2026/12/23 00:58",
+      "RINYA": "2026/12/23 00:58",
+      "JFA": "2026/12/23 00:58",
+      "METI": "2026/12/23 00:58",
+      "MLIT": "2026/12/23 00:58",
+      "MOE": "2026/12/23 00:58",
+      "NRA": "2026/12/23 00:58",
+      "MOD": "2026/12/23 00:58",
+      "RA": "2026/12/23 00:58",
+      "NPA": "2026/12/23 00:58",
+      "ISA": "2026/12/23 00:58",
+      "JSA": "2026/12/23 00:58",
+      "ACA": "2026/12/23 00:58",
+      "ANRE": "2026/12/23 00:58",
+      "SMEA": "2026/12/23 00:58",
+      "NTA": "2026/12/23 00:58",
+      "ATLA": "2026/12/23 00:58"
     },
     "dailyCouncilLastCrawlTime": {
       "mof-study_on_chain": "2026/11/23 01:18",
       "moj-housei_shonenhou": "2026/12/21 00:08",
       "mhlw-1009": "2026/11/23 01:18",
-      "mhlw-872": "2026/12/22 02:32",
-      "mhlw-rousei_roudoujouken": "2026/12/22 02:32",
+      "mhlw-872": "2026/12/23 00:58",
+      "mhlw-rousei_roudoujouken": "2026/12/23 00:58",
       "mof-1136": "2026/12/21 00:08",
       "jfa-umigyo_kyougikai": "2026/12/22 02:32",
       "mlit-kokudo": "2026/12/21 00:08",
       "mhlw-tochikujou_seido": "2026/11/23 01:18",
       "nra-teireikai": "2026/11/23 01:18",
-      "mhlw-shakai_hosho_kaigo_hoken": "2026/12/18 00:10",
+      "mhlw-shakai_hosho_kaigo_hoken": "2026/12/23 00:58",
       "mof-1137": "2026/11/23 01:18",
       "cao-kokyoryokin_senmon": "2026/11/23 01:18",
-      "mhlw-shakai_hosho_kaigo_kyuufu": "2026/12/21 00:08",
+      "mhlw-shakai_hosho_kaigo_kyuufu": "2026/12/23 00:58",
       "mhlw-794": "2026/12/02 16:35",
       "jfa-magaki_kyougikai": "2026/12/14 09:23",
       "mext-chukyo": "2026/12/21 00:08",
       "mhlw-945": "2026/12/17 01:43",
       "cfa-kodomo_sodachi": "2026/11/26 03:22",
-      "mhlw-shakai_hosho_iryou_hoken": "2026/12/17 01:43",
+      "mhlw-shakai_hosho_iryou_hoken": "2026/12/23 00:58",
       "mhlw-2867": "2026/12/02 16:35",
       "mhlw-dai3gou_hihoken": "2026/11/25 03:56",
       "fsc-nouyaku_dai1": "2026/12/21 00:08",
-      "mof-jgbsp": "2026/12/22 02:32",
+      "mof-jgbsp": "2026/12/23 00:58",
       "mhlw-997": "2026/12/08 07:01",
       "fsc-bakuro_wg": "2026/11/30 02:24",
       "mhlw-874": "2026/11/27 03:26",
@@ -29225,7 +29225,7 @@
       "cfa-hoshokin_yuseishujutsu": "2026/11/30 02:24",
       "mlit-shakai_shingikai": "2026/12/17 01:43",
       "mhlw-2899": "2026/11/30 02:24",
-      "mhlw-roudou_seisaku_shingikai": "2026/12/22 02:32",
+      "mhlw-roudou_seisaku_shingikai": "2026/12/23 00:58",
       "mhlw-iyaku_36865": "2026/11/30 02:24",
       "mhlw-999": "2026/11/30 02:24",
       "aca-3020": "2026/12/03 20:52",
@@ -29235,13 +29235,13 @@
       "moe-2961": "2026/12/07 02:15",
       "fsa-kinyu_seityousikin_wg": "2026/12/17 01:43",
       "mhlw-936": "2026/12/18 00:10",
-      "mhlw-896": "2026/12/22 02:32",
+      "mhlw-896": "2026/12/23 00:58",
       "mext-shinkou": "2026/11/30 02:24",
-      "cao-kisei_startup_wg": "2026/12/22 02:32",
+      "cao-kisei_startup_wg": "2026/12/23 00:58",
       "smea-ma_shokei": "2026/11/30 02:24",
       "cfa-cdr_seidonoarikata": "2026/11/30 02:24",
       "mext-jishin": "2026/12/18 00:10",
-      "mhlw-937": "2026/12/10 09:14",
+      "mhlw-937": "2026/12/23 00:58",
       "mhlw-939": "2026/12/21 00:08",
       "mext-shougai": "2026/11/30 02:24",
       "fsc-tenkabutu": "2026/12/03 20:52",
@@ -29270,13 +29270,13 @@
       "fsa-kigyou_hoshou_bukai": "2026/12/07 02:15",
       "mhlw-3039": "2026/12/07 02:15",
       "mof-kokusai_toushika": "2026/12/07 02:15",
-      "mhlw-2859": "2026/12/10 09:14",
-      "mhlw-934": "2026/12/17 01:43",
+      "mhlw-2859": "2026/12/23 00:58",
+      "mhlw-934": "2026/12/23 00:58",
       "mhlw-shakai_hosho": "2026/12/10 09:14",
       "aca-193": "2026/12/21 00:08",
       "mhlw-2854": "2026/12/16 09:28",
       "mhlw-861": "2026/12/16 09:28",
-      "cfa-internet_kaigi": "2026/12/22 02:32",
+      "cfa-internet_kaigi": "2026/12/23 00:58",
       "mhlw-816": "2026/12/14 09:23",
       "digital-ai_digital": "2026/12/09 05:19",
       "mext-gijyutu": "2026/12/16 09:28",
@@ -29323,7 +29323,7 @@
       "cfa-kagaku_gijutsu_art": "2026/12/21 00:08",
       "mhlw-908": "2026/12/21 00:08",
       "mhlw-993": "2026/12/21 00:08",
-      "moe-chuo_kankyo_junkan_shakai": "2026/12/22 02:32",
+      "moe-chuo_kankyo_junkan_shakai": "2026/12/23 00:58",
       "fsc-biseibutu_virus": "2026/12/21 00:08",
       "mof-kokukoguchiwg_index1": "2026/12/21 00:08",
       "mof-shutokenwg_index1": "2026/12/21 00:08",
@@ -29336,11 +29336,11 @@
       "mext-koutou": "2026/12/21 00:08",
       "mhlw-nenkin_kiroku_teisei": "2026/12/21 00:08",
       "mof-pfwg_index1": "2026/12/21 00:08",
-      "mhlw-814": "2026/12/22 02:32",
+      "mhlw-814": "2026/12/23 00:58",
       "digital-ai_digital_expert": "2026/12/22 02:32",
       "digital-mynumbercard_pqc": "2026/12/22 02:32",
-      "mhlw-957": "2026/12/22 02:32",
-      "mhlw-995": "2026/12/22 02:32"
+      "mhlw-957": "2026/12/23 00:58",
+      "mhlw-995": "2026/12/23 00:58"
     },
     "host_max_councils_per_run": {
       "www.meti.go.jp": 3,
@@ -119360,6 +119360,9 @@
       "discoveredAt": "2026/12/01 09:42",
       "lastUpdatedFromCrawl": "2026/12/10 09:11"
     },
+    "digital-421-20261215-004": {
+      "discoveredAt": "2026/12/23 00:57"
+    },
     "digital-423-20250327-008": {
       "discoveredAt": "2026/09/30 07:42"
     },
@@ -128824,6 +128827,9 @@
     "mhlw-2859-20261209-006": {
       "discoveredAt": "2026/12/09 05:17"
     },
+    "mhlw-2859-20261222-007": {
+      "discoveredAt": "2026/12/23 00:57"
+    },
     "mhlw-2861-20260902-001": {
       "discoveredAt": "2026/10/24 17:54"
     },
@@ -134531,6 +134537,9 @@
     "mhlw-880-20240122-055": {
       "discoveredAt": "2026/09/19 18:31"
     },
+    "mhlw-880-20261223-062": {
+      "discoveredAt": "2026/12/23 00:57"
+    },
     "mhlw-881-20151118-001": {
       "discoveredAt": "2026/11/07 08:01"
     },
@@ -135395,6 +135404,9 @@
     "mhlw-919-20250828-044": {
       "discoveredAt": "2026/09/19 18:33"
     },
+    "mhlw-919-20261223-048": {
+      "discoveredAt": "2026/12/23 00:57"
+    },
     "mhlw-920-20261113-003": {
       "discoveredAt": "2026/11/07 08:06",
       "lastUpdatedFromCrawl": "2026/11/18 20:41"
@@ -135981,6 +135993,9 @@
     },
     "mhlw-934-20261215-038": {
       "discoveredAt": "2026/12/15 15:15"
+    },
+    "mhlw-934-20261222-039": {
+      "discoveredAt": "2026/12/23 00:57"
     },
     "mhlw-935-20040119-002": {
       "discoveredAt": "2026/11/07 08:12"
@@ -140284,6 +140299,9 @@
     "mhlw-rousei_roudoujouken-20261221-219": {
       "discoveredAt": "2026/12/22 02:32"
     },
+    "mhlw-rousei_roudoujouken-20261223-135": {
+      "discoveredAt": "2026/12/23 00:57"
+    },
     "mhlw-ryouyou_byoushou_bukai-20160601-001": {
       "discoveredAt": "2026/11/07 07:44"
     },
@@ -140376,11 +140394,12 @@
       "lastUpdatedFromCrawl": "2026/12/08 07:00"
     },
     "mhlw-shakai_hosho_iryou_hoken-20261111-220": {
-      "discoveredAt": "2026/11/13 23:15"
+      "discoveredAt": "2026/11/13 23:15",
+      "lastUpdatedFromCrawl": "2026/12/23 00:58"
     },
     "mhlw-shakai_hosho_iryou_hoken-20261117-221": {
       "discoveredAt": "2026/11/13 23:15",
-      "lastUpdatedFromCrawl": "2026/11/18 20:32"
+      "lastUpdatedFromCrawl": "2026/12/23 00:58"
     },
     "mhlw-shakai_hosho_iryou_hoken-20261126-222": {
       "discoveredAt": "2026/11/24 05:06",
@@ -140392,6 +140411,9 @@
     },
     "mhlw-shakai_hosho_iryou_hoken-20261209-224": {
       "discoveredAt": "2026/12/09 05:18"
+    },
+    "mhlw-shakai_hosho_iryou_hoken-20261217-225": {
+      "discoveredAt": "2026/12/23 00:58"
     },
     "mhlw-shakai_hosho_kaigo_hoken-20200221-090": {
       "discoveredAt": "2026/09/19 18:28"
@@ -140550,7 +140572,11 @@
       "discoveredAt": "2026/12/19 08:43"
     },
     "mhlw-shakai_hosho_kaigo_kyuufu-20261216-280": {
-      "discoveredAt": "2026/12/19 08:43"
+      "discoveredAt": "2026/12/19 08:43",
+      "lastUpdatedFromCrawl": "2026/12/23 00:58"
+    },
+    "mhlw-shakai_hosho_kaigo_kyuufu-20261221-281": {
+      "discoveredAt": "2026/12/23 00:58"
     },
     "mhlw-shakai_hosho_nenkin-20020116-001": {
       "discoveredAt": "2026/09/19 18:29"
