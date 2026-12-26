@@ -203,3 +203,23 @@
      - 規則性から推測したパス・ファイル名（例: `shiryo.pdf`, `gijiroku.html` 等）への仮説アクセス
    - **背景と理由**: 推測 URL へのアクセスは大量の 404 エラーを発生させ、AWS WAF・Akamai 等のボット検知（HTTP 202 / 403 遮断）を発火させる直接原因となるほか、相手方行政機関サーバーへの不要な負荷となるため。
    - **許容されるアクセス範囲（実在リンク限定）**: アクセス対象は、データベースに登録済みの正規 URL、または取得したレスポンス内に明示的に存在するリンク（`<a href>`, `<meta http-equiv="refresh">`, RSS/Atom の `<link>` 等）のみに厳格限定すること（CR-14 原則）。
+
+---
+
+## 6. SpannerCG（コードグラフ）活用規約
+
+1. **優先利用と指定方法（`spannercg_explore`）**
+   - 本リポジトリの `repoId` は `spannercg.json` に **`sibw-dev/PMHub`** として定義されている（`{"repoId": "sibw-dev/PMHub"}` のみ保持し、機密情報・クラウド座標は含めない）。
+   - コード調査・影響範囲確認・設計確認を行う際は、ファイル総当たり検索や全量読込よりも MCP ツール **`spannercg_explore`** を優先利用すること。
+   - 呼び出し時は `projectPath: "D:\\dev\\PMHub"` または `repo: "sibw-dev/PMHub"` を明示し、クエリには **英語のシンボル名またはファイル名**（例: `run_meeting_crawler sync_new_meetings_from_crawl`）を指定すること。
+
+2. **変更後の差分同期（`spannercg sync`）**
+   - ファイルの追加・移動・削除、または大幅なリファクタリングを実施した後は、リポジトリルートで `spannercg sync` を実行し、コードグラフを最新化すること。
+   - ローカルのインデックス状態ディレクトリ `.spannercg/` は `.gitignore` 除外対象とし、Git 管理下に混入させてはならない。
+
+3. **共有 `spannercg-omni` コンテナの保護と復旧**
+   - WSL2 `Ubuntu` 上の共有コンテナ `spannercg-omni`（`localhost:15000`）は複数リポジトリで共有しているため、**停止・削除・再作成を行わないこと**。
+   - `spannercg` CLI や MCP ツールで `ECONNREFUSED` が発生した場合は WSL2 `Ubuntu` のアイドル停止が原因のため、Windows PowerShell で以下を実行して起動し直してから再確認すること：
+     ```powershell
+     Start-Process wsl -ArgumentList "-d Ubuntu -- sleep infinity" -WindowStyle Hidden
+     ```

@@ -42,3 +42,6 @@ admin/discovery/
 # Scratch / Temporary Work Directory (Git-untracked, preserve .gitkeep)
 scratch/*
 !scratch/.gitkeep
+
+# SpannerCG local index state
+.spannercg/
