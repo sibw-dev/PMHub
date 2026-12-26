@@ -61,6 +61,19 @@ PRESS_RELEASE_EXCLUSIVE_PATTERNS = [
     r'/pressrelease/',                 # プレスリリース
     r'/press_release/',                # MOF 報道発表
     r'/information/release/',          # NTA 国税庁報道発表
+    r'/notice/entry/',                 # CAA 個別お知らせ
+    r'/notice/consultation/',          # CAA 意見募集
+    r'/press/release/pressit_',        # MOFA 個別報道発表
+    r'/newlyarrived/\d{4}/',           # NPA 個別新着記事
+    r'/info/kouhou/',                  # JCG 個別広報記事
+    r'/boshu/detail/',                 # JSA/MEXT 募集・調達詳細
+    r'/kankocho/news\d+_',             # JTA 個別報道発表
+    r'/jma/press/\d{4}/',              # JMA 個別報道発表
+    r'/notice/briefing/pressconf_',    # NPSC 記者会見
+    r'/enforcement/(?:cooperation|mission-roles)/',  # PPC 国際活動・外国当局面談記事
+    r'/aboutus/budget/',               # PPC 予算・行政事業レビュー
+    r'/web_teishi_',                   # PPC サイト停止通知
+    r'/laws/tutatsu/',                 # FDMA 通知・通達アンカー
 ]
 PRESS_RELEASE_EXCLUSIVE_REGEX = re.compile('|'.join(PRESS_RELEASE_EXCLUSIVE_PATTERNS), re.IGNORECASE)
 
@@ -72,6 +85,19 @@ INDIVIDUAL_MEETING_SUBPAGE_REGEX = re.compile(
     r'|/shiryo\.htm$'
     r'|/koukai/(?:shingikai|kenkyukai)/[^/]+/(?:[^/]+/)?(?:\d{3}(?:haifu)?|\d{6})\.html?$'
     r'|/(?:dai\d+|kai\d+)/index\.html?$'
+    r'|/shingikai/.+/(?:\d{3}|\d{4}_\d{3}|\d{8}_(?:report|references)|godo(?:_\d+)?)\.html?$'
+    r'|/b_menu/shingi/.+/(?:siryo|shiryo|gijiroku|giji_list)/[^/]+\.html?$'
+    r'|/b_menu/shingi/.+/\d{7}_\d{5}\.html?$'
+    r'|/cstp/.+/(?:\d+kai|wg\d+kai|haifu_[^/]+|jigo\d+|cyber\d+)\.html?$'
+    r'|/zei-cho/gijiroku/.+/\d+[a-z_-]+\d+kai\.html?$'
+    r'|da\.nra\.go\.jp/detail/NRA\d+'
+    r'|/shousai/[^/]+/(?:\d+-shiryou|t_mark_paper\d+\w*)\.html?$'
+    r'|/meeting_materials/review_meeting_\d+/\d+\.html?$'
+    r'|/aboutus/minutes/\d{4}/\d{8}'
+    r'|/personalinfo/kondankai/\d{8}'
+    r'|/act/report_\d{4}/'
+    r'|/menu_sosiki/kenkyu/kenkyu_back\.html?$'
+    r'|/policy/shingikai/[^/]+_past\.html?$'
     r')',
     re.IGNORECASE,
 )
@@ -113,11 +139,17 @@ def is_non_council_noise(name: str, raw_text: str = "", url: str = "") -> bool:
         return True
 
     # 3. ナビゲーション・個別ヒアリング・アーカイブ・開催案内文末尾パターン
-    if re.search(r"(?:トップページ|トップへ|活動情報|主査ヒアリング|公聴会|意見募集|一覧を見る|アーカイブ|開催実績|委員会報告)$", clean_name):
+    if re.search(r"(?:トップページ|トップへ|活動情報|主査ヒアリング|公聴会|意見募集|一覧を見る|アーカイブ|開催実績|委員会報告|開催について)$", clean_name) or re.search(r"(?:の開催について|開催について)$", name.strip()):
         return True
-    if re.search(r"(?:の一覧を見る|活動情報はこちら|開催実績[（(]アーカイブ[）)]|を開催しました)", text_check):
+    if re.search(r"(?:の一覧を見る|活動情報はこちら|開催実績[（(]アーカイブ[）)]|を開催しました|終了した研究会等|主な御意見と対応|マラソン実行委員会|国際詐欺対策会議|都道府県再犯防止等推進会議)", text_check):
         return True
-    if re.search(r"^(?:政策・審議会|省議・審議会|審議会・委員会|審議会等)", clean_name):
+    if re.search(r"^(?:政策・審議会|省議・審議会|審議会・委員会|審議会等|\d{4}-\d{2}-\d{2}\s*会議|\d{1,2}月\d{1,2}日開催)", clean_name):
+        return True
+    if re.search(r"(?:公正取引委員会|ウェブサイト|政策評価・行政事業レビュー)$", clean_name):
+        return True
+    if re.match(r"^公安審査委員会$", clean_name):
+        return True
+    if "|" in name:
         return True
 
     # 4. 人物・大臣動静・イベントアクション判定

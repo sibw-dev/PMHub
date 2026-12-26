@@ -581,6 +581,83 @@ class TestDiscoverCouncils(unittest.TestCase):
         self.assertEqual(next_seq2, 11)
         self.assertIn("fsa-new_council", used_ids)
 
+    def test_newly_enabled_feed_noise_and_subpage_guards(self):
+        """Drop 170: 新規有効化フィード由来の報道・個別回・ノイズ除外および正規会議体の非誤除外検証"""
+        # 1. 報道発表・お知らせ・国際活動・募集URLの除外
+        for u in [
+            "https://www.caa.go.jp/notice/entry/047846/",
+            "https://www.caa.go.jp/notice/consultation/",
+            "https://www.mofa.go.jp/mofaj/press/release/pressit_000001_04640.html",
+            "https://www.npa.go.jp/newlyarrived/2026/20261218003.html",
+            "https://www.kaiho.mlit.go.jp/info/kouhou/post-942.html",
+            "https://www.mext.go.jp/sports/b_menu/boshu/detail/jsa_00470.html",
+            "https://www.mlit.go.jp/kankocho/news03_00038.html",
+            "https://www.jma.go.jp/jma/press/2612/11a/kondan_20261211.html",
+            "https://www.npsc.go.jp/notice/briefing/pressconf_2026/index.html",
+            "https://www.ppc.go.jp/enforcement/cooperation/20240913_Thai?ref=ninf",
+            "https://www.ppc.go.jp/enforcement/mission-roles/state/2023/202310GPA?ref=ninf",
+            "https://www.ppc.go.jp/aboutus/budget/2025review?ref=ninf",
+            "https://www.ppc.go.jp/web_teishi_2601?ref=ninf",
+            "https://www.fdma.go.jp/laws/tutatsu/#070399",
+        ]:
+            self.assertTrue(discover_councils.is_single_press_or_notice_url(u), f"Expected press/notice URL: {u}")
+
+        # 2. 個別開催回・報告書・アーカイブハブURLの除外
+        for u in [
+            "https://www.meti.go.jp/shingikai/economy/asset_management/004.html",
+            "https://www.meti.go.jp/shingikai/economy/university_management/20260414_report.html",
+            "https://www.meti.go.jp/shingikai/mono_info_service/synbio/20260701_references.html",
+            "https://www.meti.go.jp/shingikai/sankoshin/hoan_shohi/chemicals/fluorocarbons/godo/godo_004.html",
+            "https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo4/siryo/mext_00017.html",
+            "https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu2/114/1422099_00004.htm",
+            "https://www8.cao.go.jp/cstp/tyousakai/kyouikujinzai/7kai/7kai.html",
+            "https://www8.cao.go.jp/cstp/tyousakai/juyoukadai/wg_hito/15kai/haifu_hito_15.html",
+            "https://www.cao.go.jp/zei-cho/gijiroku/ebpm/2026/8ebpm9kai.html",
+            "https://www.da.nra.go.jp/detail/NRA100022227",
+            "https://www.jpo.go.jp/resources/shingikai/sangyo-kouzou/shousai/tokkyo_shoi/65-shiryou.html",
+            "https://www.jpo.go.jp/resources/shingikai/sangyo-kouzou/shousai/shohyo_shoi/t_mark_paper13new.html",
+            "https://www.caa.go.jp/policies/policy/consumer_system/meeting_materials/review_meeting_006/045950.html",
+            "https://www.ppc.go.jp/aboutus/minutes/2015/20151218?ref=ninf",
+            "https://www.ppc.go.jp/personalinfo/kondankai/20200703?ref=ninf",
+            "https://www.npsc.go.jp/act/report_2026/index.html",
+            "https://www.soumu.go.jp/menu_sosiki/kenkyu/kenkyu_back.html",
+            "https://www.mlit.go.jp/policy/shingikai/s204_butsuryu01_past.html",
+        ]:
+            self.assertTrue(discover_councils.is_individual_meeting_subpage_url(u), f"Expected individual subpage URL: {u}")
+
+        # 3. タイトルノイズ除外
+        for nm in [
+            "デジタル分野における公正取引委員会",
+            "2026-12-21 会議",
+            "防衛政策|審議会",
+            "終了した研究会等はこちら",
+            "特定技能制度の主な御意見と対応",
+            "個人情報保護委員会ウェブサイト",
+            "個人情報保護委員会政策評価・行政事業レビュー",
+            "いびがわマラソン実行委員会",
+            "国際詐欺対策会議",
+            "公安審査委員会",
+            "都道府県再犯防止等推進会議",
+            "少年非行対策課長会議の開催について",
+            "12月24日開催の定例会議",
+        ]:
+            self.assertTrue(discover_councils.is_non_council_noise(nm), f"Expected noise name: {nm}")
+
+        # 4. 正規会議体が誤除外されないことの確認
+        valid_cases = [
+            ("接続料の算定に関する研究会", "https://www.soumu.go.jp/main_sosiki/kenkyu/access-charge_calculation/index.html"),
+            ("インターネット上の海賊版サイトへのアクセス抑止方策に関する検討会", "https://www.soumu.go.jp/main_sosiki/kenkyu/kaizokuban_access_yokushi/02kiban18_02000051.html"),
+            ("防衛人事審議会 処遇・給与部会", "https://www.mod.go.jp/j/policy/agenda/meeting/jinji/giji_shoguu.html"),
+            ("文化芸術教育の充実・改善に向けた検討会議", "https://www.bunka.go.jp/seisaku/bunkashingikai/kondankaito/kentokaigi/index.html"),
+            ("経済・財政一体改革推進委員会", "https://www5.cao.go.jp/keizai-shimon/kaigi/special/reform/index.html"),
+            ("暗号安全確保・PQC移行タスクフォース（PQC TF）", "https://www.digital.go.jp/councils/pqc_tf"),
+            ("産業構造審議会 産業技術環境分科会 資源循環経済小委員会 プラスチック資源循環戦略ワーキンググループ", "https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/plastic_wg/index.html"),
+        ]
+        for nm, u in valid_cases:
+            self.assertFalse(discover_councils.is_single_press_or_notice_url(u), f"Valid URL falsely flagged press: {u}")
+            self.assertFalse(discover_councils.is_individual_meeting_subpage_url(u), f"Valid URL falsely flagged subpage: {u}")
+            self.assertFalse(discover_councils.is_non_council_noise(nm, "", u), f"Valid council falsely flagged noise: {nm}")
+
 
 if __name__ == "__main__":
     unittest.main()
