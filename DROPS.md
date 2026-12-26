@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
-> **最終更新**: 2026-12-20  
-> **最新 Drop**: **Drop 169**（2026-12-20 完了）  
-> **次期予定 Drop**: **Drop 170**（Track [Compliance] 残課題等）  
+> **最終更新**: 2026-12-26  
+> **最新 Drop**: **Drop 170**（2026-12-26 完了）  
+> **次期予定 Drop**: **Drop 171**（Track [Compliance] 残課題等）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -366,6 +366,7 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 167** | **`Track [Refactoring]` 最終弾: `discover_councils.py` & `run_test_suite.py` モジュール分割（R-7・Track完遂）** | **ディスカバリーパイプライン共通ヘルパー抽出と統合テストスイートの層別モジュール分離**<br>1. **`admin/discovery_modules/pipeline_helpers.py` 新設（435行）**: `SUB_COUNCIL_KEYWORDS`・`is_suffix_duplicate_candidate`・`build_discovery_indexes`・`validate_and_resolve_news_candidate`・`allocate_council_record`・`persist_discovered_councils_and_sync` を分離し、`__init__.py` 経由で互換再エクスポート。`discover_councils.py` は `_run_llm_digest_discovery` / `_merge_normal_discovery_results` / `_emit_discovery_summary` 抽出および到達不能な重複 `return` 削除で 1,133→**749行**（−33.9%）。<br>2. **`testing/suites/` 新設（3モジュール）**: `syntax_and_links.py`（439行: L1+L2、ケース1対象に `crawler_modules` / `discovery_modules` / `tools` / `testing/suites` 追加）、`data_integrity.py`（343行: L3）、`crawler_integrity.py`（257行: L4+L5）へ分離。`run_test_suite.py` はランナー兼再エクスポート専任で 1,432→**439行**（−69.3%）。<br>3. **単体テスト追加（`test_discover_councils.py`）**: `is_suffix_duplicate_candidate`・`build_discovery_indexes`・`allocate_council_record` の検証3件を追加。 | **`discover_councils.py` −33.9%・`run_test_suite.py` −69.3%、統合10/10ケース＋単体14/14種完全合格（20.84s）、`Track [Refactoring]` 完遂** |
 | **Drop 168** | **`Track [Compliance]` C-02 / C-07: Chart.js 自社同梱・欧文/等幅システムフォント化・`Noto Sans JP` CDN 維持 & ローカル配信修正** | **Chart.js 同梱（MIT）＋軽量フォント方針（欧文/等幅 OS 標準・日本語 `Noto Sans JP` Google Fonts 維持）＋ローカルサーバー `/` 解決**<br>1. **Chart.js 4.4.8 自社同梱（`docs/vendor/chartjs/`）**: `chart.umd.min.js`（206,553 bytes / SHA-384 一致確認済）・`LICENSE.txt`（MIT 全文）・`docs/vendor/THIRD_PARTY_LICENSES.txt` を配置し、`<script src="/vendor/chartjs/chart.umd.min.js">` へ切替。<br>2. **フォント方針整合**: `docs/index.html`・`admin/admin_dashboard.html` の Google Fonts 読込を `Noto Sans JP` のみへ整理（`Inter`・`JetBrains Mono` 削除）。`docs/styles.css`・`admin/admin_dashboard.css` の欧文/等幅を OS 標準システムフォントスタックへ置換（`docs/styles.css` 本文のみ `'Noto Sans JP'` 維持）。<br>3. **CSP・文面・キャッシュ・ガード・ローカル配信**: CSP の `script-src`/`connect-src` を `'self'` 基準へ厳格化（`style-src`/`font-src` のみ Google Fonts 許可）。プライバシー方針を実態に整合し `/vendor/THIRD_PARTY_LICENSES.txt` をリンク。`docs/_headers` に `/vendor/*` 長期キャッシュ、`.zap/rules.tsv` 更新、`testing/test_js_runtime.js` 検証更新、`admin/server.py` `translate_path()` によるルート資産解決修正と `test_admin_server.py` 回帰テスト追加。 | **jsDelivr 参照 0 件・増分約206 KB・`Noto Sans JP` CDN 維持・ローカル `/` 配信200 OK、統合10/10ケース＋単体14/14種完全合格** |
 | **Drop 169** | **`Track [Compliance]` C-01: リポジトリのライセンス整備（MIT License / CC BY 4.0 分離定義）** | **ソースコード（MIT）と集約メタデータ（CC BY 4.0）・原資料の権利区分を明文化し表記を統一**<br>1. **ルート `LICENSE` 新設 & `package.json` 更新**: 標準 MIT License（`Copyright (c) 2026 Kozzy (sibw.dev)`）を追加し、`package.json` に `"license": "MIT"` を設定。<br>2. **`README.md`・`docs/index.html` 表記整合**: `README.md` に `## ライセンス（License）` セクション（ソースコード MIT / 集約メタデータ CC BY 4.0 / 原資料は各府省庁・原著作者帰属 / 同梱ライブラリ）を追加し、ツリーへ `LICENSE` を追記。`docs/index.html`「二次利用・報道引用ガイド」を CC BY 4.0 / MIT License / 各府省庁利用規約の整合表記へ更新。<br>3. **再発防止ガード追加（`testing/test_js_runtime.js`）**: `LICENSE`・`package.json`・`README.md`・`docs/index.html` のライセンス整合性検証を追加。 | **重大度「高」C-01 解消、統合10/10ケース＋単体14/14種完全合格** |
+| **Drop 170** | **全省庁クロールルール（新着会議体検知・新着開催回検知）のブラウザ実地監査と包括改善** | **実ブラウザ（5バッチ）および HTTP 実測に基づく全36省庁・外局の `newsPortals` / `councilsUrls` 是正と共通抽出・名寄せバグ修正**<br>1. **共通抽出・名寄せエンジンの改善（`admin/crawler_modules/news_portal.py`）**: `deep_portal` 年次・和暦スコア拡張（`index_2026.html`, `kako08.html`）、`jma_press_js` パーサー新設、略式和暦（`R08.12.23`）対応、複数年縦積み見出し・`YYMMDD` URL年推論・年末年始ロールオーバー補正、`<dl><dt>`/`<dd class="article-date">`/改行混入 `<dt>` および掲載日優先抽出（`MIC` `whatsnew` の空 `<dt>` スキップ含む）、`NEWS_MEETING_KEYWORDS` 拡充、外局ドメイン逆引き（`ANRE`/`SMEA`/`JPO` 等）・パス判定（`ISA`/`JSA`/`ATLA`/`JTA`）・親子省庁クロスフォールバック検索を実装。<br>2. **36省庁・外局の設定更新 & 2系統JSON同期**: `admin/pmhub.db` `admin_configs.ministries` を更新（停止RSS除去、`CAS`/`CAA`/`FDMA`/`ISA`/`JSA`/`MOJ`/`METI`/`MOD`/`NPA`/`RA`/`MOFA`/`DIGITAL`/`CFA`/`MEXT`/`MIC`/`PPC`/`NRA`/`FSC`/`MOE`/`ACA`/`JFTC`/`JPO`/`JTA`/`JMA`/`NPSC`/`JCG` 等の実稼働フィード・一覧URL反映）し、`export_data.py` で公開JSON・管理JSONへ同時出力。<br>3. **単体回帰テスト7種追加（`testing/test_crawler_incremental.py`）**: METI/JSA/FDMA型DOM、MIC掲載日優先、複数年見出し・URL年解決、年末年始ロールオーバー、略式和暦・`jma_press_js`、外局・親子クロス名寄せ、`deep_portal` スコアリングのオフライン回帰テストを追加。 | **36省庁更新・2024/2025誤日付0件、統合10/10ケース＋単体14/14種完全合格** |
 
 ---
 
@@ -5713,3 +5714,33 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
 #### 4. 次回クロール時の挙動・影響とネクストアクション
 - **次回クロールへの影響**: ライセンス文書・`package.json`・`README.md`・`docs/index.html`・テストガードの変更のみであり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷への影響はない。
 - **次回アクション**: `feature/drop169-repository-license` の `main` マージ・`origin/main` push 後に `gh api repos/sibw-dev/PMHub --jq '.license.spdx_id'` で `MIT` 自動認識を確認する。以降は **Drop 170** として `Track [Compliance]` の残課題（C-03/C-04、C-05/C-06、C-10 等）または `Track [Stale-Zero-Audit]` へ進む。
+
+### Drop 170: 全省庁クロールルール（新着会議体検知・新着開催回検知）のブラウザ実地監査と包括改善 (2026-12-26 完了)
+
+#### 1. 背景と目的
+- 各省庁サイト（主要省庁・外局・未設定委員会）の現行 `newsPortals` および `councilsUrls` が、2026年12月時点の新着会議体・新着開催回を漏れなく捕捉できているかを実ブラウザおよび実通信で検証し、確認された共通抽出・名寄せバグおよび設定不備を一括是正する。
+
+#### 2. 主要な施策・修正内容
+1. **`admin/crawler_modules/news_portal.py` の共通不具合修正**:
+   - `resolve_news_portal_urls`: `jma_press_js` 即時返却を追加し、`deep_portal` の年次・和暦スコア（`index_2026.html`, `recent2026.html`, `news_2026_`, `kako08.html`）および `index_\d{4}` の親ポータル＋最新年併用返却を実装。
+   - `extract_news_date_with_year`: 改行・全角空白正規化、略式和暦（`R08.12.23`, `H30.5.1`）パース、月日のみ表記に対する年解決優先順位（見出し年 → URL内 `YYYYMM`/`YYMMDD` スラグ → `ref_date` 年末年始ロールオーバー補正 → `base_year`）を導入。
+   - `extract_news_items_from_html`: `NEWS_MEETING_KEYWORDS` を拡充（`推進会議`, `検討会議`, `検証会議`, `連絡会議`, `調整会議`, `対策会議`, `戦略会議`, `関係府省庁会議`, `関係閣僚会議`, `専門家会合`, `審査会合`, `円卓会議`, `調査会`）。`jma_press_js` パーサーを追加。`<a>` 自身の `<time>`、`<dd>` 兄弟 `<dt>`/`dd.date`、リンクテキストを除いた周辺テキスト、および空 `<dt>` を飛ばす先行要素走査（`limit=20`）により掲載日優先抽出を実装。
+   - `match_council_from_news_item`: `DOMAIN_TO_MINISTRY` の誤マッピング修正（`enecho`→`ANRE`、`chusho`→`SMEA`、`jpo`→`JPO`）および未登録ドメイン補完、`PATH_PREFIX_TO_MINISTRY`（`ISA`, `JSA`, `ATLA`, `JTA`）と `RELATED_MINISTRIES` による共有ドメイン・クロスフォールバック検索を実装。
+2. **マスターDB `admin_configs.ministries`（36省庁・外局）更新 & 2系統JSON同期**:
+   - 稼働停止・無記事・日付欠落のフィードを置換・整理（例: `CAS` `/`・`topics.html`、`CAA` `/notice/conference/`・`/notice/archive/`、`FDMA` `/`・`index.xml` および `singi_kento/`・`kento/2026/`、`ISA` `newslist/index.html`、`JSA` `sports/b_menu/news/index.htm`、`MOJ` `/`、`METI` `shingikai/index.html` (`deep_portal`)、`ANRE` `notice/news_release/` (`deep_portal`)、`SMEA` 停止RSS除去、`MOD` 公式RSS 2.0、`NPA` `newlyarrived/`・`rss20.xml`、`RA` `topics/whats-new/`・`main-cat7/`、`MOFA` `press/release/index.html`、`DIGITAL` `?category=146`・`rss/news.xml`、`CFA` `?category=6`・`councils/meetings`、`MEXT` `b_menu/shingi/news/index.htm`、`MIC` `whatsnew/index.html`・`news.rdf`・`kenkyu.html`、`PPC` `/information/`・`kentohkai/`、`NRA` `da.nra.go.jp`、`CAO` `zei-cho`・`keizai-shimon`・`cstp`・`bousai.go.jp`、`FSA` `fsaNewsListAll_rss2.xml`・`katsudou/index.html`、`FSC` `iinkai_annai/`・`jisseki.html`、`MAFF`/`RINYA`/`JFA` RSS追加、`MLIT` `shingikaiList.html`・`pressrelease.rdf`、`MOE` `o_info.html`、`ACA` `whats_new.html`・`kondankaito/`・`bunka_keizai/`、`JFTC`/`JPO`/`JTA`/`JMA`/`JCRC`/`NPSC`/`JCG` の実測済み公式URL登録）。
+   - `python admin/db/export_data.py` を実行し、`docs/data.json` / `docs/data_archive_*.json` / `admin/admin_data.json` を完全同期。
+3. **単体回帰テスト7種追加（`testing/test_crawler_incremental.py`）**:
+   - `test_meti_dl_dt_and_jsa_dd_date_and_fdma_multiline_dt`、`test_publication_date_priority_over_title_holding_date`、`test_multi_year_stacked_headings_and_url_year_inference`、`test_year_rollover_dec_to_jan`、`test_abbreviated_wareki_and_jma_press_js_parser`、`test_match_council_agency_domain_path_and_related_fallback`、`test_resolve_news_portal_urls_annual_index_scoring` を追加。
+
+#### 3. 達成された指標・成果
+- **実サイト再検証結果（2026年12月対象・`since_date='2026/12/01'`）**:
+  - 旧0件または旧日付停止だった主要省庁で Dec 2026 抽出・名寄せを復旧（`CAS`: 22件/一致14、`CAA`: 5件/一致2、`FDMA`: 6件/一致2、`ISA`: 5件/一致1、`JSA`: 4件/一致2、`MOJ`: 18件/一致2、`METI`: 69件/一致59、`SMEA`: 15件/一致6、`MOD`: 19件/一致4、`NPA`: 7件/一致3、`MOFA`: 23件、`DIGITAL`: 22件/一致18、`CFA`: 12件/一致7、`MEXT`: 86件/一致23、`MIC`: 57件/一致30（`2026/12/25` 掲載日優先を確認）、`PPC`: 9件、`NRA`: 11件/一致3、`FSC`: 10件/一致7、`MOE`: 46件/一致17、`ACA`: 21件/一致12、`JFTC`: 9件、`JPO`: 32件/一致14、`JTA`: 8件、`JMA`: 2件/一致1、`NPSC`: 16件、`JCG`: 4件）。
+  - 全36省庁で 2024/2025 年記事の 2026 年誤付与（`bad25`）**0件**。
+- **統合テストスイート**: `python testing/run_test_suite.py --all-layers` 完全合格（統合10/10ケース・単体14/14種・失敗0・69.35s）。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**:
+  1. **手動登録データの保護挙動**: 既存の `manualLock: true`（`manual_lock = 1`）レコードは変更されておらず、次回クロール時の上書き・削除・重複再配分から保護される。
+  2. **新着検知・自動更新の挙動**: 36省庁・外局の稼働中フィード（HTML / RSS / `jma_press_js`）と `deep_portal` 年次自動追従（2027年・令和9年対応）により、新着会議体・新着開催回の検知網羅性が向上し、外局会議体の名寄せ精度および年末年始ロールオーバー安全性が改善される。なお、`JCRC` の `information/index.html` はクライアントJS（`/js/load-news.js`）描画のため静的取得時は0件となるが、本委員会の開催実績は静的テーブルの `activity/holding.html` から継続取得される。`ANRE`（`enecho.meti.go.jp`）と `METI` の一部ページは連続アクセス時に AWS WAF 202 が発生し得るが、既存のホスト別インターバルと即時サーキットブレーカーにより過負荷アクセスを防止する。
+  3. **クローラー負荷への影響**: 同一ホスト直列化とレートリミット（最低0.35秒以上、METI 8秒、ANRE/SMEA 6秒）を維持。
+- **次回アクション**: `feature/drop170-ministry-crawl-rules-audit` の `main` マージ可否を確認後、**Drop 171** 以降で `Track [Compliance]` 残課題または `Track [Stale-Zero-Audit]` に進む。

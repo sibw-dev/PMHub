@@ -6,6 +6,7 @@ news_portal.py:
 
 import os
 import re
+import unicodedata
 import urllib.parse
 from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
@@ -26,12 +27,191 @@ from .parent_parser import (
     extract_clean_dates_from_html,
 )
 
+NEWS_MEETING_KEYWORDS = (
+    "審議会", "検討会", "部会", "委員会", "懇談会", "ワーキング", "タスクフォース",
+    "分科会", "研究会", "有識者会議",
+    "推進会議", "検討会議", "検証会議", "連絡会議", "調整会議", "対策会議",
+    "戦略会議", "関係府省庁会議", "関係閣僚会議", "専門家会合", "審査会合",
+    "円卓会議", "調査会",
+)
+
+NEWS_NAV_EXCLUDES = (
+    "トップページ", "目次", "プライバシーポリシー", "アクセシビリティ",
+    "リンク集", "免責事項", "採用", "公募", "人事異動",
+    "の委員について", "委員の任命", "委員の選任", "委員について",
+)
+
+RELATED_MINISTRIES = {
+    "METI": ("ANRE", "SMEA", "JPO"),
+    "ANRE": ("METI",),
+    "SMEA": ("METI",),
+    "JPO": ("METI",),
+    "MEXT": ("ACA", "JSA"),
+    "ACA": ("MEXT",),
+    "JSA": ("MEXT",),
+    "MAFF": ("RINYA", "JFA"),
+    "RINYA": ("MAFF",),
+    "JFA": ("MAFF",),
+    "MOJ": ("ISA",),
+    "ISA": ("MOJ",),
+    "MOD": ("ATLA",),
+    "ATLA": ("MOD",),
+    "MLIT": ("JTA", "JMA", "JCG"),
+    "JTA": ("MLIT",),
+    "JMA": ("MLIT",),
+    "JCG": ("MLIT",),
+    "CAO": ("FSC", "CAA", "FSA", "PPC", "CFA", "JCRC"),
+    "FSC": ("CAO",),
+    "CAA": ("CAO",),
+    "FSA": ("CAO",),
+    "PPC": ("CAO",),
+    "CFA": ("CAO",),
+    "JCRC": ("CAO",),
+    "MIC": ("FDMA",),
+    "FDMA": ("MIC",),
+    "NPA": ("NPSC",),
+    "NPSC": ("NPA",),
+    "MOF": ("NTA",),
+    "NTA": ("MOF",),
+}
+
+DOMAIN_TO_MINISTRY = {
+    "www.fsc.go.jp": "FSC", "fsc.go.jp": "FSC",
+    "www.caa.go.jp": "CAA", "caa.go.jp": "CAA",
+    "www.ppc.go.jp": "PPC", "ppc.go.jp": "PPC",
+    "www.digital.go.jp": "DIGITAL", "digital.go.jp": "DIGITAL",
+    "www.cfa.go.jp": "CFA", "cfa.go.jp": "CFA",
+    "www.fsa.go.jp": "FSA", "fsa.go.jp": "FSA",
+    "www.soumu.go.jp": "MIC", "soumu.go.jp": "MIC",
+    "www.fdma.go.jp": "FDMA", "fdma.go.jp": "FDMA",
+    "www.rinya.maff.go.jp": "RINYA", "rinya.maff.go.jp": "RINYA",
+    "www.jfa.maff.go.jp": "JFA", "jfa.maff.go.jp": "JFA",
+    "www.enecho.meti.go.jp": "ANRE", "enecho.meti.go.jp": "ANRE",
+    "www.jpo.go.jp": "JPO", "jpo.go.jp": "JPO",
+    "www.chusho.meti.go.jp": "SMEA", "chusho.meti.go.jp": "SMEA",
+    "www.mlit.go.jp": "MLIT", "mlit.go.jp": "MLIT",
+    "www.env.go.jp": "MOE", "env.go.jp": "MOE",
+    "www.nra.go.jp": "NRA", "nra.go.jp": "NRA",
+    "www.da.nra.go.jp": "NRA", "da.nra.go.jp": "NRA",
+    "www.mod.go.jp": "MOD", "mod.go.jp": "MOD",
+    "www.cas.go.jp": "CAS", "cas.go.jp": "CAS",
+    "www.cao.go.jp": "CAO", "cao.go.jp": "CAO",
+    "www5.cao.go.jp": "CAO", "www8.cao.go.jp": "CAO",
+    "www.bousai.go.jp": "CAO", "bousai.go.jp": "CAO",
+    "www.moj.go.jp": "MOJ", "moj.go.jp": "MOJ",
+    "www.mof.go.jp": "MOF", "mof.go.jp": "MOF",
+    "www.nta.go.jp": "NTA", "nta.go.jp": "NTA",
+    "www.mext.go.jp": "MEXT", "mext.go.jp": "MEXT",
+    "www.bunka.go.jp": "ACA", "bunka.go.jp": "ACA",
+    "www.mhlw.go.jp": "MHLW", "mhlw.go.jp": "MHLW",
+    "www.maff.go.jp": "MAFF", "maff.go.jp": "MAFF",
+    "www.npa.go.jp": "NPA", "npa.go.jp": "NPA",
+    "www.npsc.go.jp": "NPSC", "npsc.go.jp": "NPSC",
+    "www.reconstruction.go.jp": "RA", "reconstruction.go.jp": "RA",
+    "www.mofa.go.jp": "MOFA", "mofa.go.jp": "MOFA",
+    "www.jftc.go.jp": "JFTC", "jftc.go.jp": "JFTC",
+    "www.jma.go.jp": "JMA", "jma.go.jp": "JMA",
+    "www.jcrc.go.jp": "JCRC", "jcrc.go.jp": "JCRC",
+    "www.kaiho.mlit.go.jp": "JCG", "kaiho.mlit.go.jp": "JCG",
+}
+
+PATH_PREFIX_TO_MINISTRY = (
+    ("moj.go.jp", "/isa/", "ISA"),
+    ("mext.go.jp", "/sports/", "JSA"),
+    ("mod.go.jp", "/atla/", "ATLA"),
+    ("mlit.go.jp", "/kankocho/", "JTA"),
+)
+
+
+def _extract_heading_year(text):
+    """見出しテキストから西暦年（令和X年 / 20XX年）を抽出して整数で返す。"""
+    if not text:
+        return None
+    norm = unicodedata.normalize("NFKC", str(text))
+    m_w = re.search(r'令和\s*(\d+|元)\s*年', norm)
+    if m_w:
+        ry = 1 if m_w.group(1) == "元" else int(m_w.group(1))
+        year = 2018 + ry
+        if 2019 <= year <= 2050:
+            return year
+    m_y = re.search(r'(?<!\d)(20\d{2})\s*年', norm)
+    if m_y:
+        year = int(m_y.group(1))
+        if 2000 <= year <= 2050:
+            return year
+    return None
+
+
+def _parse_ref_date(ref_date):
+    """ref_date（YYYY/MM/DD 文字列または datetime）を (year, month) タプルへ変換する。"""
+    if not ref_date:
+        return None
+    if isinstance(ref_date, datetime):
+        return (ref_date.year, ref_date.month)
+    m = re.match(r'^(\d{4})[-/](\d{1,2})', str(ref_date).strip())
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        if 1990 <= y <= 2100 and 1 <= mo <= 12:
+            return (y, mo)
+    return None
+
+
+def _infer_year_from_url_for_month(item_url, month):
+    """URL内の YYYYMM または YYMMDD スラグが指定月と一致する場合に西暦年を返す。"""
+    if not item_url:
+        return None
+    path_only = urllib.parse.urlparse(item_url).path
+    # 1. /YYYY/MM or /YYYY-MM or /YYYYMM
+    for m_y in re.finditer(r'/(20\d{2})[-/]?(0[1-9]|1[0-2])(?:\D|$)', path_only):
+        y, mo = int(m_y.group(1)), int(m_y.group(2))
+        if mo == month and 2000 <= y <= 2050:
+            return y
+    # 2. YYMMDD (例: 251216.html, 241218.html)
+    for m_yy in re.finditer(r'(?<!\d)(2\d)(0[1-9]|1[0-2])([0-3]\d)(?!\d)', path_only):
+        yy, mo, dd = int(m_yy.group(1)), int(m_yy.group(2)), int(m_yy.group(3))
+        year = 2000 + yy
+        if mo == month and 1 <= dd <= 31 and 2018 <= year <= 2035:
+            return year
+    return None
+
+
+def _find_preceding_heading_year(a_tag):
+    """a タグの直近先行 h2/h3/h4 見出しから年（西暦）を取得する。"""
+    for prev_h in a_tag.find_all_previous(["h2", "h3", "h4"], limit=15):
+        yr = _extract_heading_year(prev_h.get_text(" ", strip=True))
+        if yr:
+            return yr
+    return None
+
+
+def _text_without_tag(container, target_tag):
+    """container 内の target_tag 配下のテキストを除いた周辺テキストを返す。"""
+    if container is target_tag:
+        return ""
+    target_desc = set(id(el) for el in target_tag.descendants)
+    target_desc.add(id(target_tag))
+    parts = []
+    for s in container.strings:
+        p = s.parent
+        skip = False
+        while p is not None and p is not container:
+            if id(p) in target_desc:
+                skip = True
+                break
+            p = p.parent
+        if not skip:
+            txt = str(s).strip()
+            if txt:
+                parts.append(txt)
+    return " ".join(parts)
+
+
 def resolve_news_portal_urls(portal_def):
-    """ポータルURLから最新年・月のサブページURLを自動解決（Drop 68）"""
+    """ポータルURLから最新年・月のサブページURLを自動解決（Drop 68 / Drop 170）"""
     url = portal_def["url"]
     ptype = portal_def.get("type", "news_feed")
 
-    if ptype in ("news_feed", "mhlw_indexshingi", "rss"):
+    if ptype in ("news_feed", "mhlw_indexshingi", "rss", "jma_press_js"):
         return [url]
 
     html = _resolve_crawler_attr('fetch_url', fetch_url)(url, timeout=10)
@@ -94,10 +274,19 @@ def resolve_news_portal_urls(portal_def):
                 m_ym = re.search(r'(?<!\d)(20\d{2})(0[1-9]|1[0-2])(?!\d)', furl)
                 if m_ym:
                     return int(m_ym.group(1)) * 100 + int(m_ym.group(2))
-                # 3. 年次一覧インデックス (末尾が /2026 や /2026/ や /2026/index.html)
-                m_year_idx = re.search(r'/(20\d{2})(?:/(?:index\.html?)?)?$', furl.split('?')[0].split('#')[0])
+                # 3. 年次一覧インデックス (例: /2026/, index_2026.html, recent2026.html, news_2026_00002.html)
+                m_year_idx = re.search(
+                    r'(?:/(20\d{2})(?:/(?:index\.html?)?)?$|index_(20\d{2})\.html?|recent(20\d{2})\.html?|news_(20\d{2})_)',
+                    furl.split('?')[0].split('#')[0],
+                    re.I
+                )
                 if m_year_idx:
-                    return int(m_year_idx.group(1)) * 100 + 99
+                    yr_s = next(g for g in m_year_idx.groups() if g)
+                    return int(yr_s) * 100 + 99
+                # 3b. 和暦年次ファイル (例: kako08.html -> 令和8年)
+                m_kako = re.search(r'\bkako(\d{2})\.html?', furl, re.I)
+                if m_kako:
+                    return (2018 + int(m_kako.group(1))) * 100 + 99
                 # 4. 年配下の個別記事 (例: /press/2026/261028_houdou)
                 m_year_sub = re.search(r'/(20\d{2})/(\d{2})(0[1-9]|1[0-2])(\d{2})', furl)
                 if m_year_sub:
@@ -131,57 +320,127 @@ def resolve_news_portal_urls(portal_def):
             if sub_pattern and r"\d{6}" in sub_pattern and top_score < curr_ym:
                 return [url] + [u for u in unique[:1] if u != url]
 
-            # PPC 等 (\d{4} 年次パターン): ポータル自身にも速報があるため親ポータル＋最新年を返す
-            if sub_pattern and r"\d{4}" in sub_pattern and top_url != url:
+            # PPC 等 (\d{4} 年次パターン) および METI 等 (index_\d{4} パターン): 親ポータル自身＋最新年を返す
+            if sub_pattern and (r"\d{4}" in sub_pattern or r"index_\d{4}" in sub_pattern) and top_url != url:
                 return [url] + [u for u in unique[:1] if u != url]
 
             return unique[:2]
 
     return [url]
 
-def extract_news_date_with_year(text, base_year="2026"):
-    """ニューステキストから掲載日・開催日を抽出し YYYY/MM/DD へ正規化（Drop 134）。
-    完全な年月日（2026年11月5日、令和8年11月5日等）を優先し、
-    月日のみ（11月5日、11/5等）の場合は base_year を補完して YYYY/MM/DD を返す。
+def extract_news_date_with_year(text, base_year="2026", ref_date=None, item_url="", heading_year=None):
+    """ニューステキストから掲載日・開催日を抽出し YYYY/MM/DD へ正規化（Drop 134 / Drop 170）。
+    優先順位:
+      1. 完全年月日（2026年11月5日、令和8年11月5日等。改行・全角空白を正規化）
+      2. 略式和暦（R08.12.23, H30.5.1 等）
+      3. 月日のみ（11月5日、11/5 等）: heading_year -> URL内年スラグ -> ref_date ロールオーバー -> base_year
     """
     if not text:
         return ""
+    flat_text = unicodedata.normalize("NFKC", re.sub(r'[\r\n\t]+', ' ', str(text)))
+
     # 1. 完全年月日パース
-    p_dates = extract_clean_dates_from_html(text)
+    p_dates = extract_clean_dates_from_html(flat_text)
     if p_dates and p_dates[0] != "2099/01/01":
         dt = parse_japanese_date(p_dates[0])
         if dt:
             return dt.strftime("%Y/%m/%d")
 
-    # 2. 月日のみのパース (例: "11月5日", "11/5", "11-5")
-    m = re.search(r'(?<!\d)(\d{1,2})月(\d{1,2})日', text)
+    # 2. 略式和暦 (例: R08.12.23, R8/12/23, H30.5.1)
+    m_abbr = re.search(r'(?<![A-Za-z0-9])([RH])\s*(\d{1,2})[./-](\d{1,2})[./-](\d{1,2})(?![A-Za-z0-9])', flat_text)
+    if m_abbr:
+        era_ch, ey, mo, dd = m_abbr.group(1), int(m_abbr.group(2)), int(m_abbr.group(3)), int(m_abbr.group(4))
+        yr = (2018 + ey) if era_ch == "R" else (1988 + ey)
+        if 1 <= mo <= 12 and 1 <= dd <= 31:
+            return f"{yr:04d}/{mo:02d}/{dd:02d}"
+
+    # 3. 月日のみのパース (例: "11月5日", "11/5", "11-5")
+    m = re.search(r'(?<!\d)(\d{1,2})月(\d{1,2})日', flat_text)
     if not m:
-        m = re.search(r'(?<![\d\w\/\-])(\d{1,2})[/-](\d{1,2})(?![\d\w\/\-])', text)
+        m = re.search(r'(?<![\d\w\/\-])(\d{1,2})[/-](\d{1,2})(?![\d\w\/\-])', flat_text)
     if m:
         month = int(m.group(1))
         day = int(m.group(2))
         if 1 <= month <= 12 and 1 <= day <= 31:
-            try:
-                by = int(base_year)
-            except Exception:
-                by = datetime.now().year
-            return f"{by:04d}/{month:02d}/{day:02d}"
+            resolved_year = None
+            if heading_year is not None:
+                try:
+                    hy = int(heading_year)
+                    if 2000 <= hy <= 2050:
+                        resolved_year = hy
+                except Exception:
+                    pass
+            if resolved_year is None and item_url:
+                resolved_year = _infer_year_from_url_for_month(item_url, month)
+            if resolved_year is None:
+                ref_ym = _parse_ref_date(ref_date)
+                if ref_ym is not None:
+                    ref_y, ref_m = ref_ym
+                    if ref_m == 12 and month <= 2:
+                        resolved_year = ref_y + 1
+                    elif ref_m <= 2 and month == 12:
+                        resolved_year = ref_y - 1
+                    else:
+                        resolved_year = ref_y
+            if resolved_year is None:
+                try:
+                    resolved_year = int(base_year)
+                except Exception:
+                    resolved_year = datetime.now().year
+            return f"{resolved_year:04d}/{month:02d}/{day:02d}"
 
     return ""
 
+
 def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_date=None):
-    """HTMLまたはRSS/RDFフィードから会議関連のニュース記事を抽出（Drop 68 / Drop 133 / Drop 134）"""
+    """HTMLまたはRSS/RDFフィード・JMA静的JSから会議関連のニュース記事を抽出（Drop 68 / 133 / 134 / 170）"""
+    now_dt = _resolve_crawler_attr('datetime', datetime).now()
+    ref_date_val = since_date if (since_date and re.match(r'^\d{4}[-/]\d{1,2}', str(since_date).strip())) else now_dt
+
+    if ptype == "jma_press_js":
+        jma_items = []
+        seen_jma_urls = set()
+        pat = re.compile(
+            r"array\[num\+\+\]\s*=\s*\[\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'(\d+)'\s*,\s*'(\d+)'\s*,\s*'(\d+)'\s*,\s*'((?:\\'|[^'])*)'\s*\]"
+        )
+        for m in pat.finditer(html or ""):
+            rel_url, ry_s, mo_s, dd_s, raw_title = m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
+            title = normalize_text(raw_title.replace(r"\'", "'"))
+            if not title or not rel_url:
+                continue
+            if not (any(kw in title for kw in NEWS_MEETING_KEYWORDS) or any(re.search(p, title) for p in [r'第\s*\d+\s*回', r'開催', r'配付資料', r'議事録', r'議事次第'])):
+                continue
+            if any(nav in title for nav in NEWS_NAV_EXCLUDES):
+                continue
+            ry, mo, dd = int(ry_s), int(mo_s), int(dd_s)
+            if not (1 <= mo <= 12 and 1 <= dd <= 31):
+                continue
+            year = 2018 + ry
+            item_date = f"{year:04d}/{mo:02d}/{dd:02d}"
+            if since_date and item_date < since_date:
+                continue
+            full_url = urllib.parse.urljoin(page_url, rel_url.strip())
+            if full_url in seen_jma_urls:
+                continue
+            seen_jma_urls.add(full_url)
+            jma_items.append({
+                "title": title,
+                "url": full_url,
+                "date": item_date,
+                "is_shingi_index": False,
+                "ministry": ministry_code,
+            })
+        return jma_items
+
     if ptype == "rss":
         import xml.etree.ElementTree as ET
         import email.utils as _email_utils
 
-        rss_keywords = ["審議会", "検討会", "部会", "委員会", "懇談会", "ワーキング", "タスクフォース", "分科会", "研究会", "有識者会議"]
-        rss_nav_excludes = ["トップページ", "目次", "プライバシーポリシー", "アクセシビリティ", "リンク集", "免責事項", "採用", "公募", "人事異動", "の委員について", "委員の任命", "委員の選任", "委員について"]
-        rss_base_year = since_date[:4] if (since_date and len(since_date) >= 4 and since_date[:4].isdigit()) else str(datetime.now().year)
+        rss_base_year = since_date[:4] if (since_date and len(since_date) >= 4 and since_date[:4].isdigit()) else str(now_dt.year)
         rss_items = []
         seen_rss_urls = set()
 
-        def _parse_rss_date(raw_dt_str):
+        def _parse_rss_date(raw_dt_str, item_url=""):
             s = str(raw_dt_str or "").strip()
             if not s:
                 return ""
@@ -194,7 +453,7 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
                     return dt_obj.strftime("%Y/%m/%d")
             except Exception:
                 pass
-            return extract_news_date_with_year(s, rss_base_year)
+            return extract_news_date_with_year(s, rss_base_year, ref_date=ref_date_val, item_url=item_url)
 
         entries = []
         try:
@@ -231,14 +490,16 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
             text = normalize_text(raw_title)
             if not text or not raw_link:
                 continue
-            if not (any(kw in text for kw in rss_keywords) or any(re.search(p, text) for p in [r'第\s*\d+\s*回', r'開催', r'配付資料', r'議事録', r'議事次第'])):
+            if not (any(kw in text for kw in NEWS_MEETING_KEYWORDS) or any(re.search(p, text) for p in [r'第\s*\d+\s*回', r'開催', r'配付資料', r'議事録', r'議事次第'])):
                 continue
-            if any(nav in text for nav in rss_nav_excludes):
+            if any(nav in text for nav in NEWS_NAV_EXCLUDES):
                 continue
             full_url = urllib.parse.urljoin(page_url, raw_link)
             if full_url in seen_rss_urls:
                 continue
-            item_date = _parse_rss_date(raw_date) or extract_news_date_with_year(text, rss_base_year)
+            item_date = _parse_rss_date(raw_date, item_url=full_url) or extract_news_date_with_year(
+                text, rss_base_year, ref_date=ref_date_val, item_url=full_url
+            )
             if since_date and (not item_date or item_date < since_date):
                 continue
             seen_rss_urls.add(full_url)
@@ -255,7 +516,6 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
     items = []
 
     # 基準年の解決（since_date 優先、なければ URL 中の年、なければ現在年）
-    base_year = "2026"
     if since_date and len(since_date) >= 4 and since_date[:4].isdigit():
         base_year = since_date[:4]
     else:
@@ -263,7 +523,7 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
         if url_year_m:
             base_year = url_year_m.group(1)
         else:
-            base_year = str(datetime.now().year)
+            base_year = str(now_dt.year)
 
     # 1. 厚労省 indexshingi.html の NEW マーカー検知
     if ptype == "mhlw_indexshingi":
@@ -283,7 +543,11 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
                 dt = parse_japanese_date(raw_dt)
                 date_str = dt.strftime("%Y/%m/%d") if dt else raw_dt
             if not date_str:
-                date_str = extract_news_date_with_year(parent.get_text(' ', strip=True), base_year)
+                h_year = _find_preceding_heading_year(a)
+                date_str = extract_news_date_with_year(
+                    parent.get_text(' ', strip=True), base_year,
+                    ref_date=ref_date_val, item_url=link_url, heading_year=h_year
+                )
             if since_date:
                 if not date_str or date_str < since_date:
                     continue
@@ -297,7 +561,6 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
         return items
 
     # 2. 一般ニュース・新着フィード
-    keywords = ["審議会", "検討会", "部会", "委員会", "懇談会", "ワーキング", "タスクフォース", "分科会", "研究会", "有識者会議"]
     for a in soup.find_all("a", href=True):
         if a.find_parent(["header", "footer", "nav"]):
             continue
@@ -310,47 +573,115 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
 
         full_url = urllib.parse.urljoin(page_url, href)
 
-        if any(kw in text for kw in keywords) or any(re.search(p, text) for p in [r'第\s*\d+\s*回', r'開催', r'配付資料', r'議事録', r'議事次第']):
-            if any(nav in text for nav in ["トップページ", "目次", "プライバシーポリシー", "アクセシビリティ", "リンク集", "免責事項", "採用", "公募", "人事異動", "の委員について", "委員の任命", "委員の選任", "委員について"]):
+        if any(kw in text for kw in NEWS_MEETING_KEYWORDS) or any(re.search(p, text) for p in [r'第\s*\d+\s*回', r'開催', r'配付資料', r'議事録', r'議事次第']):
+            if any(nav in text for nav in NEWS_NAV_EXCLUDES):
                 continue
 
-            # Drop 133 / Drop 134 / Drop 146: 親コンテナチェーン・先行見出し・日付要素からの掲載日・開催日パース
             item_date = ""
-            for parent in a.find_parents(['p', 'li', 'tr', 'dd', 'dl', 'div', 'article'], limit=4):
-                if parent.name in ('div', 'dl', 'article') and len(parent.find_all('a', href=True)) > 3:
-                    break
-                time_tag = parent.find('time')
-                if time_tag and time_tag.get('datetime'):
-                    raw_dt = time_tag['datetime'][:10].replace('-', '/')
-                    dt = parse_japanese_date(raw_dt)
-                    item_date = dt.strftime("%Y/%m/%d") if dt else raw_dt
-                    if item_date:
-                        break
-                item_date = extract_news_date_with_year(parent.get_text(' ', strip=True), base_year)
-                if item_date:
-                    break
+            heading_year_cached = False
+            heading_year = None
 
-            # 先行見出し・日付要素フォールバック（MHLW h2/h3/dt, MOE summary, MAFF/RINYA/JFA p.list_item_date 等）
+            def _get_heading_year():
+                nonlocal heading_year_cached, heading_year
+                if not heading_year_cached:
+                    heading_year = _find_preceding_heading_year(a)
+                    heading_year_cached = True
+                return heading_year
+
+            def _parse_date_candidate(cand_text):
+                if not cand_text:
+                    return ""
+                # 完全年月日 / 略式和暦を先に検査し、年欠落（月日のみ）のときだけ見出し年を取得
+                flat_c = unicodedata.normalize("NFKC", re.sub(r'[\r\n\t]+', ' ', str(cand_text)))
+                full_d = extract_news_date_with_year(flat_c, base_year, ref_date=None, item_url="", heading_year=None)
+                if not full_d:
+                    return ""
+                has_explicit_year = bool(
+                    re.search(r'(?:(?:令和|平成)(?:\d+|元)年|\d{4}年|\d{4}[/-]\d{1,2}[/-]\d{1,2}|(?<![A-Za-z0-9])[RH]\s*\d{1,2}[./-]\d{1,2}[./-]\d{1,2})', flat_c)
+                )
+                if has_explicit_year:
+                    return full_d
+                return extract_news_date_with_year(
+                    flat_c, base_year,
+                    ref_date=ref_date_val, item_url=full_url, heading_year=_get_heading_year()
+                )
+
+            # Step A-0: a タグ自身の中の <time datetime="..."> を最優先（DIGITAL/CFA/RA カード型）
+            self_time = a.find('time', attrs={'datetime': True})
+            if self_time and self_time.get('datetime'):
+                raw_dt = self_time['datetime'][:10].replace('-', '/')
+                dt = parse_japanese_date(raw_dt)
+                item_date = dt.strftime("%Y/%m/%d") if dt else raw_dt
+
+            # Step A-1: a が <dd> 内にある場合、同一 <dl> の直前兄弟 <dt> / dd.date を最優先検査（METI/CAS/FDMA/JSA 対応）
             if not item_date:
+                dd_parent = a.find_parent('dd')
+                if dd_parent is not None:
+                    for sib in dd_parent.find_previous_siblings(['dt', 'dd'], limit=6):
+                        sib_classes = [c.lower() for c in (sib.get('class') or [])]
+                        if sib.name == 'dd' and not any('date' in c for c in sib_classes):
+                            continue
+                        sib_time = sib.find('time', attrs={'datetime': True})
+                        if sib_time and sib_time.get('datetime'):
+                            raw_dt = sib_time['datetime'][:10].replace('-', '/')
+                            dt = parse_japanese_date(raw_dt)
+                            item_date = dt.strftime("%Y/%m/%d") if dt else raw_dt
+                            if item_date:
+                                break
+                        cand_d = _parse_date_candidate(sib.get_text(' ', strip=True))
+                        if cand_d:
+                            item_date = cand_d
+                            break
+                        if sib.name == 'dt':
+                            break
+
+            # Step A-2: 親コンテナチェーン検査（リンク自身テキストを除外した掲載日を優先）
+            if not item_date:
+                for parent in a.find_parents(['p', 'li', 'tr', 'dd', 'dl', 'div', 'article'], limit=4):
+                    if parent.name in ('div', 'dl', 'article') and len(parent.find_all('a', href=True)) > 3:
+                        break
+                    time_tag = parent.find('time', attrs={'datetime': True})
+                    if time_tag and time_tag.get('datetime'):
+                        raw_dt = time_tag['datetime'][:10].replace('-', '/')
+                        dt = parse_japanese_date(raw_dt)
+                        item_date = dt.strftime("%Y/%m/%d") if dt else raw_dt
+                        if item_date:
+                            break
+                    surrounding_txt = _text_without_tag(parent, a)
+                    if surrounding_txt:
+                        item_date = _parse_date_candidate(surrounding_txt)
+                        if item_date:
+                            break
+
+            # Step B: 先行見出し・日付要素フォールバック（MHLW h2/h3/dt, MOE summary, MAFF/RINYA/JFA p.list_item_date, JSA dd.article-date, MIC h2.recent_list 等）
+            if not item_date:
+                a_li = a.find_parent('li')
                 for prev_el in a.find_all_previous(
                     lambda tag: (
-                        tag.name in ('h2', 'h3', 'h4', 'dt', 'summary')
-                        or (tag.name in ('p', 'div', 'span') and any('date' in c.lower() for c in (tag.get('class') or [])))
+                        tag.name in ('h2', 'h3', 'h4', 'summary', 'time')
+                        or (tag.name == 'dt' and bool(tag.get_text(strip=True)))
+                        or (tag.name in ('p', 'div', 'span', 'dd') and any('date' in c.lower() for c in (tag.get('class') or [])))
                     ),
-                    limit=10
+                    limit=20
                 ):
-                    if prev_el.find_parent('li') is not None:
+                    prev_li = prev_el.find_parent('li')
+                    if prev_li is not None and prev_li != a_li:
                         continue
-                    cand_date = extract_news_date_with_year(prev_el.get_text(' ', strip=True), base_year)
+                    if prev_el.name == 'time' and prev_el.get('datetime'):
+                        raw_dt = prev_el['datetime'][:10].replace('-', '/')
+                        dt = parse_japanese_date(raw_dt)
+                        cand_date = dt.strftime("%Y/%m/%d") if dt else raw_dt
+                    else:
+                        cand_date = _parse_date_candidate(prev_el.get_text(' ', strip=True))
                     if cand_date:
                         item_date = cand_date
                         break
                     if prev_el.name in ('h2', 'h3'):
                         break
 
-            # リンクテキスト自身からの日付抽出フォールバック
+            # Step C: リンクテキスト自身からの日付抽出フォールバック（JFTC/NRA 等）
             if not item_date:
-                item_date = extract_news_date_with_year(text, base_year)
+                item_date = _parse_date_candidate(text)
 
             # 日付フィルタリング（前回クロール日 - 1日 以前の古い告知、および日付未特定の常設目次リンクをスキップ）
             if since_date:
@@ -367,52 +698,22 @@ def extract_news_items_from_html(html, page_url, ministry_code, ptype, since_dat
 
     return items
 
-def match_council_from_news_item(item, councils_by_url, councils_by_min):
-    """ニュース項目から登録済み会議体（councils）を高精度名寄せマッチング（Drop 68 / Drop 129 ドメイン逆引き対応）"""
-    url = item.get("url", "").rstrip("/")
-    title = item.get("title", "")
-    min_code = item.get("ministry", "")
-
-    # Drop 129: URLドメインから真の省庁コードを逆引き推定（内閣府ポータル等から外局・他省庁へのリンク対応）
-    domain_to_min = {
-        'www.fsc.go.jp': 'FSC', 'fsc.go.jp': 'FSC',
-        'www.caa.go.jp': 'CAA', 'caa.go.jp': 'CAA',
-        'www.ppc.go.jp': 'PPC', 'ppc.go.jp': 'PPC',
-        'www.digital.go.jp': 'DIGITAL', 'digital.go.jp': 'DIGITAL',
-        'www.cfa.go.jp': 'CFA', 'cfa.go.jp': 'CFA',
-        'www.fsa.go.jp': 'FSA', 'fsa.go.jp': 'FSA',
-        'www.soumu.go.jp': 'MIC', 'soumu.go.jp': 'MIC',
-        'www.fdma.go.jp': 'FDMA', 'fdma.go.jp': 'FDMA',
-        'www.rinya.maff.go.jp': 'RINYA', 'rinya.maff.go.jp': 'RINYA',
-        'www.jfa.maff.go.jp': 'JFA', 'jfa.maff.go.jp': 'JFA',
-        'www.enecho.meti.go.jp': 'METI', 'enecho.meti.go.jp': 'METI',
-        'www.jpo.go.jp': 'METI', 'jpo.go.jp': 'METI',
-        'www.chusho.meti.go.jp': 'METI', 'chusho.meti.go.jp': 'METI',
-        'www.mlit.go.jp': 'MLIT', 'mlit.go.jp': 'MLIT',
-        'www.env.go.jp': 'MOE', 'env.go.jp': 'MOE',
-        'www.nra.go.jp': 'NRA', 'nra.go.jp': 'NRA',
-        'www.mod.go.jp': 'MOD', 'mod.go.jp': 'MOD',
-        'www.cas.go.jp': 'CAS', 'cas.go.jp': 'CAS',
-        'www.cao.go.jp': 'CAO', 'cao.go.jp': 'CAO',
-        'www.moj.go.jp': 'MOJ', 'moj.go.jp': 'MOJ',
-        'www.mof.go.jp': 'MOF', 'mof.go.jp': 'MOF',
-        'www.mext.go.jp': 'MEXT', 'mext.go.jp': 'MEXT',
-        'www.mhlw.go.jp': 'MHLW', 'mhlw.go.jp': 'MHLW',
-        'www.maff.go.jp': 'MAFF', 'maff.go.jp': 'MAFF'
-    }
+def _infer_ministry_from_url(url, fallback_min_code=""):
+    """URL のドメインおよびパスプレフィックスから真の省庁・外局コードを推定する。"""
     parsed_u = urllib.parse.urlparse(url)
-    inferred_min = domain_to_min.get(parsed_u.netloc.lower(), min_code)
-    if inferred_min:
-        min_code = inferred_min
+    host = parsed_u.netloc.lower()
+    path_l = parsed_u.path.lower()
+    for dom_suffix, prefix, agency_code in PATH_PREFIX_TO_MINISTRY:
+        if (host == dom_suffix or host.endswith("." + dom_suffix)) and path_l.startswith(prefix):
+            return agency_code
+    return DOMAIN_TO_MINISTRY.get(host, fallback_min_code)
 
-    # 1. URL完全一致
-    if url in councils_by_url:
-        return councils_by_url[url], "URL_EXACT"
 
-    norm_title = normalize_text(title)
-    clean_norm_title = norm_title.replace(" ", "").replace("　", "")
-    no_round_title = re.sub(r'第\d+回', '', clean_norm_title)
-    cand_councils = councils_by_min.get(min_code, [])
+def _match_council_in_list(parsed_u, norm_title, clean_norm_title, no_round_title, cand_councils):
+    """単一省庁の会議体リストに対して名寄せマッチングを行う。"""
+    if not cand_councils:
+        return None, None
+
     # 非廃止（isClosed != True）を優先し、同一条件では名称長降順
     cand_councils = sorted(
         cand_councils,
@@ -428,7 +729,7 @@ def match_council_from_news_item(item, councils_by_url, councils_by_min):
             continue
         parsed_c = urllib.parse.urlparse(c_url)
         if parsed_c.netloc == parsed_u.netloc:
-            dir_c = posixpath_dir = os.path.dirname(parsed_c.path).rstrip("/")
+            dir_c = os.path.dirname(parsed_c.path).rstrip("/")
             if dir_c and len(dir_c) > 10:
                 all_c_dirs.append((c, dir_c))
 
@@ -439,7 +740,6 @@ def match_council_from_news_item(item, councils_by_url, councils_by_min):
         if dir_c.lower() in generic_root_dirs:
             continue
         if dir_c + "/" in parsed_u.path or parsed_u.path.rstrip("/") == dir_c:
-            # 他の会議体がこの dir_c を親としてサブディレクトリを持っていないか判定
             has_child_dir = any(
                 other_dir != dir_c and other_dir.startswith(dir_c + "/")
                 for _, other_dir in all_c_dirs
@@ -486,6 +786,44 @@ def match_council_from_news_item(item, councils_by_url, councils_by_min):
     if broad_dir_matches:
         broad_dir_matches.sort(key=lambda x: x[0], reverse=True)
         return broad_dir_matches[0][1], "URL_PATH_MATCH"
+
+    return None, None
+
+
+def match_council_from_news_item(item, councils_by_url, councils_by_min):
+    """ニュース項目から登録済み会議体（councils）を高精度名寄せマッチング（Drop 68 / 129 / 170）"""
+    url = item.get("url", "").rstrip("/")
+    title = item.get("title", "")
+    orig_min_code = item.get("ministry", "")
+
+    parsed_u = urllib.parse.urlparse(url)
+    min_code = _infer_ministry_from_url(url, orig_min_code) or orig_min_code
+
+    # 1. URL完全一致
+    if url in councils_by_url:
+        return councils_by_url[url], "URL_EXACT"
+
+    norm_title = normalize_text(title)
+    clean_norm_title = norm_title.replace(" ", "").replace("　", "")
+    no_round_title = re.sub(r'第\d+回', '', clean_norm_title)
+
+    # 優先検索対象: URL推定省庁 -> 元ポータル省庁 -> 親子省庁・外局の共有ドメイン関連省庁
+    search_order = []
+    for code in (min_code, orig_min_code):
+        if code and code not in search_order:
+            search_order.append(code)
+    for base_code in list(search_order):
+        for rel_code in RELATED_MINISTRIES.get(base_code, ()):
+            if rel_code not in search_order:
+                search_order.append(rel_code)
+
+    for cand_min in search_order:
+        matched_c, reason = _match_council_in_list(
+            parsed_u, norm_title, clean_norm_title, no_round_title,
+            councils_by_min.get(cand_min, [])
+        )
+        if matched_c is not None:
+            return matched_c, reason
 
     return None, None
 
