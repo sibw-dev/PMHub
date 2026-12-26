@@ -852,6 +852,233 @@ class TestCrawlerIncremental(unittest.TestCase):
         self.assertEqual(atom_items[0]["url"], "https://www.meti.go.jp/shingikai/ai/005.html")
         self.assertEqual(atom_items[0]["date"], "2026/12/06")
 
+    def test_meti_dl_dt_and_jsa_dd_date_and_fdma_multiline_dt(self):
+        """METI型複数<a>入り<dl>、JSA型<dd class='article-date'>、FDMA型改行混入<dt>の日付抽出回帰テスト"""
+        # 1. METI型: <dl> 内に 4 件以上の <a> があるケース
+        meti_html = """
+        <html><body>
+          <dl class="date_sp">
+            <dt>2026年12月25日</dt><dd><a href="/shingikai/a/012.html">第12回 排出量取引制度小委員会</a></dd>
+            <dt>2026年12月24日</dt><dd><a href="/shingikai/b/121.html">第121回 調達価格等算定委員会</a></dd>
+            <dt>2026年12月23日</dt><dd><a href="/shingikai/c/001.html">第1回 ロボット有識者検討会</a></dd>
+            <dt>2026年12月22日</dt><dd><a href="/shingikai/d/005.html">第5回 エネルギー政策検討会</a></dd>
+            <dt>2026年11月10日</dt><dd><a href="/shingikai/e/001.html">第1回 古い検討会</a></dd>
+          </dl>
+        </body></html>
+        """
+        meti_items = crawler.extract_news_items_from_html(
+            meti_html, "https://www.meti.go.jp/shingikai/index.html", "METI", "news_feed", since_date="2026/12/01"
+        )
+        self.assertEqual(len(meti_items), 4)
+        self.assertEqual(meti_items[0]["date"], "2026/12/25")
+        self.assertEqual(meti_items[3]["date"], "2026/12/22")
+
+        # 2. JSA型: <dd class="article-date"> が兄弟要素
+        jsa_html = """
+        <html><body>
+          <dl class="article-list">
+            <dt class="article-cat">審議会情報</dt>
+            <dd class="article-date">令和8年12月23日</dd>
+            <dd class="article-cap"><a href="/sports/a.htm">スポーツ放映に関する検討会（第5回）配付資料</a></dd>
+            <dt class="article-cat">審議会情報</dt>
+            <dd class="article-date">令和8年11月15日</dd>
+            <dd class="article-cap"><a href="/sports/old.htm">スポーツ放映に関する検討会（第4回）配付資料</a></dd>
+          </dl>
+        </body></html>
+        """
+        jsa_items = crawler.extract_news_items_from_html(
+            jsa_html, "https://www.mext.go.jp/sports/b_menu/news/index.htm", "JSA", "news_feed", since_date="2026/12/01"
+        )
+        self.assertEqual(len(jsa_items), 1)
+        self.assertEqual(jsa_items[0]["date"], "2026/12/23")
+
+        # 3. FDMA型: <dt> 内に改行混入
+        fdma_html = """
+        <html><body>
+          <dl class="data-list">
+            <dt>令和\n8年\n12月25日</dt>
+            <dd><a href="/fdma/a.pdf">爆発事故調査委員会の開催について</a></dd>
+          </dl>
+        </body></html>
+        """
+        fdma_items = crawler.extract_news_items_from_html(
+            fdma_html, "https://www.fdma.go.jp/", "FDMA", "news_feed", since_date="2026/12/01"
+        )
+        self.assertEqual(len(fdma_items), 1)
+        self.assertEqual(fdma_items[0]["date"], "2026/12/25")
+
+    def test_publication_date_priority_over_title_holding_date(self):
+        """MIC型: タイトル内の過去開催日より掲載日(2026/12/25)を優先抽出すること"""
+        mic_html = """
+        <html><body>
+          <h2 class="recent_list">2026年12月25日</h2>
+          <dl class="icon">
+            <dt><img alt="会議資料" /></dt>
+            <dd><a href="/main_sosiki/hyouka/hyouka_261202.html">第49回政策評価審議会（令和8年12月2日開催）資料・議事要旨</a></dd>
+          </dl>
+        </body></html>
+        """
+        items = crawler.extract_news_items_from_html(
+            mic_html, "https://www.soumu.go.jp/menu_kyotsuu/whatsnew/index.html", "MIC", "news_feed", since_date="2026/12/24"
+        )
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["date"], "2026/12/25")
+
+    def test_multi_year_stacked_headings_and_url_year_inference(self):
+        """RINYA/JFA型: 複数年縦積み見出しと YYMMDD URL 年解決により前年記事が誤抽出されないこと"""
+        stacked_html = """
+        <html><body>
+          <h2>令和8年12月分</h2>
+          <p class="list_item_date">12月15日</p>
+          <dl class="list_item"><dd><a href="./shin/261215.html">令和8年度林政審議会の開催について</a></dd></dl>
+          <h2>令和7年12月分</h2>
+          <p class="list_item_date">12月16日</p>
+          <dl class="list_item"><dd><a href="./sin_riyou/251216.html">令和7年度木材利用検討会の開催について</a></dd></dl>
+        </body></html>
+        """
+        items_all = crawler.extract_news_items_from_html(
+            stacked_html, "https://www.rinya.maff.go.jp/j/press/", "RINYA", "news_feed", since_date=None
+        )
+        self.assertEqual(len(items_all), 2)
+        by_url = {it["url"]: it["date"] for it in items_all}
+        self.assertEqual(by_url["https://www.rinya.maff.go.jp/j/press/shin/261215.html"], "2026/12/15")
+        self.assertEqual(by_url["https://www.rinya.maff.go.jp/j/press/sin_riyou/251216.html"], "2025/12/16")
+
+        items_dec26 = crawler.extract_news_items_from_html(
+            stacked_html, "https://www.rinya.maff.go.jp/j/press/", "RINYA", "news_feed", since_date="2026/12/01"
+        )
+        self.assertEqual(len(items_dec26), 1)
+        self.assertEqual(items_dec26[0]["date"], "2026/12/15")
+
+        # 見出しなしでも YYMMDD URL から前年を解決すること
+        self.assertEqual(
+            crawler.extract_news_date_with_year("12月16日", ref_date="2026/12/20", item_url="https://www.rinya.maff.go.jp/j/press/sin_riyou/251216.html"),
+            "2025/12/16",
+        )
+
+    def test_year_rollover_dec_to_jan(self):
+        """年末年始ロールオーバー: 12月末の1月記事は翌年、1月初旬の12月記事は前年として解釈すること"""
+        jan_html = '<ul><li><span class="date">1月1日</span><a href="/news/a.html">第1回デジタル推進会議開催について</a></li></ul>'
+        dec_html = '<ul><li><span class="date">12月25日</span><a href="/news/b.html">第2回デジタル推進会議開催について</a></li></ul>'
+
+        jan_items = crawler.extract_news_items_from_html(
+            jan_html, "https://www.moj.go.jp/", "MOJ", "news_feed", since_date="2026/12/31"
+        )
+        self.assertEqual(len(jan_items), 1)
+        self.assertEqual(jan_items[0]["date"], "2027/01/01")
+
+        dec_items = crawler.extract_news_items_from_html(
+            dec_html, "https://www.moj.go.jp/", "MOJ", "news_feed", since_date="2027/01/02"
+        )
+        self.assertEqual(len(dec_items), 0)
+
+    def test_abbreviated_wareki_and_jma_press_js_parser(self):
+        """MOE略式和暦(R08.12.23)および JMA press_list.js パーサー検証"""
+        self.assertEqual(crawler.extract_news_date_with_year("(R08.12.23)"), "2026/12/23")
+        self.assertEqual(crawler.extract_news_date_with_year("H30.5.1"), "2018/05/01")
+
+        js_body = (
+            "array[num++] = ['1','/jma/press/2612/16b/bunkakai44.html','8','12','16','交通政策審議会第44回気象分科会の開催について']\n"
+            "array[num++] = ['1','/jma/press/2612/25d/tsunami.html','8','12','25','津波監視の再開について']\n"
+            "array[num++] = ['1','/jma/press/2611/10a/old.html','8','11','10','数値予報技術開発懇談会（第1回）の開催について']\n"
+        )
+        jma_items = crawler.extract_news_items_from_html(
+            js_body, "https://www.jma.go.jp/jma/press_list.js", "JMA", "jma_press_js", since_date="2026/12/01"
+        )
+        self.assertEqual(len(jma_items), 1)
+        self.assertEqual(jma_items[0]["date"], "2026/12/16")
+        self.assertEqual(jma_items[0]["url"], "https://www.jma.go.jp/jma/press/2612/16b/bunkakai44.html")
+
+    def test_match_council_agency_domain_path_and_related_fallback(self):
+        """外局ドメイン逆引き・パスプレフィックス判定・親子省庁クロスフォールバック検索検証"""
+        from crawler_modules.news_portal import match_council_from_news_item
+
+        smea_c = {"id": "smea-ma_shokei", "name": "中小企業政策審議会中小M&A・事業承継小委員会", "ministry": "SMEA", "officialUrl": "https://www.chusho.meti.go.jp/koukai/shingikai/ma_shokei/index.html"}
+        anre_c = {"id": "anre-santeii", "name": "調達価格等算定委員会", "ministry": "ANRE", "officialUrl": "https://www.meti.go.jp/shingikai/santeii/index.html"}
+        isa_c = {"id": "isa-syllabus", "name": "生活学習カリキュラム・シラバス検討会議", "ministry": "ISA", "officialUrl": "https://www.moj.go.jp/isa/syllabus/index.html"}
+        jsa_c = {"id": "jsa-sports_kento", "name": "スポーツ放映に関する検討会", "ministry": "JSA", "officialUrl": "https://www.mext.go.jp/sports/kento/index.html"}
+
+        councils_by_url = {}
+        councils_by_min = {
+            "METI": [],
+            "SMEA": [smea_c],
+            "ANRE": [anre_c],
+            "MOJ": [],
+            "ISA": [isa_c],
+            "MEXT": [],
+            "JSA": [jsa_c],
+        }
+
+        # SMEA domain must resolve to SMEA even if item ministry was METI
+        mc1, _ = match_council_from_news_item(
+            {"url": "https://www.chusho.meti.go.jp/koukai/shingikai/ma_shokei/003.html", "title": "第3回「中小企業政策審議会中小M&A・事業承継小委員会」配布資料", "ministry": "METI"},
+            councils_by_url, councils_by_min,
+        )
+        self.assertIsNotNone(mc1)
+        self.assertEqual(mc1["id"], "smea-ma_shokei")
+
+        # METI portal article for ANRE council must match via RELATED_MINISTRIES fallback
+        mc2, _ = match_council_from_news_item(
+            {"url": "https://www.meti.go.jp/shingikai/santeii/121.html", "title": "第121回 調達価格等算定委員会", "ministry": "METI"},
+            councils_by_url, councils_by_min,
+        )
+        self.assertIsNotNone(mc2)
+        self.assertEqual(mc2["id"], "anre-santeii")
+
+        # Path prefix agency matching (ISA, JSA)
+        mc3, _ = match_council_from_news_item(
+            {"url": "https://www.moj.go.jp/isa/12_00231.html", "title": "生活学習カリキュラム・シラバス検討会議（第1回）", "ministry": "MOJ"},
+            councils_by_url, councils_by_min,
+        )
+        self.assertIsNotNone(mc3)
+        self.assertEqual(mc3["id"], "isa-syllabus")
+
+        mc4, _ = match_council_from_news_item(
+            {"url": "https://www.mext.go.jp/sports/b_menu/news/001.htm", "title": "スポーツ放映に関する検討会（第5回）", "ministry": "MEXT"},
+            councils_by_url, councils_by_min,
+        )
+        self.assertIsNotNone(mc4)
+        self.assertEqual(mc4["id"], "jsa-sports_kento")
+
+    def test_resolve_news_portal_urls_annual_index_scoring(self):
+        """deep_portal の index_2026.html / kako08.html スコアリングと jma_press_js 即時返却検証"""
+        self.assertEqual(
+            crawler.resolve_news_portal_urls({"url": "https://www.jma.go.jp/jma/press_list.js", "type": "jma_press_js"}),
+            ["https://www.jma.go.jp/jma/press_list.js"],
+        )
+
+        meti_portal_html = """
+        <html><body>
+          <a href="/shingikai/index_2024.html">2024年度</a>
+          <a href="/shingikai/index_2025.html">2025年度</a>
+          <a href="/shingikai/index_2026.html">2026年度</a>
+        </body></html>
+        """
+        with patch("crawler.fetch_url", return_value=meti_portal_html):
+            resolved = crawler.resolve_news_portal_urls({
+                "url": "https://www.meti.go.jp/shingikai/index.html",
+                "type": "deep_portal",
+                "subpage_pattern": r"index_\d{4}\.html",
+            })
+        self.assertEqual(
+            resolved,
+            ["https://www.meti.go.jp/shingikai/index.html", "https://www.meti.go.jp/shingikai/index_2026.html"],
+        )
+
+        jma_portal_html = """
+        <html><body>
+          <a href="kako07.html">令和7年</a>
+          <a href="kako08.html">令和8年</a>
+        </body></html>
+        """
+        with patch("crawler.fetch_url", return_value=jma_portal_html):
+            resolved_jma = crawler.resolve_news_portal_urls({
+                "url": "https://www.jma.go.jp/jma/press/topics.html",
+                "type": "deep_portal",
+                "subpage_pattern": r"kako\d{2}\.html",
+            })
+        self.assertEqual(resolved_jma[0], "https://www.jma.go.jp/jma/press/kako08.html")
+
 
 if __name__ == '__main__':
     unittest.main()
