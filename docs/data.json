@@ -5994,7 +5994,8 @@
       "name": "攻めの予防医療に向けた性差に由来するヘルスケアに関する副大臣等会議",
       "officialUrl": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/index.html",
       "description": "攻めの予防医療に向けた性差に由来するヘルスケアに関する副大臣等会議の基本方針、施策の推進状況および関係省庁間の連携・個別課題について審議する会議。",
-      "pastYearCount": 6
+      "pastYearCount": 7,
+      "isNewlyDiscovered": true
     },
     {
       "id": "cas-senpaku_top",
@@ -21696,6 +21697,44 @@
         {
           "name": "議事要旨",
           "url": "https://www.cas.go.jp/jp/seisaku/koukyou_infra/dai13/gijiyoshi.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cas-seme_no_yobouiryou-20261225-007",
+      "councilId": "cas-seme_no_yobouiryou",
+      "name": "攻めの予防医療に向けた性差に由来するヘルスケアに関する副大臣等会議 (第7回)",
+      "date": "2026/12/25",
+      "officialUrl": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/gijishidai.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "攻めの予防医療に向けた性差に由来する健康課題等への対応",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/shiryo1.pdf"
+        },
+        {
+          "name": "「性差に由来する健康課題等への対応を推進するための論点整理」を踏まえた政府予算案等について",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/shiryo2.pdf"
+        },
+        {
+          "name": "「性差に由来する健康課題等への対応を推進するための論点整理」を踏まえた政府予算案等について(個別施策)",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/shiryo3.pdf"
+        },
+        {
+          "name": "攻めの予防医療に向けた性差に由来するヘルスケアに関する副大臣等会議の開催について(令和7年12月24日内閣総理大臣決裁)",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/sanko1.pdf"
+        },
+        {
+          "name": "攻めの予防医療に向けた性差に由来するヘルスケアに関する副大臣等会議について",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/sanko2.pdf"
+        },
+        {
+          "name": "攻めの予防医療に向けた性差に由来するヘルスケアに関する副大臣等会議の概要(令和8年5月25日取りまとめ)",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/sanko3.pdf"
+        },
+        {
+          "name": "性差に由来する健康課題等への対応を推進するための論点整理(令和8年5月25日取りまとめ)",
+          "url": "https://www.cas.go.jp/jp/seisaku/seme_no_yobouiryou/dai7/sanko4.pdf"
         }
       ]
     },
@@ -243481,13 +243520,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2026/12/28 00:32",
+  "lastCrawlTime": "2026/12/29 03:24",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 27657,
-  "totalMaterialsCount": 175627
+  "totalMeetingsCount": 27658,
+  "totalMaterialsCount": 175634
 }
