@@ -133,8 +133,8 @@ def fetch_auto_crawled_data(
         m_cutoff_dt = datetime.now() - timedelta(days=meeting_days)
         meeting_date_cutoff = m_cutoff_dt.strftime("%Y/%m/%d")
 
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
+    from db.io_helpers import open_db_connection
+    conn = open_db_connection(db_path, row_factory=sqlite3.Row)
     try:
         cur = conn.cursor()
 
@@ -325,7 +325,8 @@ def mark_records_verified(
     if not db_path.exists():
         raise FileNotFoundError(f"Database not found: {db_path}")
 
-    conn = sqlite3.connect(str(db_path), timeout=30.0)
+    from db.io_helpers import open_db_connection
+    conn = open_db_connection(db_path, timeout=30.0)
     updated_meetings = 0
     updated_councils = 0
     try:

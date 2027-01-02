@@ -19,6 +19,20 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .export_data import export_data
 from .io_helpers import open_db
+from .mappers import (
+    council_dict_to_params,
+    council_material_dict_to_params,
+    crawl_status_dict_to_params,
+    material_dict_to_params,
+    meeting_dict_to_params,
+    rejected_council_dict_to_params,
+    row_to_council_dict,
+    row_to_council_material_dict,
+    row_to_crawl_status_dict,
+    row_to_material_dict,
+    row_to_meeting_dict,
+    row_to_rejected_council_dict,
+)
 from .seed_db import seed_db
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -46,71 +60,66 @@ def ensure_database(
 
     # Check and apply schema migrations for local materials management if needed
     try:
-        conn = sqlite3.connect(str(db_path))
-        cur = conn.cursor()
-        mat_cols = [r[1] for r in cur.execute("PRAGMA table_info(materials);").fetchall()]
-        cols_to_add = [
-            ("local_path", "TEXT", "NULL"),
-            ("download_status", "TEXT", "'pending'"),
-            ("file_size", "INTEGER", "NULL"),
-            ("downloaded_at", "TEXT", "NULL")
-        ]
-        for col, typ, dflt in cols_to_add:
-            if col not in mat_cols:
-                cur.execute(f"ALTER TABLE materials ADD COLUMN {col} {typ} DEFAULT {dflt};")
+        with open_db(db_path) as conn:
+            cur = conn.cursor()
+            mat_cols = [r[1] for r in cur.execute("PRAGMA table_info(materials);").fetchall()]
+            cols_to_add = [
+                ("local_path", "TEXT", "NULL"),
+                ("download_status", "TEXT", "'pending'"),
+                ("file_size", "INTEGER", "NULL"),
+                ("downloaded_at", "TEXT", "NULL")
+            ]
+            for col, typ, dflt in cols_to_add:
+                if col not in mat_cols:
+                    cur.execute(f"ALTER TABLE materials ADD COLUMN {col} {typ} DEFAULT {dflt};")
 
-        c_mat_cols = [r[1] for r in cur.execute("PRAGMA table_info(council_materials);").fetchall()]
-        for col, typ, dflt in cols_to_add:
-            if col not in c_mat_cols:
-                cur.execute(f"ALTER TABLE council_materials ADD COLUMN {col} {typ} DEFAULT {dflt};")
+            c_mat_cols = [r[1] for r in cur.execute("PRAGMA table_info(council_materials);").fetchall()]
+            for col, typ, dflt in cols_to_add:
+                if col not in c_mat_cols:
+                    cur.execute(f"ALTER TABLE council_materials ADD COLUMN {col} {typ} DEFAULT {dflt};")
 
-        cur.execute("CREATE INDEX IF NOT EXISTS idx_materials_status ON materials(download_status);")
-        cur.execute("CREATE INDEX IF NOT EXISTS idx_council_materials_status ON council_materials(download_status);")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_materials_status ON materials(download_status);")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_council_materials_status ON council_materials(download_status);")
 
-        # Drop 80 schema migration: Ensure rejected_councils table and indexes exist
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS rejected_councils (
-                id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                ministry TEXT,
-                category TEXT DEFAULT 'COUNCIL',
-                official_url TEXT,
-                rejected_at TEXT,
-                reason TEXT,
-                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            );
-        """)
-        cur.execute("CREATE INDEX IF NOT EXISTS idx_rejected_councils_ministry ON rejected_councils(ministry);")
-        cur.execute("CREATE INDEX IF NOT EXISTS idx_rejected_councils_url ON rejected_councils(official_url);")
+            # Drop 80 schema migration: Ensure rejected_councils table and indexes exist
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS rejected_councils (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    ministry TEXT,
+                    category TEXT DEFAULT 'COUNCIL',
+                    official_url TEXT,
+                    rejected_at TEXT,
+                    reason TEXT,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+            """)
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_rejected_councils_ministry ON rejected_councils(ministry);")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_rejected_councils_url ON rejected_councils(official_url);")
 
-        # Drop 81 schema migration: Ensure councils new-arrival columns and llm_cache table exist
-        c_cols = [r[1] for r in cur.execute("PRAGMA table_info(councils);").fetchall()]
-        c_cols_to_add = [
-            ("is_newly_discovered", "INTEGER", "0"),
-            ("discovered_at", "TEXT", "NULL"),
-            ("discovery_source", "TEXT", "NULL")
-        ]
-        for col, typ, dflt in c_cols_to_add:
-            if col not in c_cols:
-                cur.execute(f"ALTER TABLE councils ADD COLUMN {col} {typ} DEFAULT {dflt};")
+            # Drop 81 schema migration: Ensure councils new-arrival columns and llm_cache table exist
+            c_cols = [r[1] for r in cur.execute("PRAGMA table_info(councils);").fetchall()]
+            c_cols_to_add = [
+                ("is_newly_discovered", "INTEGER", "0"),
+                ("discovered_at", "TEXT", "NULL"),
+                ("discovery_source", "TEXT", "NULL")
+            ]
+            for col, typ, dflt in c_cols_to_add:
+                if col not in c_cols:
+                    cur.execute(f"ALTER TABLE councils ADD COLUMN {col} {typ} DEFAULT {dflt};")
 
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS llm_cache (
-                digest_hash TEXT PRIMARY KEY,
-                purpose TEXT NOT NULL,
-                response_json TEXT NOT NULL,
-                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            );
-        """)
-        cur.execute("CREATE INDEX IF NOT EXISTS idx_llm_cache_purpose ON llm_cache(purpose);")
-
-        conn.commit()
-
-
-
-        conn.close()
-    except Exception as e:
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS llm_cache (
+                    digest_hash TEXT PRIMARY KEY,
+                    purpose TEXT NOT NULL,
+                    response_json TEXT NOT NULL,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+            """)
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_llm_cache_purpose ON llm_cache(purpose);")
+            conn.commit()
+    except sqlite3.Error as e:
         print(f"[WARN] Schema migration check notice: {e}", file=sys.stderr)
 
     return True
@@ -161,47 +170,19 @@ def _load_dataset_from_db(cur: sqlite3.Cursor, include_pmm_details: bool = False
                materials_count, dates_count, failure_reason, consecutive_failures, manual_lock_active
         FROM crawl_statuses;
     """).fetchall()
-    crawl_statuses = {}
-    for r in cs_rows:
-        crawl_statuses[r["council_id"]] = {
-            "lastAttempt": r["last_attempt"] or "",
-            "result": r["result"] or "success",
-            "resultReason": r["result_reason"] or "",
-            "extractionMethod": r["extraction_method"] or "rule",
-            "materialsCount": r["materials_count"] or 0,
-            "datesCount": r["dates_count"] or 0,
-            "failureReason": r["failure_reason"] or "",
-            "consecutiveFailures": r["consecutive_failures"] or 0,
-            "manualLockActive": bool(r["manual_lock_active"])
-        }
+    crawl_statuses = {r["council_id"]: row_to_crawl_status_dict(r) for r in cs_rows}
 
     # 5. Council Materials
-    if include_pmm_details:
-        c_mat_rows = cur.execute("""
-            SELECT council_id, name, url, type, manual_lock, local_path, download_status, file_size, downloaded_at
-            FROM council_materials
-            ORDER BY id ASC;
-        """).fetchall()
-    else:
-        c_mat_rows = cur.execute("""
-            SELECT council_id, name, url, type, manual_lock
-            FROM council_materials
-            ORDER BY id ASC;
-        """).fetchall()
-
-    c_mats_map = {}
-    for r in c_mat_rows:
-        m_item = {"name": r["name"], "url": r["url"]}
-        if r["type"] and r["type"].upper() != "PDF":
-            m_item["type"] = r["type"].upper()
-        if r["manual_lock"]:
-            m_item["manualLock"] = True
-        if include_pmm_details:
-            m_item["localPath"] = r["local_path"]
-            m_item["downloadStatus"] = r["download_status"] or "pending"
-            m_item["fileSize"] = r["file_size"]
-            m_item["downloadedAt"] = r["downloaded_at"]
-        c_mats_map.setdefault(r["council_id"], []).append(m_item)
+    cm_cols = (
+        "council_id, name, url, type, manual_lock, local_path, download_status, file_size, downloaded_at"
+        if include_pmm_details
+        else "council_id, name, url, type, manual_lock"
+    )
+    c_mats_map: Dict[str, List[Dict[str, Any]]] = {}
+    for r in cur.execute(f"SELECT {cm_cols} FROM council_materials ORDER BY id ASC;").fetchall():
+        c_mats_map.setdefault(r["council_id"], []).append(
+            row_to_council_material_dict(r, include_pmm=include_pmm_details, include_manual_lock=True)
+        )
 
     # 6. Councils
     c_rows = cur.execute("""
@@ -215,74 +196,31 @@ def _load_dataset_from_db(cur: sqlite3.Cursor, include_pmm_details: bool = False
     councils = []
     for r in c_rows:
         cid = r["id"]
-        c_dict = {
-            "id": cid,
-            "ministry": r["ministry"],
-            "category": r["category"],
-            "name": r["name"]
-        }
-        if r["official_url"]:
-            c_dict["officialUrl"] = r["official_url"]
-        if r["archive_url"]:
-            c_dict["archiveUrl"] = r["archive_url"]
-        if r["description"]:
-            c_dict["description"] = r["description"]
-        c_dict["pastYearCount"] = r["past_year_count"] if r["past_year_count"] is not None else 0
-        if r["manual_lock"]:
-            c_dict["manualLock"] = True
-        if r["is_closed"]:
-            c_dict["isClosed"] = True
-            if r["closed_reason"]:
-                c_dict["closedReason"] = r["closed_reason"]
-        if r["is_newly_discovered"]:
-            c_dict["isNewlyDiscovered"] = True
-        if r["discovered_at"]:
-            c_dict["discoveredAt"] = r["discovered_at"]
-        if r["discovery_source"]:
-            c_dict["discoverySource"] = r["discovery_source"]
-
         mats = c_mats_map.get(cid, [])
+        c_dict = row_to_council_dict(
+            r,
+            council_materials=mats if (include_pmm_details or mats) else None,
+            include_manual_lock=True,
+            include_crawl_meta=True,
+        )
         if include_pmm_details:
             c_dict["materials"] = mats
             c_dict["crawlStatus"] = crawl_statuses.get(cid, {})
-        else:
-            if mats:
-                c_dict["materials"] = mats
-            if cid in crawl_statuses:
-                c_dict["crawlStatus"] = crawl_statuses[cid]
-
+        elif cid in crawl_statuses:
+            c_dict["crawlStatus"] = crawl_statuses[cid]
         councils.append(c_dict)
 
     # 7. Meeting Materials
-    if include_pmm_details:
-        mat_rows = cur.execute("""
-            SELECT meeting_id, name, url, type, is_private, manual_lock, local_path, download_status, file_size, downloaded_at
-            FROM materials
-            ORDER BY id ASC;
-        """).fetchall()
-    else:
-        mat_rows = cur.execute("""
-            SELECT meeting_id, name, url, type, is_private, manual_lock
-            FROM materials
-            ORDER BY id ASC;
-        """).fetchall()
-
-    mats_map = {}
-    for r in mat_rows:
-        mid = r["meeting_id"]
-        mat_item = {"name": r["name"], "url": r["url"]}
-        if r["type"] and r["type"].upper() != "PDF":
-            mat_item["type"] = r["type"].upper()
-        if r["is_private"]:
-            mat_item["isPrivate"] = True
-        if r["manual_lock"]:
-            mat_item["manualLock"] = True
-        if include_pmm_details:
-            mat_item["localPath"] = r["local_path"]
-            mat_item["downloadStatus"] = r["download_status"] or "pending"
-            mat_item["fileSize"] = r["file_size"]
-            mat_item["downloadedAt"] = r["downloaded_at"]
-        mats_map.setdefault(mid, []).append(mat_item)
+    m_mat_cols = (
+        "meeting_id, name, url, type, is_private, manual_lock, local_path, download_status, file_size, downloaded_at"
+        if include_pmm_details
+        else "meeting_id, name, url, type, is_private, manual_lock"
+    )
+    mats_map: Dict[str, List[Dict[str, Any]]] = {}
+    for r in cur.execute(f"SELECT {m_mat_cols} FROM materials ORDER BY id ASC;").fetchall():
+        mats_map.setdefault(r["meeting_id"], []).append(
+            row_to_material_dict(r, include_pmm=include_pmm_details, include_manual_lock=True)
+        )
 
     # 8. Meetings
     m_rows = cur.execute("""
@@ -292,42 +230,10 @@ def _load_dataset_from_db(cur: sqlite3.Cursor, include_pmm_details: bool = False
         FROM meetings
         ORDER BY date DESC, id ASC;
     """).fetchall()
-
-    meetings = []
-    for r in m_rows:
-        mid = r["id"]
-        m_dict = {
-            "id": mid,
-            "councilId": r["council_id"],
-            "name": r["name"],
-            "date": r["date"]
-        }
-        if r["round"] is not None:
-            m_dict["round"] = r["round"]
-        if r["official_url"]:
-            m_dict["officialUrl"] = r["official_url"]
-        if r["summary"]:
-            m_dict["summary"] = r["summary"]
-        if r["manual_lock"]:
-            m_dict["manualLock"] = True
-        if r["tags_json"]:
-            try:
-                tags = json.loads(r["tags_json"])
-                if tags:
-                    m_dict["tags"] = tags
-            except (json.JSONDecodeError, TypeError, ValueError):
-                pass
-        if r["is_date_unconfirmed"]:
-            m_dict["isDateUnconfirmed"] = True
-        if r["is_newly_discovered"]:
-            m_dict["isNewlyDiscovered"] = True
-        if r["discovered_at"]:
-            m_dict["discoveredAt"] = r["discovered_at"]
-        if r["last_updated_from_crawl"]:
-            m_dict["lastUpdatedFromCrawl"] = r["last_updated_from_crawl"]
-
-        m_dict["materials"] = mats_map.get(mid, [])
-        meetings.append(m_dict)
+    meetings = [
+        row_to_meeting_dict(r, materials=mats_map.get(r["id"], []), include_manual_lock=True, include_crawl_meta=True)
+        for r in m_rows
+    ]
 
     dataset = {
         "ministries": ministries,
@@ -358,14 +264,109 @@ def load_data_from_db(db_path: Path = DEFAULT_DB_PATH) -> Dict[str, Any]:
     if not ensure_database(db_path):
         return {}
 
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
+    with open_db(db_path, row_factory=sqlite3.Row) as conn:
+        return _load_dataset_from_db(conn.cursor(), include_pmm_details=False)
 
-    try:
-        return _load_dataset_from_db(cur, include_pmm_details=False)
-    finally:
-        conn.close()
+
+def _save_councils_and_statuses(cur: sqlite3.Cursor, councils: List[Dict[str, Any]]) -> None:
+    if not councils:
+        return
+    c_rows, c_mat_rows, cs_rows = [], [], []
+    for c in councils:
+        cid = c.get("id")
+        if not cid:
+            continue
+        c_rows.append(council_dict_to_params(c, council_id=cid))
+        for mat in c.get("materials", []):
+            if mat.get("url"):
+                c_mat_rows.append(council_material_dict_to_params(cid, mat))
+        cs = c.get("crawlStatus")
+        if cs and isinstance(cs, dict):
+            cs_rows.append(crawl_status_dict_to_params(cid, cs))
+
+    # Drop 82: In-place update preserving child rows (meetings, materials) without firing CASCADE DELETE
+    cur.executemany("""
+        INSERT INTO councils (
+            id, ministry, category, name, official_url, archive_url, description,
+            past_year_count, is_closed, closed_reason, manual_lock,
+            is_newly_discovered, discovered_at, discovery_source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+            ministry = excluded.ministry,
+            category = excluded.category,
+            name = excluded.name,
+            official_url = excluded.official_url,
+            archive_url = excluded.archive_url,
+            description = excluded.description,
+            past_year_count = excluded.past_year_count,
+            is_closed = excluded.is_closed,
+            closed_reason = excluded.closed_reason,
+            manual_lock = excluded.manual_lock,
+            is_newly_discovered = excluded.is_newly_discovered,
+            discovered_at = excluded.discovered_at,
+            discovery_source = excluded.discovery_source;
+    """, c_rows)
+    if c_mat_rows:
+        cur.executemany("""
+            INSERT INTO council_materials (council_id, name, url, type, manual_lock)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(council_id, url) DO UPDATE SET
+                name = excluded.name,
+                type = excluded.type,
+                manual_lock = excluded.manual_lock;
+        """, c_mat_rows)
+    if cs_rows:
+        cur.executemany("""
+            INSERT OR REPLACE INTO crawl_statuses (
+                council_id, last_attempt, result, result_reason, extraction_method,
+                materials_count, dates_count, failure_reason, consecutive_failures, manual_lock_active
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        """, cs_rows)
+
+
+def _save_meetings_and_materials(cur: sqlite3.Cursor, meetings: List[Dict[str, Any]]) -> None:
+    if not meetings:
+        return
+    m_rows, mat_rows = [], []
+    for m in meetings:
+        mid, cid = m.get("id"), m.get("councilId")
+        if not mid or not cid:
+            continue
+        m_rows.append(meeting_dict_to_params(m))
+        for mat in m.get("materials", []):
+            if mat.get("url"):
+                mat_rows.append(material_dict_to_params(mid, mat))
+
+    # Drop 82: In-place update preserving child rows (materials) without firing CASCADE DELETE
+    cur.executemany("""
+        INSERT INTO meetings (
+            id, council_id, name, date, round, official_url, summary,
+            tags_json, is_date_unconfirmed, is_newly_discovered,
+            discovered_at, last_updated_from_crawl, manual_lock
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+            council_id = excluded.council_id,
+            name = excluded.name,
+            date = excluded.date,
+            round = excluded.round,
+            official_url = excluded.official_url,
+            summary = excluded.summary,
+            tags_json = excluded.tags_json,
+            is_date_unconfirmed = excluded.is_date_unconfirmed,
+            is_newly_discovered = excluded.is_newly_discovered,
+            discovered_at = excluded.discovered_at,
+            last_updated_from_crawl = excluded.last_updated_from_crawl,
+            manual_lock = excluded.manual_lock;
+    """, m_rows)
+    cur.executemany("""
+        INSERT INTO materials (meeting_id, name, url, type, is_private, manual_lock)
+        VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(meeting_id, url) DO UPDATE SET
+            name = excluded.name,
+            type = excluded.type,
+            manual_lock = excluded.manual_lock;
+    """, mat_rows)
+
 
 def save_data_to_db(
     data: Dict[str, Any],
@@ -380,230 +381,45 @@ def save_data_to_db(
         return False
 
     ensure_database(db_path)
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
-
-    try:
-        # 1. Metadata
-        last_crawl_time = data.get("lastCrawlTime")
-        if last_crawl_time:
-            cur.execute(
-                "INSERT OR REPLACE INTO metadata (key, value) VALUES ('lastCrawlTime', ?);",
-                (str(last_crawl_time),)
-            )
-
-        # 2. Admin Configurations
-        configs = {
-            "ministries": data.get("ministries", {}),
-            "categories": data.get("categories", {}),
-            "docTypes": data.get("docTypes", {}),
-            "scrapingRuleTemplates": data.get("scrapingRuleTemplates", {}),
-            "discoveryKeywords": data.get("discoveryKeywords", []),
-            "crawlerConfig": data.get("crawlerConfig", {}),
-            "rejectedCouncils": data.get("rejectedCouncils", []),
-            "initialAlertKeywords": data.get("initialAlertKeywords", []),
-            "initialWatchedCouncilIds": data.get("initialWatchedCouncilIds", [])
-        }
-        for k, v in configs.items():
-            if v is not None:
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            last_crawl_time = data.get("lastCrawlTime")
+            if last_crawl_time:
                 cur.execute(
-                    "INSERT OR REPLACE INTO admin_configs (key, value_json) VALUES (?, ?);",
-                    (k, json.dumps(v, ensure_ascii=False))
+                    "INSERT OR REPLACE INTO metadata (key, value) VALUES ('lastCrawlTime', ?);",
+                    (str(last_crawl_time),)
                 )
-
-        # 3. Scraping Rules
-        scraping_rules = data.get("scrapingRules", {})
-        if isinstance(scraping_rules, dict):
-            rule_rows = [
-                (cid, json.dumps(rule, ensure_ascii=False))
-                for cid, rule in scraping_rules.items()
-            ]
-            cur.executemany(
-                "INSERT OR REPLACE INTO scraping_rules (council_id, rule_json) VALUES (?, ?);",
-                rule_rows
-            )
-
-        # 4. Councils & Crawl Statuses & Council Materials
-        councils = data.get("councils", [])
-        if councils:
-            c_rows = []
-            c_mat_rows = []
-            cs_rows = []
-
-            for c in councils:
-                cid = c.get("id")
-                if not cid:
-                    continue
-                c_rows.append((
-                    cid,
-                    c.get("ministry", ""),
-                    c.get("category", ""),
-                    c.get("name", ""),
-                    c.get("officialUrl", ""),
-                    c.get("archiveUrl", ""),
-                    c.get("description", ""),
-                    c.get("pastYearCount", 0),
-                    1 if c.get("isClosed") else 0,
-                    c.get("closedReason", ""),
-                    1 if c.get("manualLock") else 0,
-                    1 if c.get("isNewlyDiscovered") else 0,
-                    c.get("discoveredAt", ""),
-                    c.get("discoverySource", "")
-                ))
-
-                for mat in c.get("materials", []):
-                    m_url = mat.get("url")
-                    if m_url:
-                        c_mat_rows.append((
-                            cid,
-                            mat.get("name", ""),
-                            m_url,
-                            mat.get("type", "PDF"),
-                            1 if mat.get("manualLock") else 0
-                        ))
-
-                cs = c.get("crawlStatus")
-                if cs and isinstance(cs, dict):
-                    cs_rows.append((
-                        cid,
-                        cs.get("lastAttempt", ""),
-                        cs.get("result", ""),
-                        cs.get("resultReason", ""),
-                        cs.get("extractionMethod", ""),
-                        cs.get("materialsCount", 0),
-                        cs.get("datesCount", 0),
-                        cs.get("failureReason", ""),
-                        cs.get("consecutiveFailures", 0),
-                        1 if cs.get("manualLockActive") else 0
-                    ))
-
-            # Drop 82: In-place update preserving child rows (meetings, materials) without firing CASCADE DELETE
-            cur.executemany("""
-                INSERT INTO councils (
-                    id, ministry, category, name, official_url, archive_url, description,
-                    past_year_count, is_closed, closed_reason, manual_lock,
-                    is_newly_discovered, discovered_at, discovery_source
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(id) DO UPDATE SET
-                    ministry = excluded.ministry,
-                    category = excluded.category,
-                    name = excluded.name,
-                    official_url = excluded.official_url,
-                    archive_url = excluded.archive_url,
-                    description = excluded.description,
-                    past_year_count = excluded.past_year_count,
-                    is_closed = excluded.is_closed,
-                    closed_reason = excluded.closed_reason,
-                    manual_lock = excluded.manual_lock,
-                    is_newly_discovered = excluded.is_newly_discovered,
-                    discovered_at = excluded.discovered_at,
-                    discovery_source = excluded.discovery_source;
-            """, c_rows)
-
-            if c_mat_rows:
-                # Drop 82: Refresh council materials non-destructively preserving download_status
-                cur.executemany("""
-                    INSERT INTO council_materials (
-                        council_id, name, url, type, manual_lock
-                    ) VALUES (?, ?, ?, ?, ?)
-                    ON CONFLICT(council_id, url) DO UPDATE SET
-                        name = excluded.name,
-                        type = excluded.type,
-                        manual_lock = excluded.manual_lock;
-                """, c_mat_rows)
-
-            if cs_rows:
-                cur.executemany("""
-                    INSERT OR REPLACE INTO crawl_statuses (
-                        council_id, last_attempt, result, result_reason, extraction_method,
-                        materials_count, dates_count, failure_reason, consecutive_failures, manual_lock_active
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-                """, cs_rows)
-
-        # 5. Meetings & Materials
-        meetings = data.get("meetings", [])
-        if meetings:
-            m_rows = []
-            mat_rows = []
-
-            for m in meetings:
-                mid = m.get("id")
-                cid = m.get("councilId")
-                if not mid or not cid:
-                    continue
-
-                tags = m.get("tags")
-                tags_json = json.dumps(tags, ensure_ascii=False) if tags else None
-                is_unconf = 1 if (m.get("isDateUnconfirmed") or m.get("date") == "2099/01/01") else 0
-
-                m_rows.append((
-                    mid,
-                    cid,
-                    m.get("name", ""),
-                    m.get("date", ""),
-                    m.get("round"),
-                    m.get("officialUrl", ""),
-                    m.get("summary", ""),
-                    tags_json,
-                    is_unconf,
-                    1 if m.get("isNewlyDiscovered") else 0,
-                    m.get("discoveredAt", ""),
-                    m.get("lastUpdatedFromCrawl", ""),
-                    1 if m.get("manualLock") else 0
-                ))
-
-                for mat in m.get("materials", []):
-                    mat_url = mat.get("url")
-                    if mat_url:
-                        mat_rows.append((
-                            mid,
-                            mat.get("name", ""),
-                            mat_url,
-                            mat.get("type", "PDF"),
-                            1 if mat.get("isPrivate") else 0,
-                            1 if mat.get("manualLock") else 0
-                        ))
-
-            # Drop 82: In-place update preserving child rows (materials) without firing CASCADE DELETE
-            cur.executemany("""
-                INSERT INTO meetings (
-                    id, council_id, name, date, round, official_url, summary,
-                    tags_json, is_date_unconfirmed, is_newly_discovered,
-                    discovered_at, last_updated_from_crawl, manual_lock
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(id) DO UPDATE SET
-                    council_id = excluded.council_id,
-                    name = excluded.name,
-                    date = excluded.date,
-                    round = excluded.round,
-                    official_url = excluded.official_url,
-                    summary = excluded.summary,
-                    tags_json = excluded.tags_json,
-                    is_date_unconfirmed = excluded.is_date_unconfirmed,
-                    is_newly_discovered = excluded.is_newly_discovered,
-                    discovered_at = excluded.discovered_at,
-                    last_updated_from_crawl = excluded.last_updated_from_crawl,
-                    manual_lock = excluded.manual_lock;
-            """, m_rows)
-
-            # Insert or update materials, ensuring name and manual_lock changes are applied
-            cur.executemany("""
-                INSERT INTO materials (
-                    meeting_id, name, url, type, is_private, manual_lock
-                ) VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT(meeting_id, url) DO UPDATE SET
-                    name = excluded.name,
-                    type = excluded.type,
-                    manual_lock = excluded.manual_lock;
-            """, mat_rows)
-
-        conn.commit()
-    except Exception as e:
-        conn.rollback()
-        print(f"[ERROR] Failed to save data to database: {e}", file=sys.stderr)
-        return False
-    finally:
-        conn.close()
+            configs = {
+                "ministries": data.get("ministries", {}),
+                "categories": data.get("categories", {}),
+                "docTypes": data.get("docTypes", {}),
+                "scrapingRuleTemplates": data.get("scrapingRuleTemplates", {}),
+                "discoveryKeywords": data.get("discoveryKeywords", []),
+                "crawlerConfig": data.get("crawlerConfig", {}),
+                "rejectedCouncils": data.get("rejectedCouncils", []),
+                "initialAlertKeywords": data.get("initialAlertKeywords", []),
+                "initialWatchedCouncilIds": data.get("initialWatchedCouncilIds", [])
+            }
+            for k, v in configs.items():
+                if v is not None:
+                    cur.execute(
+                        "INSERT OR REPLACE INTO admin_configs (key, value_json) VALUES (?, ?);",
+                        (k, json.dumps(v, ensure_ascii=False))
+                    )
+            scraping_rules = data.get("scrapingRules", {})
+            if isinstance(scraping_rules, dict):
+                cur.executemany(
+                    "INSERT OR REPLACE INTO scraping_rules (council_id, rule_json) VALUES (?, ?);",
+                    [(cid, json.dumps(rule, ensure_ascii=False)) for cid, rule in scraping_rules.items()]
+                )
+            _save_councils_and_statuses(cur, data.get("councils", []))
+            _save_meetings_and_materials(cur, data.get("meetings", []))
+            conn.commit()
+        except sqlite3.Error as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to save data to database: {e}", file=sys.stderr)
+            return False
 
     # Automatic deterministic export pipeline
     if run_export:
@@ -632,35 +448,33 @@ def update_materials_download_batch(
     if not ensure_database(db_path):
         return False
 
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
-    try:
-        cur.executemany("""
-            UPDATE materials
-            SET local_path = ?,
-                download_status = ?,
-                file_size = ?,
-                downloaded_at = ?
-            WHERE meeting_id = ? AND url = ?;
-        """, [
-            (
-                r.get("local_path"),
-                r.get("download_status", "downloaded"),
-                r.get("file_size"),
-                r.get("downloaded_at") or (datetime.now().strftime("%Y-%m-%d %H:%M:%S") if r.get("download_status") == "downloaded" else None),
-                r.get("meeting_id"),
-                r.get("url")
-            )
-            for r in records
-        ])
-        conn.commit()
-        return True
-    except Exception as e:
-        conn.rollback()
-        print(f"[ERROR] Failed to update materials download batch: {e}", file=sys.stderr)
-        return False
-    finally:
-        conn.close()
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            cur.executemany("""
+                UPDATE materials
+                SET local_path = ?,
+                    download_status = ?,
+                    file_size = ?,
+                    downloaded_at = ?
+                WHERE meeting_id = ? AND url = ?;
+            """, [
+                (
+                    r.get("local_path"),
+                    r.get("download_status", "downloaded"),
+                    r.get("file_size"),
+                    r.get("downloaded_at") or (datetime.now().strftime("%Y-%m-%d %H:%M:%S") if r.get("download_status") == "downloaded" else None),
+                    r.get("meeting_id"),
+                    r.get("url")
+                )
+                for r in records
+            ])
+            conn.commit()
+            return True
+        except sqlite3.Error as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to update materials download batch: {e}", file=sys.stderr)
+            return False
 
 
 def update_council_materials_download_batch(
@@ -676,35 +490,33 @@ def update_council_materials_download_batch(
     if not ensure_database(db_path):
         return False
 
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
-    try:
-        cur.executemany("""
-            UPDATE council_materials
-            SET local_path = ?,
-                download_status = ?,
-                file_size = ?,
-                downloaded_at = ?
-            WHERE council_id = ? AND url = ?;
-        """, [
-            (
-                r.get("local_path"),
-                r.get("download_status", "downloaded"),
-                r.get("file_size"),
-                r.get("downloaded_at") or (datetime.now().strftime("%Y-%m-%d %H:%M:%S") if r.get("download_status") == "downloaded" else None),
-                r.get("council_id"),
-                r.get("url")
-            )
-            for r in records
-        ])
-        conn.commit()
-        return True
-    except Exception as e:
-        conn.rollback()
-        print(f"[ERROR] Failed to update council materials download batch: {e}", file=sys.stderr)
-        return False
-    finally:
-        conn.close()
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            cur.executemany("""
+                UPDATE council_materials
+                SET local_path = ?,
+                    download_status = ?,
+                    file_size = ?,
+                    downloaded_at = ?
+                WHERE council_id = ? AND url = ?;
+            """, [
+                (
+                    r.get("local_path"),
+                    r.get("download_status", "downloaded"),
+                    r.get("file_size"),
+                    r.get("downloaded_at") or (datetime.now().strftime("%Y-%m-%d %H:%M:%S") if r.get("download_status") == "downloaded" else None),
+                    r.get("council_id"),
+                    r.get("url")
+                )
+                for r in records
+            ])
+            conn.commit()
+            return True
+        except sqlite3.Error as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to update council materials download batch: {e}", file=sys.stderr)
+            return False
 
 
 def get_materials_download_summary(db_path: Path = DEFAULT_DB_PATH) -> Dict[str, Any]:
@@ -712,10 +524,8 @@ def get_materials_download_summary(db_path: Path = DEFAULT_DB_PATH) -> Dict[str,
     if not ensure_database(db_path):
         return {}
 
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    try:
+    with open_db(db_path, row_factory=sqlite3.Row) as conn:
+        cur = conn.cursor()
         # Meeting materials
         m_rows = cur.execute("""
             SELECT COALESCE(download_status, 'pending') AS status,
@@ -756,8 +566,6 @@ def get_materials_download_summary(db_path: Path = DEFAULT_DB_PATH) -> Dict[str,
                     summary["pendingCount"] += vals["count"]
 
         return summary
-    finally:
-        conn.close()
 
 
 def load_admin_full_data_from_db(db_path: Path = DEFAULT_DB_PATH) -> Dict[str, Any]:
@@ -769,16 +577,10 @@ def load_admin_full_data_from_db(db_path: Path = DEFAULT_DB_PATH) -> Dict[str, A
     if not ensure_database(db_path):
         return {}
 
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-
-    try:
-        data = _load_dataset_from_db(cur, include_pmm_details=True)
-        data["downloadSummary"] = get_materials_download_summary(db_path=db_path)
-        return data
-    finally:
-        conn.close()
+    with open_db(db_path, row_factory=sqlite3.Row) as conn:
+        data = _load_dataset_from_db(conn.cursor(), include_pmm_details=True)
+    data["downloadSummary"] = get_materials_download_summary(db_path=db_path)
+    return data
 
 # ---------------------------------------------------------------------------
 # Drop 80: Dedicated Rejected Councils (Single Source of Truth in SQLite)
@@ -792,33 +594,17 @@ def load_rejected_councils_from_db(db_path: Path = DEFAULT_DB_PATH) -> List[Dict
     if not ensure_database(db_path):
         return []
 
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
     try:
-        rows = cur.execute("""
-            SELECT id, name, ministry, category, official_url, rejected_at, reason
-            FROM rejected_councils
-            ORDER BY id ASC;
-        """).fetchall()
-
-        result = []
-        for r in rows:
-            result.append({
-                "id": r["id"],
-                "name": r["name"],
-                "ministry": r["ministry"] or "",
-                "category": r["category"] or "COUNCIL",
-                "officialUrl": r["official_url"] or "",
-                "rejectedAt": r["rejected_at"] or "",
-                "reason": r["reason"] or ""
-            })
-        return result
-    except Exception as e:
+        with open_db(db_path, row_factory=sqlite3.Row) as conn:
+            rows = conn.execute("""
+                SELECT id, name, ministry, category, official_url, rejected_at, reason
+                FROM rejected_councils
+                ORDER BY id ASC;
+            """).fetchall()
+            return [row_to_rejected_council_dict(r) for r in rows]
+    except sqlite3.Error as e:
         print(f"[WARN] Failed to load rejected councils from DB: {e}", file=sys.stderr)
         return []
-    finally:
-        conn.close()
 
 
 def save_rejected_councils_to_db(
@@ -833,44 +619,32 @@ def save_rejected_councils_to_db(
     if not ensure_database(db_path):
         return False
 
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
-    try:
-        cur.execute("BEGIN TRANSACTION;")
-        cur.execute("DELETE FROM rejected_councils;")
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            cur.execute("BEGIN TRANSACTION;")
+            cur.execute("DELETE FROM rejected_councils;")
+            rows_to_insert = [
+                rejected_council_dict_to_params(item)
+                for item in rejected_list
+                if item.get("id", "").strip()
+            ]
+            cur.executemany("""
+                INSERT INTO rejected_councils (
+                    id, name, ministry, category, official_url, rejected_at, reason
+                ) VALUES (?, ?, ?, ?, ?, ?, ?);
+            """, rows_to_insert)
 
-        rows_to_insert = []
-        for item in rejected_list:
-            cid = item.get("id", "").strip()
-            if not cid:
-                continue
-            name = item.get("name", "")
-            ministry = item.get("ministry") or (cid.split("-")[0].upper() if "-" in cid else "")
-            category = item.get("category") or "COUNCIL"
-            url = item.get("officialUrl") or item.get("url") or ""
-            rejected_at = item.get("rejectedAt") or ""
-            reason = item.get("reason") or ""
-            rows_to_insert.append((cid, name, ministry, category, url, rejected_at, reason))
-
-        cur.executemany("""
-            INSERT INTO rejected_councils (
-                id, name, ministry, category, official_url, rejected_at, reason
-            ) VALUES (?, ?, ?, ?, ?, ?, ?);
-        """, rows_to_insert)
-
-        # Synchronize admin_configs for backward compatibility
-        cur.execute(
-            "INSERT OR REPLACE INTO admin_configs (key, value_json) VALUES (?, ?);",
-            ("rejectedCouncils", json.dumps(rejected_list, ensure_ascii=False))
-        )
-
-        conn.commit()
-    except Exception as e:
-        conn.rollback()
-        print(f"[ERROR] Failed to save rejected councils to DB: {e}", file=sys.stderr)
-        return False
-    finally:
-        conn.close()
+            # Synchronize admin_configs for backward compatibility
+            cur.execute(
+                "INSERT OR REPLACE INTO admin_configs (key, value_json) VALUES (?, ?);",
+                ("rejectedCouncils", json.dumps(rejected_list, ensure_ascii=False))
+            )
+            conn.commit()
+        except sqlite3.Error as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to save rejected councils to DB: {e}", file=sys.stderr)
+            return False
 
     if export:
         if Path(db_path).resolve() == DEFAULT_DB_PATH.resolve():
@@ -893,28 +667,26 @@ def add_rejected_council_to_db(
     if not ensure_database(db_path):
         return False
 
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
-    try:
-        name = council_data.get("name", "") or cid
-        ministry = council_data.get("ministry") or (cid.split("-")[0].upper() if "-" in cid else "")
-        category = council_data.get("category") or "COUNCIL"
-        url = council_data.get("officialUrl") or council_data.get("url") or ""
-        rejected_at = council_data.get("rejectedAt") or time.strftime("%Y-%m-%d")
-        reason = council_data.get("reason") or "Admin rejected council"
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            name = council_data.get("name", "") or cid
+            ministry = council_data.get("ministry") or (cid.split("-")[0].upper() if "-" in cid else "")
+            category = council_data.get("category") or "COUNCIL"
+            url = council_data.get("officialUrl") or council_data.get("url") or ""
+            rejected_at = council_data.get("rejectedAt") or time.strftime("%Y-%m-%d")
+            reason = council_data.get("reason") or "Admin rejected council"
 
-        cur.execute("""
-            INSERT OR REPLACE INTO rejected_councils (
-                id, name, ministry, category, official_url, rejected_at, reason
-            ) VALUES (?, ?, ?, ?, ?, ?, ?);
-        """, (cid, name, ministry, category, url, rejected_at, reason))
-        conn.commit()
-    except Exception as e:
-        conn.rollback()
-        print(f"[ERROR] Failed to add rejected council to DB: {e}", file=sys.stderr)
-        return False
-    finally:
-        conn.close()
+            cur.execute("""
+                INSERT OR REPLACE INTO rejected_councils (
+                    id, name, ministry, category, official_url, rejected_at, reason
+                ) VALUES (?, ?, ?, ?, ?, ?, ?);
+            """, (cid, name, ministry, category, url, rejected_at, reason))
+            conn.commit()
+        except sqlite3.Error as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to add rejected council to DB: {e}", file=sys.stderr)
+            return False
 
     if export:
         if Path(db_path).resolve() == DEFAULT_DB_PATH.resolve():
@@ -937,17 +709,15 @@ def delete_rejected_council_from_db(
     if not ensure_database(db_path):
         return False
 
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
-    try:
-        cur.execute("DELETE FROM rejected_councils WHERE id = ?;", (target_id,))
-        conn.commit()
-    except Exception as e:
-        conn.rollback()
-        print(f"[ERROR] Failed to delete rejected council from DB: {e}", file=sys.stderr)
-        return False
-    finally:
-        conn.close()
+    with open_db(db_path) as conn:
+        cur = conn.cursor()
+        try:
+            cur.execute("DELETE FROM rejected_councils WHERE id = ?;", (target_id,))
+            conn.commit()
+        except sqlite3.Error as e:
+            conn.rollback()
+            print(f"[ERROR] Failed to delete rejected council from DB: {e}", file=sys.stderr)
+            return False
 
     if export:
         if Path(db_path).resolve() == DEFAULT_DB_PATH.resolve():
@@ -965,13 +735,9 @@ def get_rejected_identifiers_from_db(
     if not ensure_database(db_path):
         return set(), set(), set()
 
-    conn = sqlite3.connect(str(db_path))
-    cur = conn.cursor()
     try:
-        rows = cur.execute("""
-            SELECT id, name, official_url FROM rejected_councils;
-        """).fetchall()
-
+        with open_db(db_path) as conn:
+            rows = conn.execute("SELECT id, name, official_url FROM rejected_councils;").fetchall()
         rej_ids = set()
         rej_names = set()
         rej_urls = set()
@@ -983,11 +749,9 @@ def get_rejected_identifiers_from_db(
             if r[2]:
                 rej_urls.add(r[2].strip().rstrip("/"))
         return rej_ids, rej_names, rej_urls
-    except Exception as e:
+    except sqlite3.Error as e:
         print(f"[WARN] Failed to get rejected identifiers from DB: {e}", file=sys.stderr)
         return set(), set(), set()
-    finally:
-        conn.close()
 
 
 def toggle_manual_lock_in_db(

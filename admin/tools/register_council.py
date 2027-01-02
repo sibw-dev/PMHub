@@ -80,7 +80,9 @@ def register_council_data(
     if not validate_council_id(c_id):
         raise ValueError(f"Invalid council_id format: '{c_id}'. Must be '{{ministry}}-{{slug}}' with exactly 1 hyphen.")
 
-    conn = sqlite3.connect(db_path)
+    from pathlib import Path
+    from db.io_helpers import open_db_connection
+    conn = open_db_connection(Path(db_path))
     cur = conn.cursor()
 
     try:

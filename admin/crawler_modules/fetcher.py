@@ -168,7 +168,7 @@ def safe_emit_log(msg):
             enc = getattr(sys.stdout, 'encoding', None) or 'utf-8'
             sys.stdout.write(msg.encode(enc, errors='replace').decode(enc) + '\n')
             sys.stdout.flush()
-        except Exception:
+        except (OSError, UnicodeEncodeError, ValueError):
             pass
 
     with _LOG_HANDLE_LOCK:
@@ -179,7 +179,7 @@ def safe_emit_log(msg):
                 try:
                     handle.write(log_line)
                     handle.flush()
-                except Exception:
+                except (OSError, ValueError):
                     pass
 
 def _get_host_interval(host):
@@ -293,7 +293,7 @@ def _get_ssl_context():
     try:
         import certifi
         ctx.load_verify_locations(cafile=certifi.where())
-    except Exception:
+    except (ImportError, OSError, ssl.SSLError):
         pass
     _SSL_CONTEXT = ctx
     return _SSL_CONTEXT
@@ -339,7 +339,7 @@ def is_s3_or_cdn_not_found(status_code, body_bytes=b"", body_text=""):
     if body_bytes:
         try:
             check_targets.append(body_bytes.decode('utf-8', errors='replace').lower())
-        except Exception:
+        except (UnicodeDecodeError, AttributeError):
             pass
     keywords = [
         "指定されたページまたはファイルは存在しません",

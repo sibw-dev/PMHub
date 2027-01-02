@@ -11,6 +11,7 @@
 import unittest
 import sys
 import os
+import sqlite3
 import io
 import time
 import threading
@@ -623,7 +624,7 @@ class TestCrawlerIncremental(unittest.TestCase):
                  "totalExtractedMaterials": 1,
                  "extractedDates": [today_str]
              }), \
-             patch('sqlite3.connect', side_effect=RuntimeError("skip local db in unit test")), \
+             patch('sqlite3.connect', side_effect=sqlite3.OperationalError("skip local db in unit test")), \
              patch('sys.stdout', new_callable=io.StringIO):
             crawler.run_ministry_news_discovery(ministry="TEST", skip_download=True)
 

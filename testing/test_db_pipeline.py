@@ -496,6 +496,100 @@ class TestDbPipeline(unittest.TestCase):
         with self.assertRaises(ValueError):
             toggle_manual_lock_in_db("test-c1", "invalid_type", True, db_path=self.db_path, run_export=False)
 
+    def test_mappers_roundtrip_and_no_raw_sqlite_connect(self):
+        """RF-2 / RF-6: mappers.py 双方向変換の完全性と admin/db 配下での生 sqlite3.connect 排除検証"""
+        import re
+        from db import mappers
+
+        # 1. crawl_statuses
+        cs_in = {
+            "lastAttempt": "2027/01/02 10:00",
+            "result": "success",
+            "resultReason": "ok",
+            "extractionMethod": "rule",
+            "materialsCount": 3,
+            "datesCount": 2,
+            "failureReason": "",
+            "consecutiveFailures": 0,
+            "manualLockActive": True,
+        }
+        cs_p = mappers.crawl_status_dict_to_params("fsa-test", cs_in)
+        cs_row = {
+            "last_attempt": cs_p[1], "result": cs_p[2], "result_reason": cs_p[3],
+            "extraction_method": cs_p[4], "materials_count": cs_p[5], "dates_count": cs_p[6],
+            "failure_reason": cs_p[7], "consecutive_failures": cs_p[8], "manual_lock_active": cs_p[9],
+        }
+        self.assertEqual(mappers.row_to_crawl_status_dict(cs_row), cs_in)
+
+        # 2. councils
+        c_in = {
+            "id": "fsa-test", "ministry": "FSA", "category": "COUNCIL", "name": "テスト会議体",
+            "officialUrl": "https://www.fsa.go.jp/singi/test/", "pastYearCount": 4,
+            "manualLock": True, "isNewlyDiscovered": True,
+            "discoveredAt": "2027/01/02", "discoverySource": "rule",
+        }
+        c_p = mappers.council_dict_to_params(c_in)
+        c_row = {
+            "id": c_p[0], "ministry": c_p[1], "category": c_p[2], "name": c_p[3],
+            "official_url": c_p[4], "archive_url": c_p[5], "description": c_p[6],
+            "past_year_count": c_p[7], "is_closed": c_p[8], "closed_reason": c_p[9],
+            "manual_lock": c_p[10], "is_newly_discovered": c_p[11],
+            "discovered_at": c_p[12], "discovery_source": c_p[13],
+        }
+        self.assertEqual(mappers.row_to_council_dict(c_row), c_in)
+
+        # 3. meetings & materials (PMM付き)
+        m_in = {
+            "id": "fsa-test-20270102-001", "councilId": "fsa-test", "name": "第1回", "date": "2027/01/02",
+            "round": 1, "officialUrl": "https://www.fsa.go.jp/singi/test/001.html",
+            "summary": "要約", "tags": ["AI"], "manualLock": True, "materials": [],
+        }
+        m_p = mappers.meeting_dict_to_params(m_in)
+        m_row = {
+            "id": m_p[0], "council_id": m_p[1], "name": m_p[2], "date": m_p[3],
+            "round": m_p[4], "official_url": m_p[5], "summary": m_p[6],
+            "tags_json": m_p[7], "is_date_unconfirmed": m_p[8], "is_newly_discovered": m_p[9],
+            "discovered_at": m_p[10], "last_updated_from_crawl": m_p[11], "manual_lock": m_p[12],
+        }
+        self.assertEqual(mappers.row_to_meeting_dict(m_row), m_in)
+
+        mat_row = {
+            "name": "資料1", "url": "https://www.fsa.go.jp/a.pdf", "type": "HTML",
+            "is_private": 1, "manual_lock": 1, "local_path": "local_docs/a.pdf",
+            "download_status": "downloaded", "file_size": 123, "downloaded_at": "2027-01-02",
+        }
+        self.assertEqual(
+            mappers.row_to_material_dict(mat_row, include_pmm=True),
+            {
+                "name": "資料1", "url": "https://www.fsa.go.jp/a.pdf", "type": "HTML",
+                "isPrivate": True, "manualLock": True, "localPath": "local_docs/a.pdf",
+                "downloadStatus": "downloaded", "fileSize": 123, "downloadedAt": "2027-01-02",
+            },
+        )
+
+        # 4. rejected_councils
+        rc_in = {
+            "id": "fsa-rej", "name": "却下会議", "ministry": "FSA", "category": "COUNCIL",
+            "officialUrl": "https://www.fsa.go.jp/rej/", "rejectedAt": "2027-01-02", "reason": "noise",
+        }
+        rc_p = mappers.rejected_council_dict_to_params(rc_in)
+        rc_row = {
+            "id": rc_p[0], "name": rc_p[1], "ministry": rc_p[2], "category": rc_p[3],
+            "official_url": rc_p[4], "rejected_at": rc_p[5], "reason": rc_p[6],
+        }
+        self.assertEqual(mappers.row_to_rejected_council_dict(rc_row), rc_in)
+
+        # 5. admin/ 全域で io_helpers.py 以外に生の sqlite3.connect( が残っていないこと
+        admin_dir = Path(__file__).resolve().parent.parent / "admin"
+        offenders = []
+        for py_path in sorted(admin_dir.rglob("*.py")):
+            if py_path.name == "io_helpers.py" or "__pycache__" in py_path.parts:
+                continue
+            txt = py_path.read_text(encoding="utf-8")
+            if re.search(r'\bsqlite3\.connect\s*\(', txt):
+                offenders.append(str(py_path.relative_to(admin_dir)))
+        self.assertEqual(offenders, [], f"Raw sqlite3.connect found outside io_helpers.py: {offenders}")
+
 
 if __name__ == "__main__":
     unittest.main()

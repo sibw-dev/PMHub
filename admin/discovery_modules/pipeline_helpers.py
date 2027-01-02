@@ -390,13 +390,13 @@ def persist_discovered_councils_and_sync(
     from db.sync_from_json import sync_database, DEFAULT_DB_PATH
     from db.seed_db import seed_db
     from db.export_data import export_data
+    from db.io_helpers import open_db
 
     if DEFAULT_DB_PATH.exists():
         print("[DB SYNC] SQLite マスターDB (admin/pmhub.db) への非破壊差分同期を実行中...")
         sync_database(dry_run=False, verbose=False)
         if newly_added_rules:
-            conn_rule = sqlite3.connect(str(DEFAULT_DB_PATH))
-            try:
+            with open_db(DEFAULT_DB_PATH) as conn_rule:
                 with conn_rule:
                     for r_cid, r_def in newly_added_rules.items():
                         conn_rule.execute(
@@ -407,8 +407,6 @@ def persist_discovered_councils_and_sync(
                             """,
                             (r_cid, json.dumps(r_def, ensure_ascii=False)),
                         )
-            finally:
-                conn_rule.close()
     else:
         print("[DB SYNC] 初回SQLite マスターDB構築を実行中...")
         seed_db()

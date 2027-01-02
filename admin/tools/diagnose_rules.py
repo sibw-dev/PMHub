@@ -128,12 +128,9 @@ def diagnose_councils(
         params.append(ministry.strip().upper())
     sql += " ORDER BY CASE cs.result WHEN 'failed' THEN 0 ELSE 1 END, c.ministry, c.id"
 
-    conn = sqlite3.connect(str(db_p))
-    conn.row_factory = sqlite3.Row
-    try:
+    from db.io_helpers import open_db
+    with open_db(db_p, row_factory=sqlite3.Row) as conn:
         rows = conn.execute(sql, params).fetchall()
-    finally:
-        conn.close()
 
     fetcher = None
     if fetch_live:
@@ -187,9 +184,9 @@ def apply_recommended_templates(
     if not targets:
         return 0
 
-    conn = sqlite3.connect(str(db_path))
+    from db.io_helpers import open_db
     updated = 0
-    try:
+    with open_db(db_path) as conn:
         with conn:
             for it in targets:
                 cid = it["council_id"]
@@ -198,7 +195,7 @@ def apply_recommended_templates(
                 if row and row[0]:
                     try:
                         rule_obj = json.loads(row[0])
-                    except Exception:
+                    except (json.JSONDecodeError, TypeError, ValueError):
                         rule_obj = {}
                 rule_obj["template"] = it["recommended_template"]
                 conn.execute(
@@ -212,8 +209,6 @@ def apply_recommended_templates(
                     (cid, json.dumps(rule_obj, ensure_ascii=False)),
                 )
                 updated += 1
-    finally:
-        conn.close()
 
     if updated > 0 and export_after:
         from db.export_data import export_data

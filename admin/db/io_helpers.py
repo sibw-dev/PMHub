@@ -23,6 +23,21 @@ DEFAULT_DB_PATH = BASE_DIR / "admin" / "pmhub.db"
 _ARCHIVE_SHARD_RE = re.compile(r"data_archive_(\d+)\.json$")
 
 
+def open_db_connection(
+    db_path: Path = DEFAULT_DB_PATH,
+    timeout: float = 30.0,
+    row_factory: Any = None,
+    foreign_keys: bool = True,
+) -> sqlite3.Connection:
+    """Create and configure a raw SQLite connection (caller must close)."""
+    conn = sqlite3.connect(str(db_path), timeout=timeout)
+    if foreign_keys:
+        conn.execute("PRAGMA foreign_keys = ON;")
+    if row_factory is not None:
+        conn.row_factory = row_factory
+    return conn
+
+
 @contextmanager
 def open_db(
     db_path: Path = DEFAULT_DB_PATH,
@@ -31,11 +46,7 @@ def open_db(
     foreign_keys: bool = True,
 ) -> Generator[sqlite3.Connection, None, None]:
     """Open a SQLite connection with consistent timeout, PRAGMA, and cleanup."""
-    conn = sqlite3.connect(str(db_path), timeout=timeout)
-    if foreign_keys:
-        conn.execute("PRAGMA foreign_keys = ON;")
-    if row_factory is not None:
-        conn.row_factory = row_factory
+    conn = open_db_connection(db_path, timeout=timeout, row_factory=row_factory, foreign_keys=foreign_keys)
     try:
         yield conn
     finally:

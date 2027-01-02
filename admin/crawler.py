@@ -9,6 +9,7 @@ docs/data.json の会議体マスター (councils) およびスクレイピン�
 import sys
 import os
 import json
+import sqlite3
 import shutil
 import urllib.request
 import urllib.parse
@@ -265,19 +266,17 @@ def load_ministry_and_host_configs_from_db(db_path=None, data=None):
         target_db = db_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "pmhub.db")
         if os.path.exists(target_db):
             try:
-                import sqlite3
-                conn = sqlite3.connect(target_db)
-                cur = conn.cursor()
-                rows = dict(cur.execute(
-                    "SELECT key, value_json FROM admin_configs WHERE key IN ('ministries', 'crawlerConfig');"
-                ).fetchall())
-                conn.close()
+                from db.io_helpers import open_db
+                with open_db(target_db) as conn:
+                    rows = dict(conn.execute(
+                        "SELECT key, value_json FROM admin_configs WHERE key IN ('ministries', 'crawlerConfig');"
+                    ).fetchall())
                 if not ministries_cfg and "ministries" in rows:
                     ministries_cfg = json.loads(rows["ministries"])
                 if not crawler_cfg and "crawlerConfig" in rows:
                     crawler_cfg = json.loads(rows["crawlerConfig"])
-            except Exception:
-                pass
+            except (sqlite3.Error, json.JSONDecodeError, ValueError, OSError) as e:
+                print(f"[DEBUG] admin_configs load skipped: {e}", file=sys.stderr)
 
     new_domains = {}
     new_portals = {}
@@ -368,16 +367,14 @@ def load_ministry_and_host_configs_from_db(db_path=None, data=None):
         target_db = db_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "pmhub.db")
         if os.path.exists(target_db):
             try:
-                import sqlite3
-                conn = sqlite3.connect(target_db)
-                cur = conn.cursor()
-                for (r_json,) in cur.execute("SELECT rule_json FROM scraping_rules WHERE rule_json LIKE '%material_dir_prefix_map%';"):
-                    r_obj = json.loads(r_json)
-                    if isinstance(r_obj.get("material_dir_prefix_map"), dict):
-                        new_dir_prefix_map.update(r_obj["material_dir_prefix_map"])
-                conn.close()
-            except Exception:
-                pass
+                from db.io_helpers import open_db
+                with open_db(target_db) as conn:
+                    for (r_json,) in conn.execute("SELECT rule_json FROM scraping_rules WHERE rule_json LIKE '%material_dir_prefix_map%';"):
+                        r_obj = json.loads(r_json)
+                        if isinstance(r_obj.get("material_dir_prefix_map"), dict):
+                            new_dir_prefix_map.update(r_obj["material_dir_prefix_map"])
+            except (sqlite3.Error, json.JSONDecodeError, ValueError, OSError) as e:
+                print(f"[DEBUG] material_dir_prefix_map load skipped: {e}", file=sys.stderr)
     _MATERIAL_DIR_PREFIX_MAP.clear()
     _MATERIAL_DIR_PREFIX_MAP.update(new_dir_prefix_map)
 
@@ -1232,7 +1229,8 @@ def run_meeting_crawler(
             import sqlite3
             db_path = os.path.join(os.path.dirname(__file__), "pmhub.db")
             if os.path.exists(db_path):
-                conn = sqlite3.connect(db_path)
+                from db.io_helpers import open_db_connection
+                conn = open_db_connection(db_path)
                 with conn:
                     if partial_cids is not None:
                         if partial_cids:
@@ -1262,8 +1260,8 @@ def run_meeting_crawler(
                         else:
                             conn.execute("UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1;")
                 conn.close()
-        except Exception:
-            pass
+        except sqlite3.Error as e_rst:
+            emit(f"[WARN] 新着フラグリセットDB更新をスキップ: {e_rst}")
 
         # クロール開始時に lastCrawlTime を即時更新・バックアップ保存
         data["lastCrawlTime"] = now_str
@@ -1621,7 +1619,8 @@ def run_ministry_news_discovery(progress_callback=None, stop_event=None, ministr
             import sqlite3
             db_path = os.path.join(os.path.dirname(__file__), "pmhub.db")
             if os.path.exists(db_path):
-                conn = sqlite3.connect(db_path)
+                from db.io_helpers import open_db_connection
+                conn = open_db_connection(db_path)
                 with conn:
                     if partial_cids is not None:
                         if partial_cids:
@@ -1651,8 +1650,8 @@ def run_ministry_news_discovery(progress_callback=None, stop_event=None, ministr
                         else:
                             conn.execute("UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1;")
                 conn.close()
-        except Exception:
-            pass
+        except sqlite3.Error as e_rst:
+            emit(f"[WARN] 新着フラグリセットDB更新をスキップ: {e_rst}")
 
         reset_waf_blocked_ministries()
         load_http_conditional_cache()

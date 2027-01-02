@@ -57,36 +57,35 @@ class LLMClient:
         if not self.db_path or not self.db_path.parent.exists():
             return
         try:
-            conn = sqlite3.connect(str(self.db_path))
-            with conn:
-                conn.execute("""
-                    CREATE TABLE IF NOT EXISTS llm_cache (
-                        digest_hash TEXT PRIMARY KEY,
-                        purpose TEXT NOT NULL,
-                        response_json TEXT NOT NULL,
-                        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-                    );
-                """)
-            conn.close()
-        except Exception:
-            pass
+            from db.io_helpers import open_db
+            with open_db(self.db_path) as conn:
+                with conn:
+                    conn.execute("""
+                        CREATE TABLE IF NOT EXISTS llm_cache (
+                            digest_hash TEXT PRIMARY KEY,
+                            purpose TEXT NOT NULL,
+                            response_json TEXT NOT NULL,
+                            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                        );
+                    """)
+        except sqlite3.Error as e:
+            print(f"[DEBUG] LLM cache table init skipped: {e}", file=sys.stderr)
 
     def get_cached_response(self, digest_hash: str, purpose: str = "discovery") -> Optional[Dict[str, Any]]:
         """Return cached JSON response for digest_hash if present in llm_cache."""
         if not digest_hash or not self.db_path or not self.db_path.exists():
             return None
         try:
+            from db.io_helpers import open_db
             self._ensure_cache_table()
-            conn = sqlite3.connect(str(self.db_path))
-            cur = conn.cursor()
-            row = cur.execute(
-                "SELECT response_json FROM llm_cache WHERE digest_hash = ? AND purpose = ?;",
-                (digest_hash, purpose),
-            ).fetchone()
-            conn.close()
+            with open_db(self.db_path) as conn:
+                row = conn.execute(
+                    "SELECT response_json FROM llm_cache WHERE digest_hash = ? AND purpose = ?;",
+                    (digest_hash, purpose),
+                ).fetchone()
             if row and row[0]:
                 return json.loads(row[0])
-        except Exception as e:
+        except (sqlite3.Error, json.JSONDecodeError, ValueError) as e:
             print(f"[WARN] LLM cache read error: {e}", file=sys.stderr)
         return None
 
@@ -95,15 +94,15 @@ class LLMClient:
         if not digest_hash or not self.db_path:
             return
         try:
+            from db.io_helpers import open_db
             self._ensure_cache_table()
-            conn = sqlite3.connect(str(self.db_path))
-            with conn:
-                conn.execute(
-                    "INSERT OR REPLACE INTO llm_cache (digest_hash, purpose, response_json) VALUES (?, ?, ?);",
-                    (digest_hash, purpose, json.dumps(response_data, ensure_ascii=False)),
-                )
-            conn.close()
-        except Exception as e:
+            with open_db(self.db_path) as conn:
+                with conn:
+                    conn.execute(
+                        "INSERT OR REPLACE INTO llm_cache (digest_hash, purpose, response_json) VALUES (?, ?, ?);",
+                        (digest_hash, purpose, json.dumps(response_data, ensure_ascii=False)),
+                    )
+        except sqlite3.Error as e:
             print(f"[WARN] LLM cache write error: {e}", file=sys.stderr)
 
     def can_call(self) -> bool:
