@@ -2626,7 +2626,7 @@
       "category": "COUNCIL",
       "name": "食物アレルギー表示に関するアドバイザー会議",
       "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_005/",
-      "pastYearCount": 0,
+      "pastYearCount": 9,
       "isNewlyDiscovered": true
     },
     {
@@ -2643,7 +2643,8 @@
       "category": "STUDY",
       "name": "食品寄附等に関する官民協議会",
       "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_policy/information/food_loss/conference/#contribution",
-      "pastYearCount": 0
+      "pastYearCount": 6,
+      "isNewlyDiscovered": true
     },
     {
       "id": "caa-review_meeting_005",
@@ -2651,7 +2652,8 @@
       "category": "STUDY",
       "name": "デジタル取引・特定商取引法等検討会",
       "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/",
-      "pastYearCount": 0
+      "pastYearCount": 9,
+      "isNewlyDiscovered": true
     },
     {
       "id": "caa-review_meeting_018",
@@ -2659,7 +2661,7 @@
       "category": "STUDY",
       "name": "栄養機能食品に関する検討会",
       "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_018/",
-      "pastYearCount": 0,
+      "pastYearCount": 3,
       "isNewlyDiscovered": true
     },
     {
@@ -2669,7 +2671,9 @@
       "name": "消費者委員会 生成AI・消費者問題作業部会",
       "officialUrl": "https://www.caa.go.jp",
       "description": "ダークパターン規制、生成AIによる誤情報・悪質商法からの消費者保護、ステマ(ステルスマーケティング)規制の運用評価。",
-      "pastYearCount": 2
+      "pastYearCount": 2,
+      "isClosed": true,
+      "closedReason": "正規URL未設定の重複/プレースホルダー（内閣府消費者委員会 cao-ai_technology_senmon 側で管理）"
     },
     {
       "id": "caa-shokuhin_eisei_kijun",
@@ -2677,7 +2681,8 @@
       "category": "COUNCIL",
       "name": "食品衛生基準審議会",
       "officialUrl": "https://www.caa.go.jp/policies/council/fssc",
-      "pastYearCount": 6
+      "pastYearCount": 6,
+      "isNewlyDiscovered": true
     },
     {
       "id": "caa-shokuhin_loss_sakugen",
@@ -20244,7 +20249,7 @@
       "ministry": "MOFA",
       "category": "COUNCIL",
       "name": "外務人事審議会",
-      "officialUrl": "https://www.mofa.go.jp/mofaj/annai/shingikai/jinji/index.html",
+      "officialUrl": "https://www.mofa.go.jp/mofaj/annai/shingikai/jinji/kaigogaiyo/index.html",
       "pastYearCount": 2
     },
     {
@@ -20254,7 +20259,9 @@
       "name": "海外交流審議会",
       "officialUrl": "https://warp.da.ndl.go.jp/info:ndljp/pid/283990/www.mofa.go.jp/mofaj/annai/shingikai/koryu/index.html",
       "description": "海外交流審議会に関する調査審議・検討を行う。",
-      "pastYearCount": 0
+      "pastYearCount": 0,
+      "isClosed": true,
+      "closedReason": "2008年終了の旧審議会（WARPアーカイブURLのため定常クロール対象外）"
     },
     {
       "id": "moj-1173",
@@ -20286,7 +20293,8 @@
       "category": "HQ",
       "name": "ODR推進会議",
       "officialUrl": "https://www.moj.go.jp/shingi1/shingi04200001_00005.html",
-      "pastYearCount": 1
+      "pastYearCount": 11,
+      "isNewlyDiscovered": true
     },
     {
       "id": "moj-1196",
@@ -20399,7 +20407,8 @@
       "category": "STUDY_GROUP",
       "name": "不法行為法制の在り方に関する研究会",
       "officialUrl": "https://www.moj.go.jp/MINJI/minji07_00417.html",
-      "pastYearCount": 0
+      "pastYearCount": 4,
+      "isNewlyDiscovered": true
     },
     {
       "id": "moj-hanzai_higai_bengoshi",
@@ -20424,7 +20433,8 @@
       "category": "SECTION",
       "name": "法制審議会ー民事訴訟法（証拠収集等関係）部会",
       "officialUrl": "https://www.moj.go.jp/shingi1/housei02_003007_00021.html",
-      "pastYearCount": 0
+      "pastYearCount": 2,
+      "isNewlyDiscovered": true
     },
     {
       "id": "moj-housei_kaisha",
@@ -20433,7 +20443,8 @@
       "name": "法制審議会 会社法制(株式・株主総会等関係)部会",
       "officialUrl": "https://www.moj.go.jp/shingi1/housei02_003007_00014.html",
       "description": "法制審議会 会社法制(株式・株主総会等関係)部会に関する調査審議・検討を行う。",
-      "pastYearCount": 21
+      "pastYearCount": 23,
+      "isNewlyDiscovered": true
     },
     {
       "id": "moj-housei_keiji",
@@ -20802,15 +20813,6 @@
       "name": "ストーカー行為等の規制等の在り方に関する有識者検討会",
       "officialUrl": "https://www.npa.go.jp/bureau/safetylife/stalker/index.html",
       "pastYearCount": 0
-    },
-    {
-      "id": "npsc-briefing",
-      "ministry": "NPSC",
-      "category": "COMMITTEE",
-      "name": "国家公安委員会",
-      "officialUrl": "https://www.npsc.go.jp/notice/briefing/index.html",
-      "pastYearCount": 0,
-      "isNewlyDiscovered": true
     },
     {
       "id": "npsc-teirei",
@@ -21414,8 +21416,9 @@
       "ministry": "RA",
       "category": "TASKFORCE",
       "name": "原子力災害による風評被害を含む影響への対策タスクフォース",
-      "officialUrl": "https://www.reconstruction.go.jp/topics/cat-11/cat-41/cat-136/cat-137/202609111430089949/",
-      "pastYearCount": 0
+      "officialUrl": "https://www.reconstruction.go.jp/topics/main-cat1/sub-cat1-4/20131121192410.html",
+      "pastYearCount": 19,
+      "isNewlyDiscovered": true
     },
     {
       "id": "ra-fukko_suishin",
@@ -24495,6 +24498,58 @@
       ]
     },
     {
+      "id": "moj-fuhoukoui_hosei-20261223-004",
+      "councilId": "moj-fuhoukoui_hosei",
+      "name": "不法行為法制の在り方に関する研究会第4回(令和8年12月23日)",
+      "date": "2026/12/23",
+      "officialUrl": "https://www.moj.go.jp/MINJI/minji07_00425.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.moj.go.jp/content/001478827.pdf"
+        },
+        {
+          "name": "資料4-1 不法行為法制の在り方に関する検討事項(4)(失火責任法に関する規律)",
+          "url": "https://www.moj.go.jp/content/001478828.pdf"
+        },
+        {
+          "name": "資料4-2 不法行為法制の在り方に関する検討事項(4)(因果関係・共同不法行為に関する規律)",
+          "url": "https://www.moj.go.jp/content/001478829.pdf"
+        }
+      ]
+    },
+    {
+      "id": "moj-housei_kaisha-20261223-021",
+      "councilId": "moj-housei_kaisha",
+      "name": "第21回 法制審議会 会社法制(株式・株主総会等関係)部会",
+      "date": "2026/12/23",
+      "officialUrl": "https://www.moj.go.jp/shingi1/shingi04900001_00348.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "会社法制(株式・株主総会等関係)の見直しに関する要綱案(案)",
+          "url": "https://www.moj.go.jp/content/001479110.pdf"
+        },
+        {
+          "name": "会社法制(株式・株主総会等関係)の見直しに関する要綱案(案)についての補足説明",
+          "url": "https://www.moj.go.jp/content/001479111.pdf"
+        },
+        {
+          "name": "株主提案権の行使期限の見直しについて",
+          "url": "https://www.moj.go.jp/content/001479112.pdf"
+        },
+        {
+          "name": "附帯決議(案)",
+          "url": "https://www.moj.go.jp/content/001479113.pdf"
+        },
+        {
+          "name": "法制審議会会社法制(株式・株主総会等関係)部会委員等名簿",
+          "url": "https://www.moj.go.jp/content/001479114.pdf"
+        }
+      ]
+    },
+    {
       "id": "aca-kokugo_gengo-20261222-018",
       "councilId": "aca-kokugo_gengo",
       "name": "第18回 文化審議会国語分科会 言語資源小委員会",
@@ -25481,6 +25536,52 @@
         {
           "name": "産業統計部会の審議状況について(報告)「農業経営統計調査」",
           "url": "https://www.soumu.go.jp/main_content/001107399.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-3051-20261221-009",
+      "councilId": "caa-3051",
+      "name": "第9回食物アレルギー表示に関するアドバイザー会議(2026年12月21日)",
+      "date": "2026/12/21",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_005/048374.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_01.pdf"
+        },
+        {
+          "name": "構成員名簿",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_02.pdf"
+        },
+        {
+          "name": "【資料1~3】第9回食物アレルギー表示に関するアドバイザー会議",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_03.pdf"
+        },
+        {
+          "name": "【資料4~6】(報告事項)第9回食物アレルギー表示に関するアドバイザー会議",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_04.pdf"
+        },
+        {
+          "name": "(参考資料1)申合せ事項",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_05.pdf"
+        },
+        {
+          "name": "(参考資料2)令和8年度第3回食品表示懇談会【資料1】デジタル代替可能な表示事項の検討(議論の進め方)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_06.pdf"
+        },
+        {
+          "name": "(参考資料3)令和8年度第3回食品表示懇談会【資料2】デジタル代替可能な表示事項の検討(1.食品表示制度の全体的な枠組み)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_07.pdf"
+        },
+        {
+          "name": "(参考資料4)令和8年度第3回食品表示懇談会【資料3】デジタル代替可能な表示事項の検討(2.表示事項ごとのデジタル代替の可否のうち「安全」に関する表示事項)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_08.pdf"
+        },
+        {
+          "name": "(参考資料5)特定原材料に準ずるものの対象の考え方",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_261218_11.pdf"
         }
       ]
     },
@@ -28358,6 +28459,28 @@
         {
           "name": "前回作業班の議事概要",
           "url": "https://www.soumu.go.jp/main_content/001105943.pdf"
+        }
+      ]
+    },
+    {
+      "id": "moj-housei02_003007_00021-20261211-002",
+      "councilId": "moj-housei02_003007_00021",
+      "name": "第2回 法制審議会ー民事訴訟法（証拠収集等関係）部会",
+      "date": "2026/12/11",
+      "officialUrl": "https://www.moj.go.jp/shingi1/shingi04900001_00347.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "証拠等の収集手続に関する規律の見直しに関する検討(1)",
+          "url": "https://www.moj.go.jp/content/001477834.pdf"
+        },
+        {
+          "name": "当事者照会制度と早期開示命令制度の統合提案",
+          "url": "https://www.moj.go.jp/content/001477836.pdf"
+        },
+        {
+          "name": "法制審議会民事訴訟法(証拠収集等関係)部会委員等名簿",
+          "url": "https://www.moj.go.jp/content/001477837.pdf"
         }
       ]
     },
@@ -32361,6 +32484,32 @@
       ]
     },
     {
+      "id": "moj-fuhoukoui_hosei-20261130-003",
+      "councilId": "moj-fuhoukoui_hosei",
+      "name": "不法行為法制の在り方に関する研究会第3回(令和8年11月30日)",
+      "date": "2026/11/30",
+      "officialUrl": "https://www.moj.go.jp/MINJI/minji07_00423.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.moj.go.jp/content/001475496.pdf"
+        },
+        {
+          "name": "資料3 不法行為法制の在り方に関する検討事項(3)(不法行為に基づく損害及びその賠償額等に関する規律)",
+          "url": "https://www.moj.go.jp/content/001475497.pdf"
+        },
+        {
+          "name": "委員提出資料1-1",
+          "url": "https://www.moj.go.jp/content/001475515.pdf"
+        },
+        {
+          "name": "委員提出資料1-2",
+          "url": "https://www.moj.go.jp/content/001475516.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-kisei_kaikaku-20261127-s32",
       "councilId": "cao-kisei_kaikaku",
       "name": "規制改革推進会議:会議結果",
@@ -33920,6 +34069,32 @@
         {
           "name": "参考資料1 行政通則法的観点からの AI 利活用調査研究会(第 10 回)議事概要",
           "url": "https://www.soumu.go.jp/main_content/001103030.pdf"
+        }
+      ]
+    },
+    {
+      "id": "moj-housei_kaisha-20261125-020",
+      "councilId": "moj-housei_kaisha",
+      "name": "第20回 法制審議会 会社法制(株式・株主総会等関係)部会",
+      "date": "2026/11/25",
+      "officialUrl": "https://www.moj.go.jp/shingi1/shingi04900001_00346.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "会社法制(株式・株主総会等関係)の見直しに関する要綱案のたたき台(2)",
+          "url": "https://www.moj.go.jp/content/001475059.pdf"
+        },
+        {
+          "name": "要綱案たたき台(2)「会議体」としての株主総会等に関する規律の見直しに関する意見",
+          "url": "https://www.moj.go.jp/content/001475060.pdf"
+        },
+        {
+          "name": "要綱案のたたき台(2)について",
+          "url": "https://www.moj.go.jp/content/001475061.pdf"
+        },
+        {
+          "name": "法制審議会会社法制(株式・株主総会等関係)部会委員等名簿",
+          "url": "https://www.moj.go.jp/content/001475063.pdf"
         }
       ]
     },
@@ -37854,6 +38029,32 @@
       ]
     },
     {
+      "id": "caa-conference-20261110-006",
+      "councilId": "caa-conference",
+      "name": "第6回食品寄附等に関する官民協議会(2026年11月10日)",
+      "date": "2026/11/10",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/review_meeting_007/048160.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第 第6回食品寄附等に関する官民協議会",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_261120_01.pdf"
+        },
+        {
+          "name": "資料1 食品寄附等に関する官民協議会の設立について",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_261120_02.pdf"
+        },
+        {
+          "name": "資料2 フードレスキュー分科会の設立について(案)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_261120_03.pdf"
+        },
+        {
+          "name": "議事要旨 第6回食品寄附等に関する官民協議会",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_261120_04.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-shouhisha_iinkai-20261110-502",
       "councilId": "cao-shouhisha_iinkai",
       "name": "第502回 消費者委員会本会議",
@@ -38965,6 +39166,36 @@
         {
           "name": "資料5_北陸新幹線(敦賀・新大阪間)の整備効果等について",
           "url": "https://www.mlit.go.jp/policy/shingikai/content/002045040.pdf"
+        }
+      ]
+    },
+    {
+      "id": "moj-housei02_003007_00021-20261106-001",
+      "councilId": "moj-housei02_003007_00021",
+      "name": "第1回 法制審議会ー民事訴訟法（証拠収集等関係）部会",
+      "date": "2026/11/06",
+      "officialUrl": "https://www.moj.go.jp/shingi1/shingi04900001_00344.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "PDF版",
+          "url": "https://www.moj.go.jp/content/001476105.pdf"
+        },
+        {
+          "name": "民事訴訟法(証拠収集等関係)の見直しに当たっての検討課題",
+          "url": "https://www.moj.go.jp/content/001474071.pdf"
+        },
+        {
+          "name": "「証拠収集手続の拡充等を中心とした民事訴訟法制の見直しのための研究会」報告書",
+          "url": "https://www.moj.go.jp/content/001474072.pdf"
+        },
+        {
+          "name": "民事訴訟法制に関する検討事項について",
+          "url": "https://www.moj.go.jp/content/001474074.pdf"
+        },
+        {
+          "name": "法制審議会民事訴訟法(証拠収集等関係)部会委員等名簿",
+          "url": "https://www.moj.go.jp/content/001474075.pdf"
         }
       ]
     },
@@ -40148,6 +40379,132 @@
         {
           "name": "中央環境審議会総合政策部会名簿",
           "url": "https://www.env.go.jp/council/content/i_01/000439303.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ra-fukko_suishin-20261102-050",
+      "councilId": "ra-fukko_suishin",
+      "name": "第50回 復興推進委員会",
+      "date": "2026/11/02",
+      "round": 50,
+      "officialUrl": "https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/2026102318010610031/",
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_00.pdf"
+        },
+        {
+          "name": "資料1 令和8年版 東日本大震災からの復興の状況に関する報告案 (概要)",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_01.pdf"
+        },
+        {
+          "name": "資料2-1 岩手県資料",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02_01.pdf"
+        },
+        {
+          "name": "資料2-2 宮城県資料",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02-02.pdf"
+        },
+        {
+          "name": "資料2-3 福島県資料",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02-03.pdf"
+        },
+        {
+          "name": "議事要旨",
+          "url": "https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/cat-156/cat-364/2026111911041410100/",
+          "type": "HTML"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/cat-156/cat-364/2026113014145910122/",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
+      "id": "caa-shokuhin_eisei_kijun-20261030-004",
+      "councilId": "caa-shokuhin_eisei_kijun",
+      "name": "令和8年度第4回食品衛生基準審議会農薬・動物用医薬品部会(2026年10月30日)",
+      "date": "2026/10/30",
+      "officialUrl": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第・資料一覧",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_01.pdf"
+        },
+        {
+          "name": "資料1-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_02.pdf"
+        },
+        {
+          "name": "資料1-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_03.pdf"
+        },
+        {
+          "name": "資料2-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_04.pdf"
+        },
+        {
+          "name": "資料2-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_05.pdf"
+        },
+        {
+          "name": "資料3-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_06.pdf"
+        },
+        {
+          "name": "資料3-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_07.pdf"
+        },
+        {
+          "name": "資料4-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_08.pdf"
+        },
+        {
+          "name": "資料4-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_09.pdf"
+        },
+        {
+          "name": "資料5-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_10.pdf"
+        },
+        {
+          "name": "資料5-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_11.pdf"
+        },
+        {
+          "name": "資料6-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_12.pdf"
+        },
+        {
+          "name": "資料6-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_13.pdf"
+        },
+        {
+          "name": "資料7-1 農薬・動物用医薬品部会報告書(案)",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_14.pdf"
+        },
+        {
+          "name": "資料7-2 食品安全委員会における食品健康影響評価結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_15.pdf"
+        },
+        {
+          "name": "資料8 令和7年度 食品中に残留する農薬等の一日摂取量調査結果",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_16.pdf"
+        },
+        {
+          "name": "資料9 抗菌性飼料添加物の取扱いの見直しについて",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261029_17.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261225_01.pdf"
+        },
+        {
+          "name": "利益相反申告書",
+          "url": "https://www.caa.go.jp/policies/council/fssc/pesticide/meeting_materials/review_meeting_016/assets/fssc_cms207_261225_02.pdf"
         }
       ]
     },
@@ -41381,6 +41738,10 @@
         {
           "name": "法制審議会会社法制(株式・株主総会等関係)部会委員等名簿",
           "url": "https://www.moj.go.jp/content/001473567.pdf"
+        },
+        {
+          "name": "PDF版",
+          "url": "https://www.moj.go.jp/content/001478847.pdf"
         }
       ]
     },
@@ -42325,6 +42686,50 @@
       ]
     },
     {
+      "id": "moj-fuhoukoui_hosei-20261026-002",
+      "councilId": "moj-fuhoukoui_hosei",
+      "name": "不法行為法制の在り方に関する研究会第2回(令和8年10月26日)",
+      "date": "2026/10/26",
+      "officialUrl": "https://www.moj.go.jp/MINJI/minji07_00422.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第2回議事要旨",
+          "url": "https://www.moj.go.jp/content/001478348.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.moj.go.jp/content/001473069.pdf"
+        },
+        {
+          "name": "資料2-1 不法行為法制の在り方に関する検討事項(1)(不法行為による損害賠償請求権の消滅時効制度)",
+          "url": "https://www.moj.go.jp/content/001473276.pdf"
+        },
+        {
+          "name": "資料2-2 不法行為制の在り方に関する検討事項(2)(人格権及び差止請求権)",
+          "url": "https://www.moj.go.jp/content/001473379.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rinya-1284-20261026-s02",
+      "councilId": "rinya-1284",
+      "name": "令和8年度 中央国有林材供給調整検討委員会",
+      "date": "2026/10/26",
+      "officialUrl": "https://www.rinya.maff.go.jp/R08gaiyou.html",
+      "materials": [
+        {
+          "name": "令和8年度 中央国有林材供給調整検討委員会 配布資料",
+          "url": "https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/kentouiinkai-15.pdf"
+        },
+        {
+          "name": "議事概要",
+          "url": "https://www.rinya.maff.go.jp/R08gaiyou.html",
+          "type": "HTML"
+        }
+      ]
+    },
+    {
       "id": "aca-kokugo_gairai-20261023-005",
       "councilId": "aca-kokugo_gairai",
       "name": "第5回 文化審議会国語分科会 外来語小委員会",
@@ -42927,45 +43332,6 @@
         {
           "name": "議事概要",
           "url": "https://www.soumu.go.jp/main_content/001106337.pdf"
-        }
-      ]
-    },
-    {
-      "id": "ra-fukko_suishin-20261023-050",
-      "councilId": "ra-fukko_suishin",
-      "name": "復興推進委員会(第50回)[令和8年11月2日]",
-      "date": "2026/10/23",
-      "officialUrl": "https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/2026102318010610031/",
-      "materials": [
-        {
-          "name": "議事次第",
-          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_00.pdf"
-        },
-        {
-          "name": "資料1 令和8年版 東日本大震災からの復興の状況に関する報告案 (概要)",
-          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_01.pdf"
-        },
-        {
-          "name": "資料2-1 岩手県資料",
-          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02_01.pdf"
-        },
-        {
-          "name": "資料2-2 宮城県資料",
-          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02-02.pdf"
-        },
-        {
-          "name": "資料2-3 福島県資料",
-          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02-03.pdf"
-        },
-        {
-          "name": "議事要旨",
-          "url": "https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/cat-156/cat-364/2026111911041410100/",
-          "type": "HTML"
-        },
-        {
-          "name": "議事録",
-          "url": "https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/cat-156/cat-364/2026113014145910122/",
-          "type": "HTML"
         }
       ]
     },
@@ -48589,6 +48955,28 @@
       ]
     },
     {
+      "id": "moj-1194-20260930-010",
+      "councilId": "moj-1194",
+      "name": "ODR推進会議(第10回)(令和8年9月30日開催)",
+      "date": "2026/09/30",
+      "officialUrl": "https://www.moj.go.jp/housei/adr/housei09_00155.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第10回議事録",
+          "url": "https://www.moj.go.jp/content/001475325.pdf"
+        },
+        {
+          "name": "議事次第(第10回)",
+          "url": "https://www.moj.go.jp/content/001472173.pdf"
+        },
+        {
+          "name": "(資料)「ODRの推進に関する基本方針」に基づく取組について",
+          "url": "https://www.moj.go.jp/content/001472174.pdf"
+        }
+      ]
+    },
+    {
       "id": "moj-fuhoukoui_hosei-20260930-001",
       "councilId": "moj-fuhoukoui_hosei",
       "name": "第1回 不法行為法制の在り方に関する研究会",
@@ -48623,6 +49011,10 @@
         {
           "name": "(第421号~第470号)法務資料一覧",
           "url": "https://www.moj.go.jp/content/001409526.pdf"
+        },
+        {
+          "name": "第1回議事要旨",
+          "url": "https://www.moj.go.jp/content/001474064.pdf"
         }
       ]
     },
@@ -52834,6 +53226,72 @@
       ]
     },
     {
+      "id": "ra-cat_137-20260911-s01",
+      "councilId": "ra-cat_137",
+      "name": "原子力災害による風評被害を含む影響への対策タスクフォース[令和8年9月11日]",
+      "date": "2026/09/11",
+      "officialUrl": "https://www.reconstruction.go.jp/topics/cat-11/cat-41/cat-136/cat-137/202609111430089949/",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "復興大臣からの指示事項",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_daijin-sijijikou.pdf"
+        },
+        {
+          "name": "原子力災害による風評被害を含む影響への対策タスクフォース開催要領の変更",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_kaisaiyouryou.pdf"
+        },
+        {
+          "name": "復興庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-1_fukkocho.pdf"
+        },
+        {
+          "name": "消費者庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-2_shouhisyacho.pdf"
+        },
+        {
+          "name": "外務省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-3_gaimusho.pdf"
+        },
+        {
+          "name": "文部科学省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-4_monkasho.pdf"
+        },
+        {
+          "name": "農林水産省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-5_norinsuisannsho.pdf"
+        },
+        {
+          "name": "経済産業省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-6_keizaisanngyosho.pdf"
+        },
+        {
+          "name": "観光庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-7_kankocho.pdf"
+        },
+        {
+          "name": "環境省1",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-8-1_kankyosho.pdf"
+        },
+        {
+          "name": "環境省2",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-8-2_kankyosho.pdf"
+        },
+        {
+          "name": "原子力規制庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_01-9_gennshiryokukiseicho.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_gijishidai.pdf"
+        },
+        {
+          "name": "出席者",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/20260911_taskforce_shussekisya.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-228-20260910-001",
       "councilId": "cao-228",
       "name": "第1回 公益認定等委員会",
@@ -56097,6 +56555,32 @@
         {
           "name": "議事録",
           "url": "https://www.mlit.go.jp/policy/shingikai/content/002028638.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_005-20260902-009",
+      "councilId": "caa-review_meeting_005",
+      "name": "第9回デジタル取引・特定商取引法等検討会(2026年9月2日)",
+      "date": "2026/09/02",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/047316.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260902_01.pdf"
+        },
+        {
+          "name": "(資料1-1)中間取りまとめ(案)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260902_02.pdf"
+        },
+        {
+          "name": "(資料1-2)中間取りまとめ(案)参考資料集",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260902_03.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_261006_02.pdf"
         }
       ]
     },
@@ -59656,6 +60140,40 @@
         {
           "name": "中央環境審議会自然環境部会名簿",
           "url": "https://www.env.go.jp/council/content/i_09/000378792.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_005-20260824-008",
+      "councilId": "caa-review_meeting_005",
+      "name": "第8回デジタル取引・特定商取引法等検討会(2026年8月24日)",
+      "date": "2026/08/24",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/047205.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260824_01.pdf"
+        },
+        {
+          "name": "(資料1)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260824_02.pdf"
+        },
+        {
+          "name": "(資料2-1)中間取りまとめ(案)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260824_03.pdf"
+        },
+        {
+          "name": "(資料2-2)中間取りまとめ(案)参考資料集",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260824_04.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_261006_01.pdf"
+        },
+        {
+          "name": "(当日配付資料)島薗委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260827_01.pdf"
         }
       ]
     },
@@ -68377,6 +68895,10 @@
         {
           "name": "取りまとめ報告書(案)",
           "url": "https://www.moj.go.jp/content/001467268.pdf"
+        },
+        {
+          "name": "第5回議事要旨",
+          "url": "https://www.moj.go.jp/content/001471486.pdf"
         }
       ]
     },
@@ -72399,6 +72921,28 @@
       "materials": []
     },
     {
+      "id": "caa-review_meeting_005-20260717-007",
+      "councilId": "caa-review_meeting_005",
+      "name": "第7回デジタル取引・特定商取引法等検討会(2026年7月17日)",
+      "date": "2026/07/17",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/046924.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260717_03.pdf"
+        },
+        {
+          "name": "(資料)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260717_04.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260820_01.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-252-20260717-403",
       "councilId": "cao-252",
       "name": "第403回 日本学術会議 幹事会",
@@ -73943,6 +74487,36 @@
         {
           "name": "議事概要",
           "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20260715so1&fileId=410"
+        }
+      ]
+    },
+    {
+      "id": "jma-longfcst_kentoukai-20260715-003",
+      "councilId": "jma-longfcst_kentoukai",
+      "name": "第3回 1週間から数か月先の情報の高度化に関する検討会",
+      "date": "2026/07/15",
+      "round": 3,
+      "officialUrl": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/longfcst_kentoukai.html",
+      "materials": [
+        {
+          "name": "議事概要",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_gaiyo.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shidai.pdf"
+        },
+        {
+          "name": "資料１　検討会のスケジュールと内容、第２回検討会の概要",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shiryou1.pdf"
+        },
+        {
+          "name": "資料２－１　検討会報告書　概要案",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shiryou2-1.pdf"
+        },
+        {
+          "name": "資料２－２検討会報告書案",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shiryou2-2.pdf"
         }
       ]
     },
@@ -85990,6 +86564,40 @@
       ]
     },
     {
+      "id": "caa-review_meeting_018-20260622-001",
+      "councilId": "caa-review_meeting_018",
+      "name": "令和8年度 第1回栄養機能食品に関する検討会(2026年6月22日)",
+      "date": "2026/06/22",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_018/046446.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "【議事次第】令和8年度 第1回栄養機能食品に関する検討会",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260619_10.pdf"
+        },
+        {
+          "name": "【資料1】「令和8年度栄養機能食品に関する検討会」開催要領",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260619_11.pdf"
+        },
+        {
+          "name": "【資料2】栄養機能食品における摂取をする上での注意事項について(8月6日:19ページ一部訂正)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260619_12.pdf"
+        },
+        {
+          "name": "【参考資料1】食品表示基準(条文抜粋)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260619_13.pdf"
+        },
+        {
+          "name": "【参考資料2】令和7年度 栄養機能食品に関する検討会 取りまとめ",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260619_14.pdf"
+        },
+        {
+          "name": "【議事録】令和8年度 第1回栄養機能食品に関する検討会",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260717_10.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-231-20260622-119",
       "councilId": "cao-231",
       "name": "第119回 公文書管理委員会",
@@ -91506,6 +92114,32 @@
         {
           "name": "議事概要",
           "url": "https://www.soumu.go.jp/main_content/001080668.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_005-20260611-006",
+      "councilId": "caa-review_meeting_005",
+      "name": "第6回デジタル取引・特定商取引法等検討会(2026年6月11日)",
+      "date": "2026/06/11",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/046469.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260611_01.pdf"
+        },
+        {
+          "name": "(資料)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260611_04.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260728_01.pdf"
+        },
+        {
+          "name": "(当日配布資料)島薗委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260728_02.pdf"
         }
       ]
     },
@@ -97456,6 +98090,44 @@
       ]
     },
     {
+      "id": "jma-longfcst_kentoukai-20260522-002",
+      "councilId": "jma-longfcst_kentoukai",
+      "name": "第2回 1週間から数か月先の情報の高度化に関する検討会",
+      "date": "2026/05/22",
+      "round": 2,
+      "officialUrl": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/longfcst_kentoukai.html",
+      "materials": [
+        {
+          "name": "議事概要",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_gaiyo.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shidai.pdf"
+        },
+        {
+          "name": "資料１　検討会のスケジュールと内容、第１回検討会の概要",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou1.pdf"
+        },
+        {
+          "name": "資料２　１週間から数か月先の情報に対する社会的ニーズ",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou2.pdf"
+        },
+        {
+          "name": "資料３　社会的ニーズを踏まえた情報の高度化の考え方",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou3.pdf"
+        },
+        {
+          "name": "資料４　気象庁が提供する情報の具体案",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou4.pdf"
+        },
+        {
+          "name": "資料５　検討会報告書　骨子案",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou5.pdf"
+        }
+      ]
+    },
+    {
       "id": "mhlw-787-20260522-001",
       "councilId": "mhlw-787",
       "name": "第1回 医療法人情報の第三者提供に関する専門委員会",
@@ -99031,6 +99703,32 @@
         {
           "name": "【参考資料2】国土審議会関係法令集",
           "url": "https://www.mlit.go.jp/policy/shingikai/content/002001443.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_005-20260518-005",
+      "councilId": "caa-review_meeting_005",
+      "name": "第5回デジタル取引・特定商取引法等検討会(2026年5月18日)",
+      "date": "2026/05/18",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/046150.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260515_01.pdf"
+        },
+        {
+          "name": "(資料)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260630_01.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260709_02.pdf"
+        },
+        {
+          "name": "(当日配布資料)島薗委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260626_01.pdf"
         }
       ]
     },
@@ -107782,6 +108480,28 @@
         {
           "name": "令和6年度国の財務書類について(PDF:1360KB)",
           "url": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/material/zaiseia20260417/05.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_005-20260416-004",
+      "councilId": "caa-review_meeting_005",
+      "name": "第4回デジタル取引・特定商取引法等検討会(2026年4月16日)",
+      "date": "2026/04/16",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/045812.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260416_01.pdf"
+        },
+        {
+          "name": "(資料)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260416_02.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260520_02.pdf"
         }
       ]
     },
@@ -119484,6 +120204,44 @@
       ]
     },
     {
+      "id": "caa-review_meeting_018-20260317-003",
+      "councilId": "caa-review_meeting_018",
+      "name": "令和7年度 第3回栄養機能食品に関する検討会(2026年3月17日)",
+      "date": "2026/03/17",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_018/045255.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "【開催案内】令和7年度 第3回栄養機能食品に関する検討会の開催について",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260305_11.pdf"
+        },
+        {
+          "name": "【議事次第】令和7年度 第3回栄養機能食品に関する検討会",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260305_12.pdf"
+        },
+        {
+          "name": "【資料1】栄養機能食品に関する検討会 取りまとめ(案)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260305_13.pdf"
+        },
+        {
+          "name": "【参考資料1】「令和7年度栄養機能食品に関する検討会」開催要領",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260305_14.pdf"
+        },
+        {
+          "name": "【参考資料2】食品表示基準(条文抜粋)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260305_15.pdf"
+        },
+        {
+          "name": "【書面決議報告】令和7年度 第3回栄養機能食品に関する検討会について",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260318_11.pdf"
+        },
+        {
+          "name": "【議事概要】令和7年度 第3回栄養機能食品に関する検討会(書面決議)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_20260318_12.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-kokyoryokin_senmon-20260317-001",
       "councilId": "cao-kokyoryokin_senmon",
       "name": "公共料金等専門調査会",
@@ -120464,6 +121222,32 @@
         {
           "name": "今後における日本語のデジタル言語資源の整備・活用の在り方(報告) (令和7年3月17日 文化審議会国語分科会)",
           "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo/kokugo_93/pdf/94343101_05.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_005-20260316-003",
+      "councilId": "caa-review_meeting_005",
+      "name": "第3回デジタル取引・特定商取引法等検討会(2026年3月16日)",
+      "date": "2026/03/16",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/045415.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260316_01.pdf"
+        },
+        {
+          "name": "(資料)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260316_02.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260413_01.pdf"
+        },
+        {
+          "name": "(当日配付資料)川野委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260413_02.pdf"
         }
       ]
     },
@@ -132938,6 +133722,36 @@
       ]
     },
     {
+      "id": "caa-review_meeting_005-20260217-002",
+      "councilId": "caa-review_meeting_005",
+      "name": "第2回デジタル取引・特定商取引法等検討会(2026年2月17日)",
+      "date": "2026/02/17",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/045137.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260217_01.pdf"
+        },
+        {
+          "name": "(資料)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260220_01.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260310_01.pdf"
+        },
+        {
+          "name": "(当日配付資料)川野委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260513_02.pdf"
+        },
+        {
+          "name": "(当日配付資料)島薗委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260513_03.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-kisei_chiiki_wg-20260217-007",
       "councilId": "cao-kisei_chiiki_wg",
       "name": "第7回 規制改革推進会議 地域活性化・人手不足対応WG",
@@ -134255,6 +135069,52 @@
         {
           "name": "議事録",
           "url": "https://www.fsc.go.jp/fsciis/attachedFile/download?retrievalId=kai20260213ki1&fileId=510"
+        }
+      ]
+    },
+    {
+      "id": "jma-longfcst_kentoukai-20260213-001",
+      "councilId": "jma-longfcst_kentoukai",
+      "name": "第1回 1週間から数か月先の情報の高度化に関する検討会",
+      "date": "2026/02/13",
+      "round": 1,
+      "officialUrl": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/longfcst_kentoukai.html",
+      "materials": [
+        {
+          "name": "議事概要",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_gaiyo.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shidai.pdf"
+        },
+        {
+          "name": "資料１　規約・開催趣旨・委員名簿",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou1.pdf"
+        },
+        {
+          "name": "資料２　開催趣旨",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou2.pdf"
+        },
+        {
+          "name": "資料３　１週間から数か月先の情報の現状",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou3.pdf"
+        },
+        {
+          "name": "資料４　情報の高度化を進める背景",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou4.pdf"
+        },
+        {
+          "name": "資料５　１週間から数か月先の情報に対する社会的ニーズ",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou5.pdf"
+        },
+        {
+          "name": "資料６　情報の高度化の方向性",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou6.pdf"
+        },
+        {
+          "name": "参考資料",
+          "url": "https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_sankou.pdf"
         }
       ]
     },
@@ -139809,6 +140669,52 @@
       ]
     },
     {
+      "id": "caa-conference-20260127-005",
+      "councilId": "caa-conference",
+      "name": "第5回食品寄附等に関する官民協議会(2026年1月27日)",
+      "date": "2026/01/27",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/review_meeting_007/044612.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第5回食品寄附等に関する官民協議会 議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_10.pdf"
+        },
+        {
+          "name": "資料1 フードバンク認証制度実施要綱案",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_11.pdf"
+        },
+        {
+          "name": "資料2 別紙様式案一覧",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_12.pdf"
+        },
+        {
+          "name": "資料3 フードバンク認証制度審査基準案",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_13.pdf"
+        },
+        {
+          "name": "資料4 フードバンク認証事務局設置要綱案",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_14.pdf"
+        },
+        {
+          "name": "参考資料1 フードバンク認証制度案",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_15.pdf"
+        },
+        {
+          "name": "参考資料2 農林水産省 フードバンクオープンリストへの掲載に関する規程案",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_16.pdf"
+        },
+        {
+          "name": "参考資料3 フードバンク認証制度審査基準案作成に当たっての実証事業結果報告",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260126_17.pdf"
+        },
+        {
+          "name": "議事要旨",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_260514_10.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-252-20260127-396",
       "councilId": "cao-252",
       "name": "第396回 日本学術会議 幹事会",
@@ -141568,6 +142474,60 @@
       ]
     },
     {
+      "id": "caa-review_meeting_005-20260122-001",
+      "councilId": "caa-review_meeting_005",
+      "name": "第1回デジタル取引・特定商取引法等検討会(2026年1月22日)",
+      "date": "2026/01/22",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/review_meeting_005/044797.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_01.pdf"
+        },
+        {
+          "name": "(資料1-1)デジタル取引・特定商取引法等検討会の開催について",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_02.pdf"
+        },
+        {
+          "name": "(資料1-2)デジタル取引・特定商取引法等に関する検討会 委員等名簿",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_03.pdf"
+        },
+        {
+          "name": "(資料2)デジタル取引・特定商取引法等に関する検討会 運営要領(案)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_04.pdf"
+        },
+        {
+          "name": "(資料3-1)消費者取引を巡る最近の環境変化と検討の方向性(事務局資料)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_05.pdf"
+        },
+        {
+          "name": "(資料3-2)説明資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_06.pdf"
+        },
+        {
+          "name": "(参考資料1)現行法令における規律の状況",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_250122_10.pdf"
+        },
+        {
+          "name": "(参考資料2)消費者法制度のパラダイムシフトに関する専門調査会報告書(概要)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_08.pdf"
+        },
+        {
+          "name": "(参考資料3)デジタル社会における消費取引研究会概要",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260122_09.pdf"
+        },
+        {
+          "name": "議事録",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260206_01.pdf"
+        },
+        {
+          "name": "(当日配付資料)川野委員提出資料",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_260513_01.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-cstp-20260122-081",
       "councilId": "cao-cstp",
       "name": "第81回 総合科学技術・イノベーション会議",
@@ -142083,6 +143043,52 @@
         {
           "name": "議事要旨",
           "url": "https://www.meti.go.jp/shingikai/energy_environment/demand_forecast/pdf/2026_001_gijiyoshi.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-review_meeting_018-20260121-002",
+      "councilId": "caa-review_meeting_018",
+      "name": "令和7年度 第2回栄養機能食品に関する検討会(2026年1月21日)",
+      "date": "2026/01/21",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_018/043551.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "【議事次第】令和7年度 第2回栄養機能食品に関する検討会",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_10.pdf"
+        },
+        {
+          "name": "【資料1】「令和7年度栄養機能食品に関する検討会」開催要領",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_11.pdf"
+        },
+        {
+          "name": "【資料2】栄養機能食品における栄養成分の機能の文言の修正について(1月30日:22ページ一部修正(赤字部分))",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260130_10.pdf"
+        },
+        {
+          "name": "【資料3】令和7年度栄養機能食品に関する検討会 取りまとめ骨子(案)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_13.pdf"
+        },
+        {
+          "name": "【参考資料1】食品表示基準(条文抜粋)",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_14.pdf"
+        },
+        {
+          "name": "【参考資料2】栄養機能食品制度の概要について",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_15.pdf"
+        },
+        {
+          "name": "【参考資料3】栄養機能食品における栄養成分の機能の文言について",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_16.pdf"
+        },
+        {
+          "name": "【参考資料4】栄養機能食品における下限値・上限値について",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260120_17.pdf"
+        },
+        {
+          "name": "【議事録】令和7年度 第2回栄養機能食品に関する検討会",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms206_260220_10.pdf"
         }
       ]
     },
@@ -152664,6 +153670,40 @@
       ]
     },
     {
+      "id": "caa-3051-20251215-008",
+      "councilId": "caa-3051",
+      "name": "第8回食物アレルギー表示に関するアドバイザー会議(2025年12月15日)",
+      "date": "2025/12/15",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_005/044317.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_251212_01.pdf"
+        },
+        {
+          "name": "構成員名簿",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_251212_02.pdf"
+        },
+        {
+          "name": "【当日資料】第8回食物アレルギー表示に関するアドバイザー会議",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_251215_03.pdf"
+        },
+        {
+          "name": "【参考資料1】アレルゲンを含む食品に関する表示のうち、特定原材料に準ずるものの対象の考え方について",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_251212_04.pdf"
+        },
+        {
+          "name": "【参考資料2】食物アレルギー表示に関するアドバイザー会議 申合せ事項",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_251212_05.pdf"
+        },
+        {
+          "name": "【議事録】第8回食物アレルギー表示に関するアドバイザー会議 議事録",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_260114_01.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-partnership-20251215-007",
       "councilId": "cao-partnership",
       "name": "第7回 未来を拓くパートナーシップ構築推進会議",
@@ -159840,6 +160880,24 @@
         {
           "name": "前回会合後に提出された意見・質問",
           "url": "https://www.soumu.go.jp/main_content/001042234.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rinya-1284-20251126-s01",
+      "councilId": "rinya-1284",
+      "name": "令和7年度 中央国有林材供給調整検討委員会",
+      "date": "2025/11/26",
+      "officialUrl": "https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/R07gaiyou.html",
+      "materials": [
+        {
+          "name": "令和7年度 中央国有林材供給調整検討委員会 配布資料",
+          "url": "https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/kentouiinkai-14.pdf"
+        },
+        {
+          "name": "議事概要",
+          "url": "https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/R07gaiyou.html",
+          "type": "HTML"
         }
       ]
     },
@@ -176027,6 +177085,44 @@
           "name": "議事要旨",
           "url": "https://www.mof.go.jp/about_mof/councils/customs_disatisfaction_review/sub-customs/outline/b20251003.html",
           "type": "HTML"
+        }
+      ]
+    },
+    {
+      "id": "ra-cat_137-20251003-s03",
+      "councilId": "ra-cat_137",
+      "name": "原子力災害による風評被害を含む影響への対策タスクフォース [令和7年10月3日]",
+      "date": "2025/10/03",
+      "officialUrl": "https://www.reconstruction.go.jp/topics/cat-11/cat-41/cat-136/cat-137/202510021953388792/",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "復興大臣からの指示事項",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/06_20251003TF.pdf"
+        },
+        {
+          "name": "タスクフォース開催要領の変更",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/03_20251003TF.pdf"
+        },
+        {
+          "name": "除去土壌の福島県外最終処分に向けた復興再生利用等に関する取組",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/04_20251003TF.pdf"
+        },
+        {
+          "name": "施策パッケージ(追補版)概要",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/05-1_20251003TF.pdf"
+        },
+        {
+          "name": "施策パッケージ(追補版)本文",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/05-2_20251003TF.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/14_agenda_20251003.pdf"
+        },
+        {
+          "name": "出席者",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/15_attendee_20251003.pdf"
         }
       ]
     },
@@ -192295,6 +193391,40 @@
         {
           "name": "第1回宇宙領域アドバイザリーボード議事要旨",
           "url": "https://www.mod.go.jp/j/policy/agenda/meeting/space_domain/pdf/siryo01_03.pdf"
+        }
+      ]
+    },
+    {
+      "id": "caa-conference-20250725-004",
+      "councilId": "caa-conference",
+      "name": "第4回食品寄附等に関する官民協議会(2025年7月25日)",
+      "date": "2025/07/25",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/review_meeting_007/043109.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "第4回食品寄附等に関する官民協議会 議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_250724_01.pdf"
+        },
+        {
+          "name": "資料1 食品寄附等に関する官民協議会の設立について",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_20250729_01.pdf"
+        },
+        {
+          "name": "資料2 フードバンクの認証制度(案)",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_250724_03.pdf"
+        },
+        {
+          "name": "資料3 フードバンク認証制度実施要綱",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_250724_04.pdf"
+        },
+        {
+          "name": "資料4 フードバンク認証の実証計画",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_20250729_02.pdf"
+        },
+        {
+          "name": "議事要旨",
+          "url": "https://www.caa.go.jp/policies/policy/consumer_education/meeting_materials/assets/consumer_education_cms201_251022_02.pdf"
         }
       ]
     },
@@ -214031,6 +215161,76 @@
         {
           "name": "議事録",
           "url": "https://www.mod.go.jp/j/policy/agenda/meeting/jinji/pdf/giji_shoguu_03_07.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ra-cat_137-20250425-s05",
+      "councilId": "ra-cat_137",
+      "name": "原子力災害による風評被害を含む影響への対策タスクフォース [令和7年4月25日]",
+      "date": "2025/04/25",
+      "officialUrl": "https://www.reconstruction.go.jp/topics/main-cat1/sub-cat1-4/20250423101428.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "復興大臣からの指示事項",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/01_Reconstruction_.pdf"
+        },
+        {
+          "name": "タスクフォース開催要領の変更",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/02_taskforce.pdf"
+        },
+        {
+          "name": "施策パッケージ(中間とりまとめ)概要",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/03_gaiyo.pdf"
+        },
+        {
+          "name": "施策パッケージ(中間とりまとめ)本文",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/04_honbunn.pdf"
+        },
+        {
+          "name": "復興庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/05_fukkocho.pdf"
+        },
+        {
+          "name": "消費者庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/06_shouhishacho.pdf"
+        },
+        {
+          "name": "外務省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/07_gaimusho.pdf"
+        },
+        {
+          "name": "文部科学省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/08_monbukagakusho.pdf"
+        },
+        {
+          "name": "農林水産省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/09_nousuisho.pdf"
+        },
+        {
+          "name": "経済産業省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/10_keisansho.pdf"
+        },
+        {
+          "name": "観光庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/11_kankoucho.pdf"
+        },
+        {
+          "name": "環境省",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/12_kankyo.pdf"
+        },
+        {
+          "name": "原子力規制庁",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/13_genshiryokukiseicho.pdf"
+        },
+        {
+          "name": "議事次第",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/14_agenda.pdf"
+        },
+        {
+          "name": "出席者",
+          "url": "https://www.reconstruction.go.jp/files/user/topics/main-cat1/sub-cat1-4/15_attendee.pdf"
         }
       ]
     },
@@ -243169,6 +244369,36 @@
       ]
     },
     {
+      "id": "caa-3051-20250121-007",
+      "councilId": "caa-3051",
+      "name": "第7回食物アレルギー表示に関するアドバイザー会議(2025年1月21日)",
+      "date": "2025/01/21",
+      "officialUrl": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/review_meeting_005/040741.html",
+      "isNewlyDiscovered": true,
+      "materials": [
+        {
+          "name": "議事次第",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_250120_01.pdf"
+        },
+        {
+          "name": "構成員名簿",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_250120_002.pdf"
+        },
+        {
+          "name": "【当日資料】第7回食物アレルギー表示に関するアドバイザー会議",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_250120_003.pdf"
+        },
+        {
+          "name": "【参考資料】食物アレルギー表示に関するアドバイザー会議 申合せ事項",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_250120_00.pdf"
+        },
+        {
+          "name": "【議事録】第7回食物アレルギー表示に関するアドバイザー会議 議事録",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms204_250220_00.pdf"
+        }
+      ]
+    },
+    {
       "id": "cas-digital_gyozaikaikaku_data_system-20250121-002",
       "councilId": "cas-digital_gyozaikaikaku_data_system",
       "name": "第2回 データ利活用制度・システム検討会",
@@ -244836,13 +246066,13 @@
     "cas-zensedai_hosyo",
     "mof-zaiseiseido_bunkakai"
   ],
-  "lastCrawlTime": "2027/01/02 13:22",
+  "lastCrawlTime": "2027/01/02 15:51",
   "hasArchive": true,
   "archiveFiles": [
     "data_archive_1.json",
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 27708,
-  "totalMaterialsCount": 176017
+  "totalMeetingsCount": 27768,
+  "totalMaterialsCount": 176555
 }

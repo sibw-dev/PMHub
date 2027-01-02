@@ -1,5 +1,5 @@
 {
-  "lastCrawlTime": "2027/01/02 13:22",
+  "lastCrawlTime": "2027/01/02 15:51",
   "scrapingRuleTemplates": {
     "tpl-general-round-subpage": {
       "subpage_discovery_pattern": "(?:dai\\d+|\\d+kai|kaisai|gijisidai|gijiroku|haifu|session|meeting|\\b\\d{3,4}\\.html|\\d{2,3}/(?:index\\.html)?)",
@@ -803,20 +803,23 @@
       "manualLock": true
     },
     "caa-shokuhin_eisei_kijun": {
-      "template": "tpl-parent-table-direct",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "/policies/council/fssc/(?:[^/]+/)?meeting_materials/review_meeting_\\d+"
     },
     "caa-shokuhin_loss_sakugen": {
       "template": "tpl-parent-table-direct",
       "manualLock": true
     },
     "caa-shouhisha_anzen_chousa": {
-      "template": "tpl-parent-table-direct",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "/policies/council/csic/meeting_materials_\\d+"
     },
     "caa-shouhisha_kyouiku_suishin": {
-      "template": "tpl-parent-table-direct",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "/policies/council/cepc/meeting_materials_\\d+"
     },
     "cao-216": {
       "template": "tpl-general-round-subpage",
@@ -8680,8 +8683,9 @@
       ]
     },
     "mofa-gaimu_jinji": {
-      "template": "tpl-parent-table-direct",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "/mofaj/ms/prs/pagew_\\d+_\\d+\\.html"
     },
     "mofa-kaigai_kouryushingi": {
       "template": "tpl-parent-table-direct",
@@ -8953,10 +8957,6 @@
     },
     "npa-stalker_kentou": {
       "template": "tpl-parent-table-direct",
-      "manualLock": true
-    },
-    "npsc-briefing": {
-      "template": "tpl-ministry-hybrid-kaisai",
       "manualLock": true
     },
     "npsc-teirei": {
@@ -9248,8 +9248,9 @@
       "manualLock": true
     },
     "ra-cat_137": {
-      "template": "tpl-ministry-hybrid-kaisai",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "/topics/(?:cat-11/cat-41/cat-136/cat-137/|main-cat1/sub-cat1-4/)[0-9]+"
     },
     "ra-fukko_suishin": {
       "template": "tpl-parent-table-direct",
@@ -9268,8 +9269,9 @@
       "manualLock": true
     },
     "rinya-1284": {
-      "template": "tpl-parent-table-direct",
-      "manualLock": true
+      "template": "tpl-general-round-subpage",
+      "manualLock": true,
+      "subpage_discovery_pattern": "R0?\\d+gaiyou\\.html"
     },
     "rinya-1292": {
       "template": "tpl-parent-table-direct",
@@ -11237,7 +11239,7 @@
       "manualLockActive": true
     },
     "caa-209": {
-      "lastAttempt": "2027-01-01 23:27:05",
+      "lastAttempt": "2027-01-02 15:46:03",
       "result": "success",
       "resultReason": "開催回 1 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -11248,55 +11250,55 @@
       "manualLockActive": false
     },
     "caa-3051": {
-      "lastAttempt": "2027-01-01 23:28:32",
+      "lastAttempt": "2027-01-02 15:46:13",
       "result": "success",
-      "resultReason": "開催回 2 件を検出（資料・日付完備）",
+      "resultReason": "開催回 11 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 12,
+      "materialsCount": 58,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
     },
     "caa-cepc": {
-      "lastAttempt": "2027-01-01 23:28:57",
+      "lastAttempt": "2027-01-02 15:46:59",
       "result": "success",
-      "resultReason": "開催回 1 件を検出（資料・日付完備）",
+      "resultReason": "開催回 6 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 23,
+      "materialsCount": 339,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
     },
     "caa-conference": {
-      "lastAttempt": "2027-01-01 23:30:12",
+      "lastAttempt": "2027-01-02 15:47:29",
       "result": "success",
-      "resultReason": "開催回 42 件を検出（資料・日付完備）",
+      "resultReason": "開催回 50 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 311,
+      "materialsCount": 407,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
     },
     "caa-review_meeting_005": {
-      "lastAttempt": "2027-01-01 23:30:35",
+      "lastAttempt": "2027-01-02 15:47:51",
       "result": "success",
-      "resultReason": "開催回 2 件を検出（資料・日付完備）",
+      "resultReason": "開催回 11 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 16,
+      "materialsCount": 60,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
     },
     "caa-review_meeting_018": {
-      "lastAttempt": "2027-01-01 23:30:57",
+      "lastAttempt": "2027-01-02 15:48:04",
       "result": "success",
-      "resultReason": "開催回 2 件を検出（資料・日付完備）",
+      "resultReason": "開催回 6 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 12,
+      "materialsCount": 44,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -11314,22 +11316,22 @@
       "manualLockActive": false
     },
     "caa-shokuhin_eisei_kijun": {
-      "lastAttempt": "2027-01-01 23:31:58",
+      "lastAttempt": "2027-01-02 15:48:15",
       "result": "success",
-      "resultReason": "開催回 5 件を検出（資料・日付完備）",
+      "resultReason": "開催回 4 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 28,
+      "materialsCount": 30,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": false
     },
     "caa-shokuhin_loss_sakugen": {
-      "lastAttempt": "2027-01-01 23:32:26",
+      "lastAttempt": "2027-01-02 15:48:24",
       "result": "success",
-      "resultReason": "開催回 5 件を検出（資料・日付完備）",
+      "resultReason": "開催回 3 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 43,
+      "materialsCount": 17,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31180,15 +31182,15 @@
       "manualLockActive": false
     },
     "mofa-gaimu_jinji": {
-      "lastAttempt": "2027-01-01 23:27:22",
-      "result": "success",
-      "resultReason": "開催回 1 件を検出（資料・日付完備）",
-      "extractionMethod": "rule",
-      "materialsCount": 9,
+      "lastAttempt": "2027-01-02 15:50:28",
+      "result": "partial",
+      "resultReason": "開催日のみ検出（資料0件: 2026-08-25）",
+      "extractionMethod": "llm",
+      "materialsCount": 0,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
-      "manualLockActive": false
+      "manualLockActive": true
     },
     "mofa-kaigai_kouryushingi": {
       "lastAttempt": "2026-11-22 21:24:48",
@@ -31235,11 +31237,11 @@
       "manualLockActive": false
     },
     "moj-1194": {
-      "lastAttempt": "2027-01-01 23:30:21",
+      "lastAttempt": "2027-01-02 15:44:33",
       "result": "success",
-      "resultReason": "PDF配付資料 3 件・開催日 10 件を正常取得",
+      "resultReason": "開催回 2 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 3,
+      "materialsCount": 13,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31279,11 +31281,11 @@
       "manualLockActive": false
     },
     "moj-2978": {
-      "lastAttempt": "2027-01-01 23:30:43",
+      "lastAttempt": "2027-01-02 15:44:41",
       "result": "success",
-      "resultReason": "開催回 83 件を検出（資料・日付完備）",
+      "resultReason": "開催回 81 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 138,
+      "materialsCount": 128,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31345,22 +31347,22 @@
       "manualLockActive": false
     },
     "moj-baibaisyun_kento": {
-      "lastAttempt": "2027-01-01 23:31:15",
+      "lastAttempt": "2027-01-02 15:44:43",
       "result": "success",
-      "resultReason": "開催回 4 件を検出（資料・日付完備）",
+      "resultReason": "開催回 2 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 16,
+      "materialsCount": 8,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "moj-fuhoukoui_hosei": {
-      "lastAttempt": "2027-01-01 23:31:45",
+      "lastAttempt": "2027-01-02 15:44:46",
       "result": "success",
-      "resultReason": "PDF配付資料 1 件・開催日 4 件を正常取得",
+      "resultReason": "開催回 4 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 1,
+      "materialsCount": 15,
       "datesCount": 4,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31389,7 +31391,7 @@
       "manualLockActive": true
     },
     "moj-housei02_003007_00021": {
-      "lastAttempt": "2027-01-01 23:32:12",
+      "lastAttempt": "2027-01-02 15:44:58",
       "result": "success",
       "resultReason": "開催回 2 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
@@ -31400,22 +31402,22 @@
       "manualLockActive": false
     },
     "moj-housei_kaisha": {
-      "lastAttempt": "2027-01-01 23:32:41",
+      "lastAttempt": "2027-01-02 15:45:12",
       "result": "success",
-      "resultReason": "開催回 5 件を検出（資料・日付完備）",
+      "resultReason": "開催回 3 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 28,
+      "materialsCount": 16,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "moj-housei_keiji": {
-      "lastAttempt": "2027-01-01 23:33:01",
+      "lastAttempt": "2027-01-02 15:45:23",
       "result": "success",
-      "resultReason": "開催回 5 件を検出（資料・日付完備）",
+      "resultReason": "開催回 4 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 17,
+      "materialsCount": 11,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31477,33 +31479,33 @@
       "manualLockActive": true
     },
     "moj-housei_soukai": {
-      "lastAttempt": "2027-01-01 23:33:21",
+      "lastAttempt": "2027-01-02 15:45:24",
       "result": "success",
-      "resultReason": "開催回 3 件を検出（資料・日付完備）",
+      "resultReason": "開催回 1 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 26,
+      "materialsCount": 12,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "moj-houterasu_arikata": {
-      "lastAttempt": "2027-01-01 23:33:38",
+      "lastAttempt": "2027-01-02 15:45:27",
       "result": "success",
-      "resultReason": "開催回 2 件を検出（資料・日付完備）",
+      "resultReason": "開催回 4 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 3,
+      "materialsCount": 44,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "moj-jigyou_saisei_kento": {
-      "lastAttempt": "2027-01-01 23:33:59",
+      "lastAttempt": "2027-01-02 15:45:28",
       "result": "success",
-      "resultReason": "PDF配付資料 1 件・開催日 3 件を正常取得",
+      "resultReason": "開催回 1 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 1,
+      "materialsCount": 5,
       "datesCount": 3,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31521,7 +31523,7 @@
       "manualLockActive": true
     },
     "moj-keiji_fufukushinsa": {
-      "lastAttempt": "2027-01-01 23:34:21",
+      "lastAttempt": "2027-01-02 15:45:29",
       "result": "success",
       "resultReason": "PDF配付資料 2 件・開催日 3 件を正常取得",
       "extractionMethod": "rule",
@@ -31543,11 +31545,11 @@
       "manualLockActive": true
     },
     "moj-keiji_tetsuduki_kenkyu": {
-      "lastAttempt": "2027-01-01 23:34:49",
+      "lastAttempt": "2027-01-02 15:45:31",
       "result": "success",
-      "resultReason": "開催回 5 件を検出（資料・日付完備）",
+      "resultReason": "開催回 3 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 17,
+      "materialsCount": 9,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31620,11 +31622,11 @@
       "manualLockActive": true
     },
     "moj-saihan_boushi": {
-      "lastAttempt": "2027-01-01 23:35:07",
+      "lastAttempt": "2027-01-02 15:45:37",
       "result": "success",
-      "resultReason": "開催回 11 件を検出（資料・日付完備）",
+      "resultReason": "開催回 9 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 87,
+      "materialsCount": 66,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31664,11 +31666,11 @@
       "manualLockActive": true
     },
     "moj-shouzou_koe_sekinin": {
-      "lastAttempt": "2027-01-01 23:35:29",
+      "lastAttempt": "2027-01-02 15:45:38",
       "result": "success",
-      "resultReason": "PDF配付資料 4 件・開催日 7 件を正常取得",
+      "resultReason": "開催回 1 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 4,
+      "materialsCount": 7,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31686,11 +31688,11 @@
       "manualLockActive": true
     },
     "moj-youikuhi_kento": {
-      "lastAttempt": "2027-01-01 23:35:48",
+      "lastAttempt": "2027-01-02 15:45:40",
       "result": "success",
-      "resultReason": "開催回 3 件を検出（資料・日付完備）",
+      "resultReason": "開催回 1 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 7,
+      "materialsCount": 3,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -31783,17 +31785,6 @@
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
-    },
-    "npsc-briefing": {
-      "lastAttempt": "2027-01-01 23:27:22",
-      "result": "failed",
-      "resultReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "extractionMethod": "none",
-      "materialsCount": 0,
-      "datesCount": 0,
-      "failureReason": "配付資料・開催日・個別開催回のいずれも検出できませんでした",
-      "consecutiveFailures": 1,
-      "manualLockActive": false
     },
     "npsc-teirei": {
       "lastAttempt": "2026-09-19 18:18:30",
@@ -32390,44 +32381,44 @@
       "manualLockActive": false
     },
     "ra-cat_137": {
-      "lastAttempt": "2027-01-01 23:27:11",
+      "lastAttempt": "2027-01-02 15:50:56",
       "result": "success",
-      "resultReason": "PDF配付資料 14 件・開催日 1 件を正常取得",
+      "resultReason": "開催回 21 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 14,
-      "datesCount": 1,
+      "materialsCount": 326,
+      "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
-      "manualLockActive": false
+      "manualLockActive": true
     },
     "ra-fukko_suishin": {
-      "lastAttempt": "2027-01-01 23:28:35",
+      "lastAttempt": "2027-01-02 15:51:04",
       "result": "success",
-      "resultReason": "開催回 5 件を検出（資料・日付完備）",
+      "resultReason": "開催回 3 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 44,
+      "materialsCount": 21,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "ra-fukko_suishin_kaigi": {
-      "lastAttempt": "2027-01-01 23:29:08",
+      "lastAttempt": "2027-01-02 15:51:06",
       "result": "success",
-      "resultReason": "開催回 3 件を検出（資料・日付完備）",
+      "resultReason": "開催回 1 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 19,
+      "materialsCount": 5,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
       "manualLockActive": true
     },
     "ra-fukushima_fukko_saisei": {
-      "lastAttempt": "2027-01-01 23:29:58",
+      "lastAttempt": "2027-01-02 15:51:09",
       "result": "success",
-      "resultReason": "開催回 7 件を検出（資料・日付完備）",
+      "resultReason": "開催回 5 件を検出（資料・日付完備）",
       "extractionMethod": "rule",
-      "materialsCount": 75,
+      "materialsCount": 57,
       "datesCount": 5,
       "failureReason": "",
       "consecutiveFailures": 0,
@@ -36379,6 +36370,15 @@
       "reason": "10-day crawl review noise/press/subpage cleanup"
     },
     {
+      "id": "npsc-briefing",
+      "name": "国家公安委員会",
+      "ministry": "NPSC",
+      "category": "COUNCIL",
+      "officialUrl": "https://www.npsc.go.jp/notice/briefing/index.html",
+      "rejectedAt": "2027-01-02",
+      "reason": "通常の審議会ではなく委員長記者会見要旨のため会議体対象外"
+    },
+    {
       "id": "nta-1219",
       "name": "酒類分科会",
       "ministry": "NTA",
@@ -38225,6 +38225,7 @@
       "atla-boueisangyou_kentoukai",
       "atla-jiki_system",
       "atla-shitauke_kentoukai",
+      "caa-shohisha_seisaku",
       "caa-shokuhin_loss_sakugen",
       "cao-218",
       "cao-220",
@@ -38691,6 +38692,7 @@
       "jfa-suisan_maguro",
       "jfa-suisan_shouhi_kakudai",
       "jfa-umigyo_kyougikai",
+      "jma-longfcst_kentoukai",
       "jsa-046_index",
       "jsa-622",
       "jsa-sports_guideline",
@@ -39098,6 +39100,7 @@
       "mof-shinkahei_arikata",
       "mof-study_on_chain",
       "mof-syogaku_yunyu_wg",
+      "mofa-gaimu_jinji",
       "mofa-kaigai_kouryushingi",
       "moj-1197",
       "moj-2978",
@@ -39176,9 +39179,11 @@
       "nta-tochihyoka_takamatsu",
       "nta-tochihyoka_tokyo",
       "nta-zeirishi",
+      "ra-cat_137",
       "ra-fukko_suishin",
       "ra-fukko_suishin_kaigi",
       "ra-fukushima_fukko_saisei",
+      "rinya-1284",
       "rinya-rinsei_shingikai",
       "rinya-suigenrin_kentoukai",
       "smea-1307",
@@ -40838,6 +40843,8 @@
       "caa-shokuhin_loss_sakugen-20241224-010",
       "caa-shokuhin_loss_sakugen-20250319-011",
       "caa-shokuhin_loss_sakugen-20260302-012",
+      "caa-shouhisha_anzen_chousa-20220228-s02",
+      "caa-shouhisha_kyouiku_suishin-20191001-s04",
       "cao-216-20080917-001",
       "cao-216-20090227-004",
       "cao-216-20090602-008",
@@ -48628,6 +48635,9 @@
       "jfa-umigyo_kyougikai-20231213-001",
       "jfa-umigyo_kyougikai-20250203-002",
       "jfa-umigyo_kyougikai-20260122-003",
+      "jma-longfcst_kentoukai-20260213-001",
+      "jma-longfcst_kentoukai-20260522-002",
+      "jma-longfcst_kentoukai-20260715-003",
       "jsa-046_index-20261118-001",
       "jsa-2227-20170118-001",
       "jsa-611-20150930-002",
@@ -57616,6 +57626,7 @@
       "ra-fukko_suishin-20250613-047",
       "ra-fukko_suishin-20251105-048",
       "ra-fukko_suishin-20260702-049",
+      "ra-fukko_suishin-20261102-050",
       "ra-fukko_suishin_kaigi-20120214-001",
       "ra-fukko_suishin_kaigi-20120518-002",
       "ra-fukko_suishin_kaigi-20121016-003",
@@ -57702,6 +57713,8 @@
       "rinya-1279-20260615-032",
       "rinya-1279-20260717-033",
       "rinya-1284-20130326-001",
+      "rinya-1284-20251126-s01",
+      "rinya-1284-20261026-s02",
       "rinya-1292-20260227-001",
       "rinya-rinsei_shingikai-20090715-s01",
       "rinya-rinsei_shingikai-20091030-s01",
@@ -89817,6 +89830,27 @@
       "jfa-umigyo_kyougikai-20260122-003:https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/umigyo_kyougikai-24.pdf",
       "jfa-umigyo_kyougikai-20260122-003:https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/umigyo_kyougikai-25.pdf",
       "jfa-umigyo_kyougikai-20260122-003:https://www.jfa.maff.go.jp/j/keikaku/attach/pdf/umigyo_kyougikai-26.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_gaiyo.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_sankou.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shidai.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou1.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou2.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou3.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou4.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou5.pdf",
+      "jma-longfcst_kentoukai-20260213-001:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part1/R080213_shiryou6.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_gaiyo.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shidai.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou1.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou2.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou3.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou4.pdf",
+      "jma-longfcst_kentoukai-20260522-002:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part2/R080522_shiryou5.pdf",
+      "jma-longfcst_kentoukai-20260715-003:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_gaiyo.pdf",
+      "jma-longfcst_kentoukai-20260715-003:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shidai.pdf",
+      "jma-longfcst_kentoukai-20260715-003:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shiryou1.pdf",
+      "jma-longfcst_kentoukai-20260715-003:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shiryou2-1.pdf",
+      "jma-longfcst_kentoukai-20260715-003:https://www.jma.go.jp/jma/kishou/shingikai/kentoukai/longfcst/part3/R080715_shiryou2-2.pdf",
       "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/b_menu/shingi/046_index/kaisai/jsa_00002.html",
       "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000001.pdf",
       "jsa-046_index-20261118-001:https://www.mext.go.jp/sports/content/20261130-spt_kyosport-000053505_0000002.pdf",
@@ -116011,11 +116045,22 @@
       "ppc-personalinfo_kentoukai-20241112-005:https://www.ppc.go.jp/files/pdf/20241112_kentohkai_gijiroku.pdf",
       "ppc-personalinfo_kentoukai-20241128-006:https://www.ppc.go.jp/files/pdf/20241128_kentohkai_gijiroku.pdf",
       "ppc-personalinfo_kentoukai-20241216-s03:https://www.ppc.go.jp/files/pdf/20241218_kentohkai_gijiroku.pdf",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_00.pdf",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_01.pdf",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02-02.pdf",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02-03.pdf",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/files/user/topics/main-cat7/sub-cat7-2/20261102_02_01.pdf",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/cat-156/cat-364/2026111911041410100/",
+      "ra-fukko_suishin-20261102-050:https://www.reconstruction.go.jp/topics/cat-11/cat-47/cat-155/cat-156/cat-364/2026113014145910122/",
       "rinya-1284-20130326-001:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/R01shiryou-10.pdf",
       "rinya-1284-20130326-001:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/R01shiryou-6.pdf",
       "rinya-1284-20130326-001:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/R01shiryou-7.pdf",
       "rinya-1284-20130326-001:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/R01shiryou-8.pdf",
       "rinya-1284-20130326-001:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/R01shiryou-9.pdf",
+      "rinya-1284-20251126-s01:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/R07gaiyou.html",
+      "rinya-1284-20251126-s01:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/kentouiinkai-14.pdf",
+      "rinya-1284-20261026-s02:https://www.rinya.maff.go.jp/R08gaiyou.html",
+      "rinya-1284-20261026-s02:https://www.rinya.maff.go.jp/j/kokuyu_rinya/mokuhan/attach/pdf/kentouiinkai-15.pdf",
       "rinya-rinsei_shingikai-20130403-s01:https://www.rinya.maff.go.jp/j/rinsei/singikai/pdf/25-1gijiroku.pdf",
       "rinya-rinsei_shingikai-20130911-s01:https://www.rinya.maff.go.jp/j/rinsei/singikai/pdf/25-2gijiroku.pdf",
       "rinya-rinsei_shingikai-20131112-s01:https://www.rinya.maff.go.jp/j/rinsei/singikai/pdf/25-3gijiroku.pdf",
@@ -119420,10 +119465,6 @@
       "discoveredAt": "2026/11/29 22:21",
       "discoverySource": "rule"
     },
-    "npsc-briefing": {
-      "discoveredAt": "2027/01/01 23:23",
-      "discoverySource": "rule"
-    },
     "nra-tyousa_kaisai": {
       "discoveredAt": "2026/11/28 01:15",
       "discoverySource": "rule"
@@ -120516,6 +120557,87 @@
     "atla-shitauke_kentoukai-20250220-004": {
       "discoveredAt": "2026/11/27 07:45"
     },
+    "caa-3051-20210215-001": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20211222-002": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20220530-003": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20221214-004": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20230614-005": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20231213-006": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20250121-007": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20251215-008": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-3051-20261221-009": {
+      "discoveredAt": "2027/01/02 15:46"
+    },
+    "caa-conference-20240624-001": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-conference-20240828-002": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-conference-20241225-003": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-conference-20250725-004": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-conference-20260127-005": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-conference-20261110-006": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260122-001": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260217-002": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260316-003": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260416-004": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260518-005": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260611-006": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260717-007": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260824-008": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_005-20260902-009": {
+      "discoveredAt": "2027/01/02 15:47"
+    },
+    "caa-review_meeting_018-20260121-002": {
+      "discoveredAt": "2027/01/02 15:48"
+    },
+    "caa-review_meeting_018-20260317-003": {
+      "discoveredAt": "2027/01/02 15:48"
+    },
+    "caa-review_meeting_018-20260622-001": {
+      "discoveredAt": "2027/01/02 15:48"
+    },
     "caa-shokuhin_eisei_kijun-20250929-s05": {
       "discoveredAt": "2026/09/30 07:40"
     },
@@ -120530,6 +120652,9 @@
     },
     "caa-shokuhin_eisei_kijun-20260826-s02": {
       "discoveredAt": "2026/09/05 08:19"
+    },
+    "caa-shokuhin_eisei_kijun-20261030-004": {
+      "discoveredAt": "2027/01/02 15:48"
     },
     "caa-shouhisha_anzen_chousa-20220228-s02": {
       "discoveredAt": "2026/09/19 11:58"
@@ -157788,6 +157913,27 @@
     "moj-1194-20260312-009": {
       "discoveredAt": "2026/09/19 11:57"
     },
+    "moj-1194-20260930-010": {
+      "discoveredAt": "2027/01/02 15:44"
+    },
+    "moj-fuhoukoui_hosei-20260930-001": {
+      "lastUpdatedFromCrawl": "2027/01/02 15:44"
+    },
+    "moj-fuhoukoui_hosei-20261026-002": {
+      "discoveredAt": "2027/01/02 15:44"
+    },
+    "moj-fuhoukoui_hosei-20261130-003": {
+      "discoveredAt": "2027/01/02 15:44"
+    },
+    "moj-fuhoukoui_hosei-20261223-004": {
+      "discoveredAt": "2027/01/02 15:44"
+    },
+    "moj-housei02_003007_00021-20261106-001": {
+      "discoveredAt": "2027/01/02 15:44"
+    },
+    "moj-housei02_003007_00021-20261211-002": {
+      "discoveredAt": "2027/01/02 15:44"
+    },
     "moj-housei_kaisha-20250423-001": {
       "discoveredAt": "2026/09/23 20:43"
     },
@@ -157846,7 +157992,14 @@
       "discoveredAt": "2026/10/08 18:59"
     },
     "moj-housei_kaisha-20261028-019": {
-      "discoveredAt": "2026/10/30 09:07"
+      "discoveredAt": "2026/10/30 09:07",
+      "lastUpdatedFromCrawl": "2027/01/02 15:45"
+    },
+    "moj-housei_kaisha-20261125-020": {
+      "discoveredAt": "2027/01/02 15:45"
+    },
+    "moj-housei_kaisha-20261223-021": {
+      "discoveredAt": "2027/01/02 15:45"
     },
     "moj-housei_keiji-20260730-001": {
       "discoveredAt": "2026/09/23 20:43"
@@ -158075,6 +158228,9 @@
     },
     "moj-houterasu_arikata-20260924-007": {
       "discoveredAt": "2026/09/30 07:44"
+    },
+    "moj-shouzou_koe_sekinin-20260727-005": {
+      "lastUpdatedFromCrawl": "2027/01/02 15:45"
     },
     "npa-2853-20260810-001": {
       "discoveredAt": "2026/10/12 09:15"
@@ -158895,9 +159051,62 @@
     "ppc-personalinfo_kentoukai-20241216-s03": {
       "discoveredAt": "2026/09/19 11:46"
     },
-    "ra-fukko_suishin-20261023-050": {
-      "discoveredAt": "2026/10/24 07:03",
-      "lastUpdatedFromCrawl": "2026/12/05 00:46"
+    "ra-cat_137-20130402-s37": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20131122-s35": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20160401-s33": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20161007-s31": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20170224-s29": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20170721-s27": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20171212-s25": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20180705-s23": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20190412-s21": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20191101-s19": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20210422-s17": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20210820-s15": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20220426-s13": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20230413-s11": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20230825-s09": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20240925-s07": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20250425-s05": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20251003-s03": {
+      "discoveredAt": "2027/01/02 15:50"
+    },
+    "ra-cat_137-20260911-s01": {
+      "discoveredAt": "2027/01/02 15:50"
     },
     "ra-fukko_suishin_kaigi-20261002-045": {
       "discoveredAt": "2026/10/08 18:55"

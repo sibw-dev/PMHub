@@ -229,33 +229,52 @@ def clean_meeting_title(title):
 
 DEFAULT_DATE_REGEX = r'(?:令和|平成)(?:\d+|元)年\d+月\d+日|\d{4}年\d+月\d+日|\d{4}[/-]\d+[/-]\d+'
 
+def _is_in_chrome(el):
+    """<header>, <nav>, <footer>, <aside> 配下の共通UI見出しであるかを判定"""
+    return bool(el.find_parent(['header', 'nav', 'footer', 'aside']))
+
 def extract_page_title(soup, rule=None, fallback_url=""):
     """
     HTML soupから会議名・ページタイトルを抽出する。
-    title_selector -> 見出しタグ (h2, h1, h3) -> <title> タグの順に探索し、ジェネリックタイトルを除外する。
+    title_selector（カンマ区切りを優先順に1セレクタずつ評価） -> 見出しタグ (h1, h2, h3) -> <title> タグの順に探索し、
+    クローム領域（header/nav/footer/aside）およびジェネリックタイトルを除外する。
     """
+    clerical_pat = r'^[0-9０-９一二三四五六七八九十]+[．.、\s\u3000]*(?:開催日時|日時|開催日|場所|議題|出席者|出席者名簿|傍聴|募集要項)'
     try:
         title = ""
         if rule:
             title_sel = rule.get("title_selector")
             if title_sel:
-                sel_el = soup.select_one(title_sel)
-                if sel_el:
-                    cand = sel_el.get_text(" ", strip=True)
-                    if cand and not is_generic_title_text(cand):
+                for raw_sel in str(title_sel).split(","):
+                    sel = raw_sel.strip()
+                    if not sel:
+                        continue
+                    for sel_el in soup.select(sel):
+                        if _is_in_chrome(sel_el):
+                            continue
+                        cand = clean_meeting_title(sel_el.get_text(" ", strip=True))
+                        if not cand or len(cand) <= 3 or is_generic_title_text(cand):
+                            continue
+                        if re.match(clerical_pat, cand):
+                            continue
                         title = cand
+                        break
+                    if title:
+                        break
 
         # title_selector で取れなかった場合、またはジェネリックタイトルの場合
         if not title or is_generic_title_text(title):
             for tag_name in ['h1', 'h2', 'h3']:
                 found_tags = soup.find_all(tag_name)
                 for ft in found_tags:
+                    if _is_in_chrome(ft):
+                        continue
                     t_cand = ft.get_text(" ", strip=True)
                     t_cand = clean_meeting_title(t_cand)
                     if not t_cand or len(t_cand) <= 3:
                         continue
                     # 事務的見出し（例: １ 日時、２ 場所、３ 議題、１．日時 等）をスキップ
-                    if re.match(r'^[0-9０-９一二三四五六七八九十]+[．.、\s\u3000]*(?:開催日時|日時|開催日|場所|議題|出席者|出席者名簿|傍聴|募集要項)', t_cand):
+                    if re.match(clerical_pat, t_cand):
                         continue
                     if is_generic_title_text(t_cand):
                         continue
