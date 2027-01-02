@@ -30189,6 +30189,20 @@
       ]
     },
     {
+      "id": "mlit-s504_firstclass01-20261207-002",
+      "councilId": "mlit-s504_firstclass01",
+      "name": "第2回 一級建築士試験制度の見直しに関する小委員会",
+      "date": "2026/12/07",
+      "round": 2,
+      "officialUrl": "https://www.mlit.go.jp/policy/shingikai/s504_firstclass01.html",
+      "materials": [
+        {
+          "name": "第2回小委員会 議事要旨",
+          "url": "https://www.mlit.go.jp/policy/shingikai/content/002052892.pdf"
+        }
+      ]
+    },
+    {
       "id": "cao-kisei_hatarakikata_wg-20261204-001",
       "councilId": "cao-kisei_hatarakikata_wg",
       "name": "第1回 規制改革推進会議 働き方・人への投資WG (2026年)",
@@ -44345,6 +44359,24 @@
         {
           "name": "議事録",
           "url": "https://www.soumu.go.jp/main_content/001101333.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mlit-s504_firstclass01-20261019-001",
+      "councilId": "mlit-s504_firstclass01",
+      "name": "第1回 一級建築士試験制度の見直しに関する小委員会",
+      "date": "2026/10/19",
+      "round": 1,
+      "officialUrl": "https://www.mlit.go.jp/policy/shingikai/house05_sg_000321.html",
+      "materials": [
+        {
+          "name": "一級建築士試験制度の見直しの方向性(素案)",
+          "url": "https://www.mlit.go.jp/policy/shingikai/content/002044711.pdf"
+        },
+        {
+          "name": "第1回小委員会 議事要旨",
+          "url": "https://www.mlit.go.jp/policy/shingikai/content/002044713.pdf"
         }
       ]
     },
@@ -244811,6 +244843,6 @@
     "data_archive_2.json",
     "data_archive_3.json"
   ],
-  "totalMeetingsCount": 27706,
-  "totalMaterialsCount": 176014
+  "totalMeetingsCount": 27708,
+  "totalMaterialsCount": 176017
 }
