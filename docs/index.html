@@ -50,7 +50,7 @@
   <meta http-equiv="Expires" content="0" />
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="/styles.css?v=20261209" />
+  <link rel="stylesheet" href="/styles.css?v=20270102" />
 </head>
 
 <body>
@@ -112,7 +112,7 @@
       </nav>
 
       <!-- Right Header Actions -->
-      <div class="header-actions" style="display:flex; align-items:center; gap:0.5rem;">
+      <div class="header-actions">
         <button class="btn-share-url" id="copyShareUrlBtn" type="button" title="現在の表示状態のURLをコピー">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -360,7 +360,7 @@
         </svg>
         <h3>データの取得に失敗しました</h3>
         <p class="text-secondary" id="errorMessage">ネットワーク接続を確認して再試行してください。</p>
-        <button class="btn-primary" id="retryLoadBtn" type="button" style="margin-top: 1rem; padding: 0.5rem 1.5rem;">再試行</button>
+        <button class="btn-primary error-retry-btn" id="retryLoadBtn" type="button">再試行</button>
       </div>
 
       <!-- ARCHIVE LOADING BANNER (Non-blocking) -->
@@ -426,15 +426,13 @@
       </div>
 
       <!-- PRIVACY & LOCALSTORAGE NOTICE -->
-      <div class="privacy-notice-banner"
-        style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: var(--radius-md); padding: 0.9rem 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.85rem;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"
-          style="flex-shrink:0;">
+      <div class="privacy-notice-banner">
+        <svg class="privacy-notice-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           <path d="M12 8v4" />
           <path d="M12 16h.01" />
         </svg>
-        <div class="text-sm" style="color: var(--text-primary); line-height: 1.55;">
+        <div class="text-sm privacy-notice-body">
           <strong>🔒 データ保存・プライバシー保護仕様:</strong>
           登録されたウォッチリスト等の個人設定情報は、すべてお客様のブラウザ内（ローカルストレージ）にのみ安全に保存されます。会員登録やログインは不要であり、<strong>運営者や外部サーバーへ関心テーマや閲覧データが送信されることは一切ありません。</strong>
         </div>

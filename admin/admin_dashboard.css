@@ -1067,3 +1067,169 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ── RF-7 Utility & Layout Classes ── */
+.admin-backup-count {
+  color: var(--accent-primary);
+  font-weight: bold;
+}
+.admin-backup-time {
+  color: var(--color-non-state);
+  font-weight: bold;
+}
+
+.admin-field-grow {
+  flex: 1;
+  min-width: 260px;
+}
+.admin-field-w180 { width: 180px; }
+.admin-field-w160 { width: 160px; }
+.admin-field-w150 { width: 150px; }
+
+.admin-advanced-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  transition: opacity 0.2s;
+}
+.admin-checkbox-group {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: 0.45rem;
+}
+
+.admin-btn-llm {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.admin-btn-compact {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+.admin-btn-save-kw {
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
+}
+.admin-btn-ai-toggle {
+  padding: 0.5rem 1rem;
+}
+.admin-btn-xs {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+}
+
+.admin-select-auto {
+  width: auto;
+}
+.admin-select-compact {
+  width: auto;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.5rem;
+}
+.admin-checkbox-label--muted {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.admin-mt-1 {
+  margin-top: 1rem;
+}
+.admin-result-count {
+  font-weight: 700;
+  color: var(--color-success);
+}
+.admin-result-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-left: 0.5rem;
+}
+
+.keyword-override-block {
+  border-top: 1px dashed var(--border-color-strong);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+.keyword-override-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.keyword-override-input {
+  flex: 1;
+  min-width: 200px;
+}
+.keyword-save-row {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.admin-log-file-info {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.admin-log-file-path {
+  color: var(--accent-primary);
+  font-weight: bold;
+}
+
+.admin-section-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.admin-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.admin-new-meetings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.admin-desc-muted {
+  margin-top: 0.3rem;
+  color: var(--text-secondary);
+}
+.admin-desc-muted--mb {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.admin-flag-title {
+  font-size: 1rem;
+}
+.admin-flag-desc {
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+.admin-pmm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.admin-pmm-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.bulk-actions--compact {
+  margin-bottom: 1rem;
+}

@@ -83,7 +83,7 @@
               💾 data.json 世代管理 ＆ 1世代ロールバック
             </h2>
             <p class="section-subtitle">
-              自動バックアップ先: <code>admin/backups/</code> | 保持世代: <span id="adminBackupCountBadge" style="color:var(--accent-primary); font-weight:bold;">取得中...</span> | 直前バックアップ: <span id="adminLatestBackupTime" style="color:var(--color-non-state); font-weight:bold;">取得中...</span>
+              自動バックアップ先: <code>admin/backups/</code> | 保持世代: <span id="adminBackupCountBadge" class="admin-backup-count">取得中...</span> | 直前バックアップ: <span id="adminLatestBackupTime" class="admin-backup-time">取得中...</span>
             </p>
           </div>
           <div class="header-actions">
@@ -118,7 +118,7 @@
         <div class="discovery-options-panel admin-options-panel">
           <div class="admin-options-row">
             <!-- モード選択 -->
-            <div style="flex: 1; min-width: 260px;">
+            <div class="admin-field-grow">
               <label for="discoveryModeSelect" class="admin-field-label">
                 🎯 探索モード
               </label>
@@ -129,7 +129,7 @@
             </div>
 
             <!-- 対象省庁選択 -->
-            <div style="width: 180px;">
+            <div class="admin-field-w180">
               <label for="discoveryMinistrySelect" class="admin-field-label">
                 🏛 対象府省庁
               </label>
@@ -164,7 +164,7 @@
               <label class="admin-field-label" title="各府省庁の新着情報を決定論的に1ファイル（digest_YYYYMMDD.json）へ集約し、単一リクエストで新規会議体をLLM検知します（呼出上限目安: Daily 3回 / Weekly 10回 / Monthly 30回）">
                 🤖 LLM判定モード
               </label>
-              <button class="btn-secondary" id="adminDiscoveryLlmToggleBtn" style="padding: 0.5rem 0.85rem; font-size: 0.85rem; white-space: nowrap;">
+              <button class="btn-secondary admin-btn-llm" id="adminDiscoveryLlmToggleBtn">
                 <span id="adminDiscoveryLlmToggleLabel">状態: 読込中...</span>
               </button>
             </div>
@@ -174,7 +174,7 @@
           </div>
         </div>
 
-        <div style="margin-top: 1rem;">
+        <div class="admin-mt-1">
           <div class="crawler-progress-bar">
             <div class="crawler-progress-fill" id="discoveryProgressFill"></div>
           </div>
@@ -187,10 +187,10 @@
 
           <div id="discoverySummaryBar" class="crawler-summary-bar">
             <div>
-              <span style="font-weight: 700; color: var(--color-success);" id="discoveryResultCount">✨ 新規会議体 X 件を検出しました！</span>
-              <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 0.5rem;">「会議体データ管理」に未レビューとして追加されました。</span>
+              <span class="admin-result-count" id="discoveryResultCount">✨ 新規会議体 X 件を検出しました！</span>
+              <span class="admin-result-hint">「会議体データ管理」に未レビューとして追加されました。</span>
             </div>
-            <button class="btn-bulk export-json" data-action="switch-tab" data-tab="tab-councils" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+            <button class="btn-bulk export-json admin-btn-compact" data-action="switch-tab" data-tab="tab-councils">
               🔍 会議体データ管理で確認・レビューする ↗
             </button>
           </div>
@@ -214,19 +214,19 @@
               <p class="help-text">リンクテキスト内にこれらの語句が含まれている場合は除外します。</p>
             </div>
 
-            <div style="border-top: 1px dashed var(--border-color-strong); padding-top: 0.75rem; margin-top: 0.75rem;">
+            <div class="keyword-override-block">
               <label class="admin-field-label">省庁別の例外設定（個別追加・個別除外）</label>
-              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
-                <select id="kwMinistrySelect" class="admin-select" style="width: auto;">
+              <div class="keyword-override-row">
+                <select id="kwMinistrySelect" class="admin-select admin-select-auto">
                   <option value="">省庁を選択...</option>
                 </select>
-                <input type="text" id="kwMinAddInput" placeholder="この省庁のみの追加キーワード（カンマ区切り）" style="flex: 1; min-width: 200px;" />
-                <input type="text" id="kwMinExcInput" placeholder="この省庁のみの除外キーワード（カンマ区切り）" style="flex: 1; min-width: 200px;" />
+                <input type="text" id="kwMinAddInput" class="keyword-override-input" placeholder="この省庁のみの追加キーワード（カンマ区切り）" />
+                <input type="text" id="kwMinExcInput" class="keyword-override-input" placeholder="この省庁のみの除外キーワード（カンマ区切り）" />
               </div>
             </div>
 
-            <div style="margin-top: 1rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
-              <button class="btn-bulk export-json" id="btnSaveKeywords" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
+            <div class="keyword-save-row">
+              <button class="btn-bulk export-json admin-btn-save-kw" id="btnSaveKeywords">
                 💾 キーワード設定を保存
               </button>
             </div>
@@ -260,7 +260,7 @@
         <div class="crawler-options-panel admin-options-panel">
           <div class="admin-options-row">
             <!-- モード選択 -->
-            <div style="flex: 1; min-width: 260px;">
+            <div class="admin-field-grow">
               <label for="crawlModeSelect" class="admin-field-label">
                 🎯 探索モード
               </label>
@@ -271,7 +271,7 @@
             </div>
 
             <!-- 対象省庁選択 -->
-            <div style="width: 180px;">
+            <div class="admin-field-w180">
               <label for="crawlMinistrySelect" class="admin-field-label">
                 🏛 対象府省庁
               </label>
@@ -301,8 +301,8 @@
             </div>
 
             <!-- 通常巡回用詳細オプション -->
-            <div id="crawlAdvancedOptionsWrapper" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; transition: opacity 0.2s;">
-              <div style="width: 150px;">
+            <div id="crawlAdvancedOptionsWrapper" class="admin-advanced-options">
+              <div class="admin-field-w150">
                 <label for="crawlRecentYearsSelect" class="admin-field-label">
                   📅 対象年数
                 </label>
@@ -315,7 +315,7 @@
                 </select>
               </div>
 
-              <div style="width: 160px;">
+              <div class="admin-field-w160">
                 <label for="crawlRecheckRecentSelect" class="admin-field-label" title="既に登録済みの開催回のうち、最新何回分を資料更新確認するか">
                   🔄 直近再検査回数
                 </label>
@@ -326,7 +326,7 @@
                 </select>
               </div>
 
-              <div style="display: flex; gap: 1rem; align-items: center; padding-bottom: 0.45rem;">
+              <div class="admin-checkbox-group">
                 <label class="admin-checkbox-label">
                   <input type="checkbox" id="crawlFullCheckOption"> 全件再検査
                 </label>
@@ -341,7 +341,7 @@
               <label class="admin-field-label" title="有効にすると、開催回クロール時にGemini APIによる高精度抽出・フォールバックを適用します">
                 🧠 LLM抽出モード
               </label>
-              <button class="btn-secondary" id="adminLlmToggleBtn" style="padding: 0.5rem 0.85rem; font-size: 0.85rem; white-space: nowrap;">
+              <button class="btn-secondary admin-btn-llm" id="adminLlmToggleBtn">
                 <span id="adminLlmToggleLabel">状態: 読込中...</span>
               </button>
             </div>
@@ -351,9 +351,9 @@
           </div>
         </div>
 
-        <div style="margin-top: 1rem;">
-          <div id="adminCrawlerLogFileInfo" style="display: none; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-family: monospace;">
-            📄 ログファイル: <span id="adminCrawlerLogFilePath" style="color: var(--accent-primary); font-weight: bold;"></span>
+        <div class="admin-mt-1">
+          <div id="adminCrawlerLogFileInfo" class="admin-log-file-info">
+            📄 ログファイル: <span id="adminCrawlerLogFilePath" class="admin-log-file-path"></span>
           </div>
 
           <div class="crawler-progress-bar">
@@ -370,26 +370,26 @@
 
       <!-- 2.5. NEWLY DISCOVERED MEETINGS PREVIEW -->
       <section class="admin-card card-glass admin-card--new-meetings" id="newlyDiscoveredSection">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+        <div class="admin-section-toolbar">
           <h3 class="admin-section-title--success">🤖 自動クロール追加・更新された開催回 (<span id="newlyDiscoveredCount">0</span> 件)</h3>
-          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-            <select id="newMeetingsDaysSelect" data-change-action="reload-new-meetings" class="admin-select" style="width: auto; font-size: 0.78rem; padding: 0.3rem 0.5rem;">
+          <div class="admin-toolbar-controls">
+            <select id="newMeetingsDaysSelect" data-change-action="reload-new-meetings" class="admin-select admin-select-compact">
               <option value="7">直近 7 日以内の自動追加・更新</option>
               <option value="30">直近 30 日以内の自動追加・更新</option>
               <option value="0">最新クロール新着フラグのみ</option>
               <option value="-1">すべての自動クロール履歴</option>
             </select>
-            <label class="admin-checkbox-label" style="font-size: 0.78rem; color: var(--text-secondary);">
+            <label class="admin-checkbox-label admin-checkbox-label--muted">
               <input type="checkbox" id="newMeetingsUnverifiedOnly" checked data-change-action="reload-new-meetings" />
               未補正 (manualLock=OFF) のみ
             </label>
-            <button type="button" class="btn-secondary" data-action="jump-auto-crawled-meeting" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;">
+            <button type="button" class="btn-secondary admin-btn-xs" data-action="jump-auto-crawled-meeting">
               📋 会議データ管理で一覧・AI補正対象を確認 ↗
             </button>
           </div>
         </div>
-        <p class="text-sm" style="color: var(--text-secondary); margin-bottom: 1rem;">定期自動クロール（GitHub Actions 等）またはローカルクロールで追加・更新された開催回です。AI補正や手動確認が完了した項目は「🔒 確認済ロック」で保護できます。</p>
-        <div id="newlyDiscoveredListContainer" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 380px; overflow-y: auto;">
+        <p class="text-sm admin-desc-muted--mb">定期自動クロール（GitHub Actions 等）またはローカルクロールで追加・更新された開催回です。AI補正や手動確認が完了した項目は「🔒 確認済ロック」で保護できます。</p>
+        <div id="newlyDiscoveredListContainer" class="admin-new-meetings-list">
           <!-- Rendered dynamically -->
         </div>
       </section>
@@ -397,14 +397,14 @@
       <!-- 3. CONFIGURATION & FEATURE FLAGS -->
       <section class="admin-card card-glass">
         <h3>⚙️ システム設定・Feature Flag 管理</h3>
-        <p class="text-sm" style="margin-top: 0.3rem; color:var(--text-secondary);">Token消費量や各種表示機能の切り替えを管理できます。</p>
+        <p class="text-sm admin-desc-muted">Token消費量や各種表示機能の切り替えを管理できます。</p>
 
         <div class="admin-flag-row">
           <div>
-            <strong style="font-size: 1rem;">🤖 AI概要要約機能 (Token Control)</strong>
-            <p class="text-sm" style="color:var(--text-secondary); margin-top:0.2rem;">有効にすると一般ポータルでAIによるポイント要約が表示されます（無効時はToken消費を抑止）。</p>
+            <strong class="admin-flag-title">🤖 AI概要要約機能 (Token Control)</strong>
+            <p class="text-sm admin-flag-desc">有効にすると一般ポータルでAIによるポイント要約が表示されます（無効時はToken消費を抑止）。</p>
           </div>
-          <button class="btn-secondary" id="adminAiToggleBtn" style="padding:0.5rem 1rem;">
+          <button class="btn-secondary admin-btn-ai-toggle" id="adminAiToggleBtn">
             <span id="adminAiToggleLabel">状態: OFF (抑止中)</span>
           </button>
         </div>
@@ -413,7 +413,7 @@
       <!-- 3.6. CRAWL STATUS DASHBOARD -->
       <section class="admin-card card-glass admin-card--spaced">
         <h3>📊 クロールステータス ダッシュボード</h3>
-        <p class="text-sm" style="margin-top: 0.3rem; color:var(--text-secondary);">各会議体の最新クロール結果・ステータス状況</p>
+        <p class="text-sm admin-desc-muted">各会議体の最新クロール結果・ステータス状況</p>
 
         <div class="summary-grid summary-grid--spaced" id="crawlStatusSummary">
           <div class="summary-stat"><span class="stat-label">🟢 成功 (Success)</span><span class="stat-value approved" id="statCrawlSuccess">0</span></div>
@@ -435,14 +435,14 @@
 
       <!-- 3.7. PMM LOCAL MATERIALS DASHBOARD (Drop 71) -->
       <section class="admin-card card-glass admin-card--pmm">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+        <div class="admin-pmm-header">
           <div>
             <h3 class="admin-section-title--pmm">📁 配付資料・会議体資料 ローカル保存状況 (PMM)</h3>
-            <p class="text-sm" style="margin-top: 0.3rem; color: var(--text-secondary);">
+            <p class="text-sm admin-desc-muted">
               <code>local_docs/</code> 配下のローカル保存資産統計（省庁別直列・1.0s間隔ダウンロード）
             </p>
           </div>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <div class="admin-pmm-actions">
             <button class="btn-bulk btn-save-direct" id="btnSyncPmmStatus" data-action="sync-pmm-status" title="ダウンロードを行わず、local_docs/ 配下の実ファイルを走査してDBステータスを最新化します">
               🔄 格納状況を再スキャンして同期
             </button>
@@ -463,7 +463,7 @@
       <!-- 4. DATA STATUS INSPECTOR -->
       <section class="admin-card card-glass">
         <h3>📄 最新クロール・データステータス (`docs/data.json`)</h3>
-        <p class="text-sm" style="margin-top: 0.3rem; color:var(--text-secondary);">docs/data.json に記録された最新クロール情報および設定概要</p>
+        <p class="text-sm admin-desc-muted">docs/data.json に記録された最新クロール情報および設定概要</p>
 
         <pre class="admin-json-inspector" id="adminJsonInspector">
 JSON データを読み込み中...
@@ -600,7 +600,7 @@ JSON データを読み込み中...
 
     <!-- ── TAB 5: 省庁メタデータ管理 ── -->
     <div id="tab-ministries" class="tab-content">
-      <div class="bulk-actions" style="margin-bottom: 1rem;">
+      <div class="bulk-actions bulk-actions--compact">
         <button class="btn-bulk btn-save-direct" data-action="save-ministries-direct">💾 docs/data.json に直接反映</button>
         <button class="btn-bulk export-json" data-action="export-ministries-json">📥 変更をJSONエクスポート</button>
       </div>

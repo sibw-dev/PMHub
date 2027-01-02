@@ -87,7 +87,15 @@ function testUiDomStructureAndNoLeakage() {
     logFail("admin/admin_dashboard.html の外部 CSS (admin/admin_dashboard.css) 分離が確認できません");
     return false;
   }
-  logPass("Design Quality Gate (BAN-09): 公開・管理HTMLにインライン <style> 0件・admin_dashboard.css 分離を検証完了");
+  if (/\sstyle\s*=/i.test(htmlText)) {
+    logFail("RF-7違反: docs/index.html にインライン style 属性が残存しています");
+    return false;
+  }
+  if (/\sstyle\s*=/i.test(adminText)) {
+    logFail("RF-7違反: admin/admin_dashboard.html にインライン style 属性が残存しています");
+    return false;
+  }
+  logPass("Design Quality Gate (BAN-09 / RF-7): 公開・管理HTMLにインライン <style>・style 属性ともに 0件・外部 CSS 分離を検証完了");
 
   // Design Quality Gate: Design.md §1.1 Light/Dark テーマトークン & §1.2 tabular-nums & §1.4-3 .expanded
   const stylesCss = fs.readFileSync(STYLES_CSS_PATH, 'utf8');

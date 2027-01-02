@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
 > **最終更新**: 2027-01-02  
-> **最新 Drop**: **Drop 173**（2027-01-02 完了）  
-> **次期予定 Drop**: **Drop 174**（Track [Refactoring-v2] RF-7 または Track [Compliance] 残課題等）  
+> **最新 Drop**: **Drop 174**（2027-01-02 完了）  
+> **次期予定 Drop**: **Drop 175**（Track [Compliance] 残課題等）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -27,7 +27,6 @@
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
 | **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（残10件） |
 | **Track [Stale-Zero-Audit]** | **長期未更新・配付資料0件の省庁・会議体精査**<br>（`admin/check.xlsx` 更新・精査） | **長期未更新および開催回0件／配付資料0件のまま残存する省庁・会議体の棚卸しと原因別是正**<br>ローカル点検ワークブック `admin/check.xlsx` を最新 DB（`admin/pmhub.db`）の状態へ更新し、公式ページと突合して「廃止・終了」「URL移転」「スクレイピングルール不適合」「誤登録ノイズ」「正常（一時休止・非公開等）」へ分類・精査の上、是正と再発防止ガードへ横展開する。 | **省庁別の取得漏れ・廃止判定・URL不整合を解消し、クロール対象と公開データの網羅性を最新化** | **【未着手】** |
-| **Track [Refactoring-v2]** | **構造衛生・SSoT化・肥大モジュール分割**<br>(残: RF-7) | **HTML インライン `style` の外部 CSS クラス化・CSS 整理**<br>・RF-7: HTML インライン `style`（管理画面・公開画面）の外部 CSS クラス化および CSS 整理（RF-1〜RF-6 は Drop 171〜173 にて完了） | **スタイル定義の保守性・CSP 整合性をさらに向上** | **【進行中】**<br>（残1件: RF-7） |
 
 ### 1-2. 各Trackの詳細
 
@@ -131,15 +130,6 @@
 
 ---
 
-#### 【Track: Refactoring-v2】構造衛生・SSoT化・肥大モジュール分割（残: RF-7）
-
-- **背景と課題**:
-  Drop 171〜173 にて RF-1〜RF-6（省庁/キーワード SSoT 化・DB マッパー共通化・`docs/app.js` 分割・クローラー/パーサー責務分離・Case 2 異ホスト並列化・DB 接続統一/例外絞り込み）を完了した。残課題として HTML 内のインライン `style` 属性の外部 CSS クラス化および CSS 整理を残す。
-- **残作業スコープ**:
-  - **RF-7（優先度：低）**: HTML インライン `style`（管理画面・公開画面）の外部 CSS クラス化および CSS 整理。
-
----
-
 ## 2. 実装済 Drop
 
 > [!IMPORTANT]
@@ -160,6 +150,7 @@
 | **Track [Crawl-Discovery-Accuracy]** | **新規会議体・開催回クロール網羅性向上＆難読ページ構造補完（全3フェーズ）** | Drop 150, 152, 153 | ホスト単位WAF遮断・WARP除外・資料0件再巡回・回次なしURL昇格（フェーズ1）、ディスカバリーCI自動化・外局7機関Daily追加・多段逆引き・未マッチ検知（フェーズ2）、`diagnose_rules.py` 診断＆バッチLLMフォールバック（フェーズ3）を完遂 |
 | **Track [LLM-Assist]** | **決定論的1ファイル新着ダイジェスト & LLM判定・クロール階層型フォールバック** | Drop 81, 153 | SHA-256キャッシュ (`llm_cache`)・API予算上限・`item_id`/`link_id` 厳格参照によるハルシネーション遮断下で、新規会議体1ファイル判定（フェーズ1）および異常スコア高会議体バッチDOM構造補完（フェーズ2）を完遂 |
 | **Track [Refactoring]** | **コードベース構造改善・重複解消・責務分離（R-1〜R-8 / 優先度：高〜低）** | Drop 162, 163, 164, 165, 166, 167 | `crawler.py` 6,363→2,161行（重複33ノード撤去＋4サブモジュール化）、`io_helpers.py` 集約、`server.py` ルートテーブル化＆差分SQL更新、`docs/app.js` 構造整理、`admin_dashboard.js` 3,162→331行（6モジュール分割＋インラインハンドラ全廃）、旧3スクリプト撤去＆内部二重import全廃、`discover_councils.py` 1,133→749行＆`run_test_suite.py` 1,432→439行（`testing/suites/` 分離）を完遂 |
+| **Track [Refactoring-v2]** | **構造衛生・SSoT化・肥大モジュール分割（RF-1〜RF-7）** | Drop 171, 172, 173, 174 | `ministry_registry.py` SSoT化（RF-1）、`mappers.py` 共通化＆`db_manager.py` 1,048→811行（RF-2）、`docs/app.js` 2,679→1,214行・`docs/js/` 4モジュール分割（RF-3）、`session.py`/`date_parser.py`/`news_portal.py` 分離（RF-4）、Case 2 異ホスト並列化（RF-5）、生 `sqlite3.connect()` 0件化＆例外具体化（RF-6）、公開・管理 HTML インライン `style` 全廃＆再発防止ゲート追加（RF-7）を完遂 |
 
 #### 【Track: Same-Day-Deduplication】同一会議体・同日開催回の重複排除 & データ品質是正（HIRAI Pitch 資料重複を含む） (Drop 121, 122, 124, 126 にて完遂)
 
@@ -380,6 +371,8 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 171** | **`Track [Refactoring-v2]` 第1ステップ: 省庁/キーワード SSoT 化 & Case 2 異ホスト並列化（RF-1 + RF-5）** | **`admin/ministry_registry.py` 新設による共通定義一元化とリンク疎通検証の並列高速化**<br>1. **RF-1（`admin/ministry_registry.py` 新設・198行）**: `NEWS_MEETING_KEYWORDS` / `NEWS_NAV_EXCLUDES` / `SUB_COUNCIL_KEYWORDS` / `RELATED_MINISTRIES` / ドメイン逆引きマップ・`sync_domain_map_from_ministries()`・`infer_ministry_from_url()` を一元化し、`news_portal.py`・`crawler.py`・`noise_filters.py`・`pipeline_helpers.py` の重複定義を撤去。<br>2. **RF-5（`testing/suites/syntax_and_links.py`）**: Case 1 構文検証対象に `docs/js/*.js` を追加し、Case 2 `check_link_health()` を同一ドメイン直列（0.35秒以上）× 異ホスト並列ワーカー（`ThreadPoolExecutor`、最大6並列）およびスレッドセーフな URL キャッシュへ改修。<br>3. **単体テスト追加（`testing/test_crawler_foundation.py`）**: SSoT 動作・動的マップ同期・並列リンク検証とキャッシュのオフライン単体テスト2件を追加。 | **重複定義解消（`news_portal.py` −100行規模）・Case 2 異ホスト並列化、統合10/10ケース＋単体14/14種完全合格（70.12s）** |
 | **Drop 172** | **`Track [Refactoring-v2]` 第2ステップ: DBマッパー共通化・接続管理統一・例外絞り込み（RF-2 + RF-6）** | **`admin/db/mappers.py` 新設による双方向変換共通化と `admin/` 全域の DB 接続統一・例外具体化**<br>1. **RF-2（`admin/db/mappers.py` 新設・292行）**: 全6テーブル（`crawl_statuses`, `council_materials`, `councils`, `materials`, `meetings`, `rejected_councils`）の純粋な双方向変換関数を集約し、`db_manager.py`（1,048→811行）・`export_data.py`（357行）・`sync_from_json.py`（417行）・`seed_db.py`（354行）の重複変換・巨大関数をテーブル別ヘルパーへ分割。<br>2. **RF-6（`admin/db/io_helpers.py` ほか `admin/` 全域）**: `open_db_connection()` を追加し、`admin/` 配下の生 `sqlite3.connect()` 呼び出しを完全排除（AST/文字列検査テストで再発防止）。無音 `except Exception: pass` を具体的な例外型（`sqlite3.Error`, `OSError` 等）へ絞り込み。<br>3. **単体テスト追加・更新（`testing/test_db_pipeline.py`, `testing/test_crawler_incremental.py`）**: 全6テーブル往復変換検証＆生 `sqlite3.connect(` 0件強制テストを追加。 | **`db_manager.py` −237行・生 `sqlite3.connect()` 0件化（15ファイル +1,574 / −1,674）、統合10/10ケース＋単体14/14種完全合格** |
 | **Drop 173** | **`Track [Refactoring-v2]` 第3ステップ: `docs/app.js` 4モジュール分割 & クローラー/パーサー責務分離（RF-3 + RF-4）** | **公開ポータル JS のビルド不要・CSP 準拠分割およびクローラー前後処理・日付抽出・ニュース抽出の責務分離**<br>1. **RF-3（`docs/js/` 4モジュール新設・`docs/app.js`・`docs/index.html`・`testing/test_js_runtime.js`）**: `docs/js/utils.js`（384行）・`render_cards.js`（489行）・`analytics.js`（286行）・`modal_export.js`（212行）を IIFE＋`window.PMHub*` 名前空間で新設し、`docs/app.js` をコーディネータ専任の 1,214行へスリム化（`app.test.js` CommonJS 互換維持）。`test_js_runtime.js` を全スクリプト順読込＋`docs/js/*.js` インラインイベント検査へ拡張。<br>2. **RF-4（`admin/crawler_modules/session.py`・`date_parser.py`・`news_portal.py`・`parent_parser.py`・`crawler.py`）**: `CrawlSession` & `reset_newly_discovered_flags` を `session.py`（170行）へ、`date_parser.py`（267行）を `parent_parser.py` から分離（互換再エクスポート維持）。`news_portal.py` の `extract_news_items_from_html`（305行）を4種パーサー関数へ分割。<br>3. **単体テスト追加（`testing/test_crawler_foundation.py`）**: シャドーイング検査対象に `date_parser.py`/`session.py` を追加し、分離2モジュールのオフライン単体テストを追加。 | **`docs/app.js` 2,679→1,214行（−54.7%）・`parent_parser.py` 1,281→1,030行・`crawler.py` 2,010→1,867行、統合10/10ケース＋単体14/14種完全合格（86.64s）** |
+
+| **Drop 174** | **`Track [Refactoring-v2]` 最終弾: HTML インライン `style` 全廃 & 外部 CSS クラス化（RF-7・Track完遂）** | **公開・管理 HTML のインライン `style` 属性（計47箇所）を外部 CSS へ完全分離し再発防止ゲートを追加**<br>1. **公開ポータル（`docs/index.html`, `docs/styles.css`）**: インライン `style` 5箇所（`.header-actions`, `#retryLoadBtn`, `.privacy-notice-banner`, アイコン SVG, 本文）を `docs/styles.css`（`.error-retry-btn`, `.privacy-notice-banner` 系）へ移行しキャッシュバスターを `?v=20270102` へ更新。<br>2. **管理コンソール（`admin/admin_dashboard.html`, `admin/admin_dashboard.css`）**: インライン `style` 42箇所をレイアウト・ボタン・フォーム・ログ表示・ツールバー用のセマンティック CSS クラス群へ完全移行。<br>3. **再発防止ゲート追加（`testing/test_js_runtime.js`）**: ケース3 Design Quality Gate にて公開・管理 HTML のインライン `style=` 属性0件を常時自動検証。 | **HTML インライン `style` 47件→0件・`Track [Refactoring-v2]`（RF-1〜RF-7）完遂、統合10/10ケース＋単体14/14種完全合格（316.82s）** |
 
 ---
 
@@ -5842,3 +5835,28 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
   2. **新着検知・自動更新の挙動**: 抽出アルゴリズム・`scrapingRules` 定義・名寄せロジックは不変のため、次回クロール時の新着検知・自動更新挙動は Drop 170 時点と同一。
   3. **クローラー負荷への影響**: 同一ホスト直列化とレートリミット（0.35秒以上）は変更なし。
 - **次回アクション**: `feature/track-refactoring-v2` の `main` マージ・`origin/main` push 承認を確認。**Drop 174** 以降で `Track [Refactoring-v2]` 残課題 **RF-7**（HTML インライン `style` 外部 CSS 化）または `Track [Compliance]` 残課題へ着手可能。
+
+### Drop 174: `Track [Refactoring-v2]` 最終弾 — HTML インライン `style` 全廃 & 外部 CSS クラス化 (RF-7・Track完遂) (2027-01-02 完了)
+
+#### 1. 背景と目的
+- Drop 143 にてインライン `<style>` タグは撤去済みであったが、公開ポータル（`docs/index.html`: 5箇所）および管理コンソール（`admin/admin_dashboard.html`: 42箇所）に計47箇所のインライン `style="..."` 属性が残存していた。スタイル定義の保守性と CSP 整合性を高めるため外部 CSS クラスへ完全移行し、再発防止ゲートを追加して `Track [Refactoring-v2]`（RF-1〜RF-7）を完遂する。
+
+#### 2. 主要な施策・修正内容
+1. **公開ポータル外部 CSS 化（`docs/index.html`, `docs/styles.css`）**:
+   - `.header-actions` の `gap` を `0.5rem` へ整合し、`.error-retry-btn`, `.privacy-notice-banner`, `.privacy-notice-icon`, `.privacy-notice-body` を追加して全5箇所のインライン `style` を撤去。
+   - `docs/index.html` の CSS 参照を `/styles.css?v=20270102` へ更新。
+2. **管理コンソール外部 CSS 化（`admin/admin_dashboard.html`, `admin/admin_dashboard.css`）**:
+   - `admin/admin_dashboard.css` 末尾に `RF-7 Utility & Layout Classes` セクションを追加（バックアップバッジ、実行オプション幅・配置、コンパクトボタン・セレクト、キーワード例外設定、ログファイル案内、自動クロール新着一覧、PMM ヘッダー、セクション説明文等）し、全42箇所のインライン `style` を撤去。
+3. **再発防止ゲート追加（`testing/test_js_runtime.js`）**:
+   - `testUiDomStructureAndNoLeakage()` の Design Quality Gate にて、公開・管理 HTML に対する `/\sstyle\s*=/i` チェックを追加（0件必須）。
+4. **`DROPS.md` の Track 完了アーカイブ整理**:
+   - 運用規約（`AGENTS.md` §3-3）に従い、`Track [Refactoring-v2]` を第1章（`1-1` / `1-2`）から除外し、第2章 `2-0. 完了済 Track アーカイブ` へ登録（Drop 171〜174）。
+
+#### 3. 達成された指標・成果
+- **HTML インライン `style` 属性数**: 公開5件＋管理42件（計47件）→ **0件**（`Select-String` 確認済み）。
+- **統合テストスイート**: `python testing/run_test_suite.py --all-layers` 完全合格（統合 **10/10ケース**・単体 **14/14種**・所要時間 **316.82秒**、※並行実行中の別プロセス I/O 影響により Case 5 が 244.57s）。
+- **`Track [Refactoring-v2]`（RF-1〜RF-7）完遂**: Drop 171〜174 の4 Drop で全項目を完了。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**: HTML/CSS および UI 静的テストのみの変更であり、クローラー本体（`admin/crawler.py` / `admin/crawler_modules/`）・手動保護データ（`manualLock`）・スクレイピングルール・クロール負荷（同一ホスト直列化・0.35秒以上待機）への影響はない。
+- **次回アクション**: `feature/drop174-rf7-css-cleanup` の `main` マージ・`origin/main` push 承認を確認後、**Drop 175** 以降で `Track [Compliance]` 残課題・`Track [Stale-Zero-Audit]`・`Track [Core-Policy-Filter]` 等へ着手可能。
