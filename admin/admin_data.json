@@ -8110,7 +8110,9 @@
     },
     "mlit-s504_firstclass01": {
       "template": "tpl-ministry-hybrid-kaisai",
-      "manualLock": true
+      "manualLock": true,
+      "subpage_discovery_pattern": "house05_sg_\\d+(?:_\\d+)?\\.html",
+      "extract_from_parent_table": true
     },
     "mlit-shakai_shingikai": {
       "template": "tpl-parent-table-direct",
@@ -39029,6 +39031,7 @@
       "mlit-koutsu",
       "mlit-renkei_shoiinkai",
       "mlit-roumuhikijun_wg",
+      "mlit-s504_firstclass01",
       "mlit-shakai_shingikai",
       "mlit-shinkansen_kashitsuke_shoiinkai",
       "mlit-unyu",
@@ -55505,6 +55508,8 @@
       "mlit-roumuhikijun_wg-20251027-011",
       "mlit-roumuhikijun_wg-20260326-012",
       "mlit-roumuhikijun_wg-20261005-013",
+      "mlit-s504_firstclass01-20261019-001",
+      "mlit-s504_firstclass01-20261207-002",
       "mlit-shakai_shingikai-20050613-001",
       "mlit-shakai_shingikai-20070712-007",
       "mlit-shakai_shingikai-20080627-008",
@@ -108512,6 +108517,9 @@
       "mlit-roumuhikijun_wg-20261005-013:https://www.mlit.go.jp/policy/shingikai/content/002026361.pdf",
       "mlit-roumuhikijun_wg-20261005-013:https://www.mlit.go.jp/policy/shingikai/content/002026362.pdf",
       "mlit-roumuhikijun_wg-20261005-013:https://www.mlit.go.jp/policy/shingikai/content/002026363.pdf",
+      "mlit-s504_firstclass01-20261019-001:https://www.mlit.go.jp/policy/shingikai/content/002044711.pdf",
+      "mlit-s504_firstclass01-20261019-001:https://www.mlit.go.jp/policy/shingikai/content/002044713.pdf",
+      "mlit-s504_firstclass01-20261207-002:https://www.mlit.go.jp/policy/shingikai/content/002052892.pdf",
       "mlit-shakai_shingikai-20050613-001:http://www.mlit.go.jp/singikai/koutusin/koutu/planning/9/images/01.pdf",
       "mlit-shakai_shingikai-20050613-001:http://www.mlit.go.jp/singikai/koutusin/koutu/planning/9/images/02.pdf",
       "mlit-shakai_shingikai-20050613-001:http://www.mlit.go.jp/singikai/koutusin/koutu/planning/9/images/031.pdf",
