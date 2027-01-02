@@ -553,6 +553,47 @@ class TestCrawlerQuality(unittest.TestCase):
         self.assertIn("第４回", meta[expected_url]["anchor_text"])
         self.assertIn("企画・モニタリング専門委員会", meta[expected_url]["anchor_text"])
 
+    def test_extract_page_title_priority_and_chrome_exclusion(self):
+        """MOJ/CAA回帰: title_selector を優先順に評価し、<header>/共通ナビ見出し('検索','消費者の方')を誤採用しないこと"""
+        from bs4 import BeautifulSoup
+        from crawler import extract_page_title
+
+        rule = {"title_selector": "main h1, #contents h1, h1, h2, .main_title, .title"}
+
+        moj_html = """
+        <html><body>
+          <header><h2>検索</h2></header>
+          <div id="contents">
+            <h1 class="cnt_ttl01">法制審議会会社法制（株式・株主総会等関係）部会第２１回会議（令和８年１２月２３日開催）</h1>
+          </div>
+        </body></html>
+        """
+        self.assertIn(
+            "法制審議会会社法制",
+            extract_page_title(BeautifulSoup(moj_html, "html.parser"), rule=rule),
+        )
+
+        # headerタグ外の共通見出しでも GENERIC_EXACT_ONLY_KEYWORDS('消費者の方') でスキップされること
+        caa_html = """
+        <html><body>
+          <div><h2>消費者の方</h2></div>
+          <main><h1>食品衛生基準審議会</h1></main>
+        </body></html>
+        """
+        self.assertEqual(
+            extract_page_title(BeautifulSoup(caa_html, "html.parser"), rule=rule),
+            "食品衛生基準審議会",
+        )
+
+    def test_is_preliminary_notice_page_allows_combined_material_minutes_titles(self):
+        """CAA回帰: '会議資料/議事要旨' 等の資料併記ページを事前告知・議事要旨単体として誤除外しないこと"""
+        from crawler import is_preliminary_notice_page
+
+        self.assertFalse(is_preliminary_notice_page("https://www.caa.go.jp/policies/council/csic/meeting_materials_001/", "会議資料/議事要旨 | 消費者庁", check_generic=False))
+        self.assertFalse(is_preliminary_notice_page("https://www.caa.go.jp/policies/council/cepc/meeting_materials_7/", "会議資料・議事録(第7期) | 消費者庁", check_generic=False))
+        self.assertTrue(is_preliminary_notice_page("https://example.go.jp/test.html", "第5回検討会 議事要旨", check_generic=False))
+        self.assertTrue(is_preliminary_notice_page("https://example.go.jp/test.html", "第5回検討会の開催案内", check_generic=False))
+
 
 if __name__ == '__main__':
     unittest.main()

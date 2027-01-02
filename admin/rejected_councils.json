@@ -3420,6 +3420,15 @@
     "reason": "10-day crawl review noise/press/subpage cleanup"
   },
   {
+    "id": "npsc-briefing",
+    "name": "国家公安委員会",
+    "ministry": "NPSC",
+    "category": "COUNCIL",
+    "officialUrl": "https://www.npsc.go.jp/notice/briefing/index.html",
+    "rejectedAt": "2027-01-02",
+    "reason": "通常の審議会ではなく委員長記者会見要旨のため会議体対象外"
+  },
+  {
     "id": "nta-1219",
     "name": "酒類分科会",
     "ministry": "NTA",

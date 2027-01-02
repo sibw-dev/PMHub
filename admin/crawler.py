@@ -775,13 +775,17 @@ def _crawl_subpages(target_url, html, rule, quirk_note, pdf_pattern, existing_ur
                 sub_soup = BeautifulSoup(sub_html, 'html.parser')
                 sub_title = extract_page_title(sub_soup, rule, fallback_url=sub_url)
 
-                # 開催案内・事前告知ページの即時判定と破棄（AGENTS.md 第11条・第12条）
+                # 開催案内・事前告知ページの即時判定と破棄（セクション見出しh2単体での誤破棄を防止し、クローム外のh1のみ対象）
                 sub_page_title = sub_soup.title.string.strip() if sub_soup.title and sub_soup.title.string else ""
-                h_texts = [h.get_text(" ", strip=True) for h in sub_soup.find_all(['h1', 'h2'])]
+                h1_texts = [
+                    h.get_text(" ", strip=True)
+                    for h in sub_soup.find_all('h1')
+                    if not h.find_parent(['header', 'nav', 'footer', 'aside'])
+                ]
                 if (
                     is_preliminary_notice_page(sub_url, sub_title, check_generic=True) or
                     is_preliminary_notice_page(sub_url, sub_page_title, check_generic=False) or
-                    any(is_preliminary_notice_page(sub_url, h, check_generic=False) for h in h_texts)
+                    any(is_preliminary_notice_page(sub_url, h, check_generic=False) for h in h1_texts)
                 ):
                     subpage_breakdown['preliminary_notice'] += 1
                     continue
