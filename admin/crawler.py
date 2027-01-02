@@ -306,6 +306,8 @@ def load_ministry_and_host_configs_from_db(db_path=None, data=None):
     MINISTRY_DOMAINS.update(new_domains)
     _OTHER_MINISTRY_DOMAINS_MAP.clear()
     _OTHER_MINISTRY_DOMAINS_MAP.update(_build_other_ministry_domains_map(MINISTRY_DOMAINS))
+    from ministry_registry import sync_domain_map_from_ministries
+    sync_domain_map_from_ministries(ministries_cfg)
 
     if new_portals:
         MINISTRY_NEWS_PORTALS.clear()

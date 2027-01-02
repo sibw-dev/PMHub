@@ -15,11 +15,13 @@ import sqlite3
 import ssl
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -136,6 +138,7 @@ def check_syntax_errors():
     discovered_files = set()
     patterns = [
         ("docs", "*.js"),
+        ("docs/js", "*.js"),
         ("docs", "*.html"),
         ("admin", "*.py"),
         ("admin", "*.js"),
@@ -334,10 +337,10 @@ def check_link_health(explicit_urls=None, check_all=False):
         print("  [SKIP] 変更・追加された新規 URL は検出されませんでした (既存 URL の検証はスキップします)")
         return True
 
-    print(f"  検出された追加・変更 URL (計 {len(unique_urls)} 件) の疎通確認を実行中...")
+    print(f"  検出された追加・変更 URL (計 {len(unique_urls)} 件) の疎通確認を実行中 (ドメイン別直列・異ホスト並列)...")
     headers = get_browser_headers()
     broken_links = 0
-    domain_last_time = defaultdict(float)
+    state_lock = threading.Lock()
 
     cache_path = os.path.join(PROJECT_ROOT, "testing", ".url_cache.json")
     url_cache = {}
@@ -345,61 +348,81 @@ def check_link_health(explicit_urls=None, check_all=False):
         try:
             with open(cache_path, "r", encoding="utf-8") as cf:
                 url_cache = json.load(cf)
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError, ValueError):
+            url_cache = {}
 
+    now_ts = time.time()
+    domain_queues = defaultdict(list)
     for url in unique_urls:
         parsed_url = urllib.parse.urlparse(url)
         if parsed_url.scheme not in ('http', 'https'):
             print(f"  [FAIL 無効なスキーム] {url}")
             broken_links += 1
             continue
-
-        if url in url_cache and (time.time() - url_cache[url].get("t", 0) < 86400):
+        cached_entry = url_cache.get(url)
+        if isinstance(cached_entry, dict) and (now_ts - cached_entry.get("t", 0) < 86400):
             continue
+        domain_queues[parsed_url.netloc.lower()].append(url)
 
-        domain = parsed_url.netloc
-        elapsed = time.time() - domain_last_time[domain]
-        if elapsed < 0.35:
-            time.sleep(0.35 - elapsed)
-        domain_last_time[domain] = time.time()
-
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                if resp.status in (200, 301, 302, 202):
-                    print(f"  [200 OK] {url}")
-                    url_cache[url] = {"t": time.time(), "status": resp.status}
+    def _check_domain_queue(urls_for_host):
+        last_req_ts = 0.0
+        local_broken = 0
+        local_updates = {}
+        logs = []
+        for target_url in urls_for_host:
+            elapsed = time.time() - last_req_ts
+            if last_req_ts > 0 and elapsed < 0.35:
+                time.sleep(0.35 - elapsed)
+            last_req_ts = time.time()
+            try:
+                req = urllib.request.Request(target_url, headers=headers)
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    if resp.status in (200, 301, 302, 202):
+                        logs.append(f"  [200 OK] {target_url}")
+                        local_updates[target_url] = {"t": time.time(), "status": resp.status}
+                    else:
+                        logs.append(f"  [WARN {resp.status}] {target_url}")
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 401):
+                    logs.append(f"  [PASS (Bot Protected {e.code})] {target_url}")
+                    local_updates[target_url] = {"t": time.time(), "status": e.code}
                 else:
-                    print(f"  [WARN {resp.status}] {url}")
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 401):
-                print(f"  [PASS (Bot Protected {e.code})] {url}")
-                url_cache[url] = {"t": time.time(), "status": e.code}
-            else:
-                print(f"  [FAIL リンク切れ ({e.code})] {url}")
-                broken_links += 1
-        except Exception as e:
-            ssl_fallback_ok = False
-            if "CERTIFICATE_VERIFY_FAILED" in str(e):
-                try:
-                    ctx = ssl._create_unverified_context()
-                    req = urllib.request.Request(url, headers=headers)
-                    with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
-                        if resp.status in (200, 301, 302, 202):
-                            print(f"  [200 OK (SSL検証フォールバック)] {url}")
-                            url_cache[url] = {"t": time.time(), "status": resp.status}
-                            ssl_fallback_ok = True
-                except Exception:
-                    pass
-            if not ssl_fallback_ok:
-                print(f"  [FAIL 接続失敗 ({e})] {url}")
-                broken_links += 1
+                    logs.append(f"  [FAIL リンク切れ ({e.code})] {target_url}")
+                    local_broken += 1
+            except (urllib.error.URLError, OSError, TimeoutError) as e:
+                ssl_fallback_ok = False
+                if "CERTIFICATE_VERIFY_FAILED" in str(e):
+                    try:
+                        ctx = ssl._create_unverified_context()
+                        req = urllib.request.Request(target_url, headers=headers)
+                        with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
+                            if resp.status in (200, 301, 302, 202):
+                                logs.append(f"  [200 OK (SSL検証フォールバック)] {target_url}")
+                                local_updates[target_url] = {"t": time.time(), "status": resp.status}
+                                ssl_fallback_ok = True
+                    except (urllib.error.URLError, OSError, TimeoutError):
+                        pass
+                if not ssl_fallback_ok:
+                    logs.append(f"  [FAIL 接続失敗 ({e})] {target_url}")
+                    local_broken += 1
+        return local_broken, local_updates, logs
+
+    if domain_queues:
+        worker_count = min(6, len(domain_queues))
+        with ThreadPoolExecutor(max_workers=worker_count) as executor:
+            futures = [executor.submit(_check_domain_queue, q) for q in domain_queues.values()]
+            for fut in as_completed(futures):
+                loc_broken, loc_updates, logs = fut.result()
+                with state_lock:
+                    for line in logs:
+                        print(line)
+                    broken_links += loc_broken
+                    url_cache.update(loc_updates)
 
     try:
         with open(cache_path, "w", encoding="utf-8") as cf:
             json.dump(url_cache, cf)
-    except Exception:
+    except OSError:
         pass
 
     print(f"\n  検証結果: 追加・変更 URL {len(unique_urls)} 件中 リンク切れ {broken_links} 件")

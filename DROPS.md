@@ -27,6 +27,7 @@
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
 | **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（残10件） |
 | **Track [Stale-Zero-Audit]** | **長期未更新・配付資料0件の省庁・会議体精査**<br>（`admin/check.xlsx` 更新・精査） | **長期未更新および開催回0件／配付資料0件のまま残存する省庁・会議体の棚卸しと原因別是正**<br>ローカル点検ワークブック `admin/check.xlsx` を最新 DB（`admin/pmhub.db`）の状態へ更新し、公式ページと突合して「廃止・終了」「URL移転」「スクレイピングルール不適合」「誤登録ノイズ」「正常（一時休止・非公開等）」へ分類・精査の上、是正と再発防止ガードへ横展開する。 | **省庁別の取得漏れ・廃止判定・URL不整合を解消し、クロール対象と公開データの網羅性を最新化** | **【未着手】** |
+| **Track [Refactoring-v2]** | **構造衛生・SSoT化・肥大モジュール分割**<br>(RF-1〜RF-7) | **Drop 170 までの機能拡充に伴うモジュール肥大化・重複定義・テスト速度・接続衛生の是正**<br>1. RF-1: 省庁ドメイン逆引き・会議キーワードの `admin/ministry_registry.py` への SSoT 化<br>2. RF-2: DB 4ファイルの行⇔JSON変換の `admin/db/mappers.py` 共通化と巨大関数分割<br>3. RF-3: `docs/app.js` の `docs/js/` 5モジュール分割<br>4. RF-4: クローラー前後処理（`CrawlSession`）・`news_portal.py`・`parent_parser.py` の責務分割<br>5. RF-5: Case 2 リンク検証のホスト別直列・異ホスト並列化<br>6. RF-6: `open_db()` 統一と例外捕捉の具体化・ログ化<br>7. RF-7: インライン `style` の外部 CSS クラス化・CSS 整理 | **保守性・変更局所性・障害追跡性・検証速度を向上させ、後続 Track（Search / Core-Policy-Filter 等）の開発基盤を整備** | **【進行中】** |
 
 ### 1-2. 各Trackの詳細
 
@@ -127,6 +128,21 @@
      - 分類結果に基づき、会議体・開催回・配付資料・`scrapingRules` の是正および `manualLock` 保護を実施し、クローラーの再発防止ガードへ横展開する。
 - **運用上の留意点**:
   - `admin/check.xlsx` はローカル作業用ファイルとして扱い、Git リポジトリにはコミットしない（`Track [Compliance]` C-05 と整合）。
+
+---
+
+#### 【Track: Refactoring-v2】構造衛生・SSoT化・肥大モジュール分割（RF-1〜RF-7）
+
+- **背景と課題**:
+  Drop 162〜167 で旧 `Track [Refactoring]`（R-1〜R-8）を完遂した後も、Drop 170 までの機能拡充に伴い、`docs/app.js`（2,680行）、`admin/crawler.py`（2,010行）、`parent_parser.py`（1,282行）、`news_portal.py`（1,015行）、`db_manager.py`（1,048行）等の肥大化、省庁ドメイン・キーワード定義の分散、DB 4ファイルでの行⇔JSON変換重複、生 `sqlite3.connect()` / 無音例外の残存、および大量追加時の Case 2 リンク検証時間（約15分）が課題として確認された。
+- **対象と作業スコープ（RF-1〜RF-7）**:
+  - **RF-1（優先度：高）**: `admin/ministry_registry.py` を新設し、省庁ドメイン逆引き・外局パス優先解決・共有ドメイン関連省庁・共通会議キーワードを SSoT 化。
+  - **RF-2（優先度：高）**: `admin/db/mappers.py` を新設し、DB 4ファイル（`db_manager.py`, `export_data.py`, `sync_from_json.py`, `seed_db.py`）の双方向変換重複と巨大関数を解消。
+  - **RF-3（優先度：高）**: `docs/app.js` をビルド不要・CSP 準拠のまま `docs/js/` 配下の4モジュール＋スリム `docs/app.js` へ分割。
+  - **RF-4（優先度：中）**: `CrawlSession`（`session.py`）抽出、`news_portal.py` パーサー分割、`parent_parser.py` からの `date_parser.py` 分離。
+  - **RF-5（優先度：中）**: `testing/suites/syntax_and_links.py` Case 2 のホスト別直列×異ホスト並列ワーカー化と `docs/js/*.js` 構文検査対応。
+  - **RF-6（優先度：低）**: `open_db()` 統一と無音例外捕捉の具体化・デバッグログ付与。
+  - **RF-7（優先度：低）**: HTML インライン `style`（管理画面43箇所・公開画面5箇所）の外部 CSS クラス化および CSS 整理。
 
 ---
 

@@ -398,6 +398,70 @@ class TestCrawlerFoundation(unittest.TestCase):
         is_junk_ok, _ = is_junk_meeting({"name": "第1回 テスト会議", "councilId": "fsa-test", "date": "2026/01/01"})
         self.assertFalse(is_junk_ok)
 
+    def test_ministry_registry_ssot_and_dynamic_domain_map(self):
+        """RF-1: ministry_registry の動的ドメイン逆引き（外局優先・パス判定）および共通キーワード SSoT 検証"""
+        import ministry_registry as mr
+        from crawler_modules import news_portal
+        from discovery_modules import noise_filters, pipeline_helpers
+
+        # キーワードの単一ソース参照同一性
+        self.assertIs(news_portal.NEWS_MEETING_KEYWORDS, mr.NEWS_MEETING_KEYWORDS)
+        self.assertIs(news_portal.NEWS_NAV_EXCLUDES, mr.NEWS_NAV_EXCLUDES)
+        self.assertIs(news_portal.DOMAIN_TO_MINISTRY, mr.DOMAIN_TO_MINISTRY)
+        self.assertIs(noise_filters.SUB_COUNCIL_KEYWORDS, mr.SUB_COUNCIL_KEYWORDS)
+        self.assertIs(pipeline_helpers.SUB_COUNCIL_KEYWORDS, mr.SUB_COUNCIL_KEYWORDS)
+
+        # 動的マップ構築: 共有ドメインは親省庁、固有サブドメインは外局へ解決
+        built = mr.build_domain_to_ministry_map({
+            "METI": {"domains": ["meti.go.jp"]},
+            "ANRE": {"domains": ["enecho.meti.go.jp", "meti.go.jp"]},
+            "NEWAG": {"domains": ["newag.example.go.jp"]},
+        })
+        self.assertEqual(built["meti.go.jp"], "METI")
+        self.assertEqual(built["www.enecho.meti.go.jp"], "ANRE")
+        self.assertEqual(built["newag.example.go.jp"], "NEWAG")
+        self.assertEqual(built["www.newag.example.go.jp"], "NEWAG")
+
+        # パスプレフィックス優先解決
+        self.assertEqual(mr.infer_ministry_from_url("https://www.moj.go.jp/isa/12_00231.html", "MOJ"), "ISA")
+        self.assertEqual(mr.infer_ministry_from_url("https://www.mext.go.jp/sports/b_menu/news/index.htm", "MEXT"), "JSA")
+        self.assertEqual(mr.infer_ministry_from_url("https://www.mod.go.jp/atla/houdou.html", "MOD"), "ATLA")
+        self.assertEqual(mr.infer_ministry_from_url("https://www.mlit.go.jp/kankocho/news.html", "MLIT"), "JTA")
+        self.assertEqual(mr.infer_ministry_from_url("https://www.chusho.meti.go.jp/koukai/001.html", "METI"), "SMEA")
+
+    def test_parallel_link_health_check_and_cache(self):
+        """RF-5: check_link_health のホスト別直列×異ホスト並列ワーカーとキャッシュ動作をオフライン検証"""
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import MagicMock, patch
+        import suites.syntax_and_links as sl
+
+        fake_resp = MagicMock()
+        fake_resp.status = 200
+        fake_resp.__enter__.return_value = fake_resp
+        fake_resp.__exit__.return_value = False
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fake_root = Path(tmpdir)
+            (fake_root / "testing").mkdir()
+            urls = [
+                "https://host-a.example.go.jp/1.html",
+                "https://host-a.example.go.jp/2.html",
+                "https://host-b.example.go.jp/1.html",
+            ]
+            with patch.object(sl, "PROJECT_ROOT", str(fake_root)), \
+                 patch("urllib.request.urlopen", return_value=fake_resp) as mock_open, \
+                 patch("time.sleep"):
+                ok1 = sl.check_link_health(explicit_urls=urls)
+                self.assertTrue(ok1)
+                self.assertEqual(mock_open.call_count, 3)
+
+                # 2回目はキャッシュヒットにより実通信 0 回
+                mock_open.reset_mock()
+                ok2 = sl.check_link_health(explicit_urls=urls)
+                self.assertTrue(ok2)
+                self.assertEqual(mock_open.call_count, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

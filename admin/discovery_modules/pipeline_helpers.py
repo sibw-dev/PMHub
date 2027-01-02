@@ -15,6 +15,7 @@ import sqlite3
 from datetime import datetime
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
+from ministry_registry import SUB_COUNCIL_KEYWORDS
 from utils import (
     load_data_json,
     normalize_url_for_matching,
@@ -34,11 +35,6 @@ from .noise_filters import (
     normalize_url,
 )
 from .parent_resolver import resolve_parent_url_from_press_release
-
-SUB_COUNCIL_KEYWORDS = (
-    '部会', '分科会', '小委員会', '委員会', 'ワーキンググループ',
-    '検討会', '研究会', '審査会', '専門家会合', 'タスクフォース',
-)
 
 
 def is_suffix_duplicate_candidate(

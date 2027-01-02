@@ -8,6 +8,7 @@ import re
 import urllib.parse
 from typing import Tuple, List, Set, Optional
 
+from ministry_registry import SUB_COUNCIL_KEYWORDS
 from utils import normalize_url_for_matching
 from .name_cleaner import clean_council_name, get_core_council_name, normalize_ministry_code
 
@@ -246,7 +247,7 @@ def is_already_registered_or_rejected(
 
     # 4. 同一省庁内の「親審議会名＋部会・分科会・委員会名」サフィックス一致判定 (Check 14準拠)
     # 例: cand_name = 'イノベーション小委員会' vs '研究開発・イノベーション小委員会'
-    sub_keywords = ('部会', '分科会', '小委員会', '委員会', 'ワーキンググループ', '検討会', '研究会', '審査会', '専門家会合', 'タスクフォース')
+    sub_keywords = SUB_COUNCIL_KEYWORDS
     if min_code:
         n1 = re.sub(r'\s+', '', cand_name)
         n1_clean = re.sub(r'\s+', '', clean_name)
