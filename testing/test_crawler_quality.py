@@ -524,6 +524,35 @@ class TestCrawlerQuality(unittest.TestCase):
         self.assertEqual(added_u, 0)
         self.assertEqual(len(data["meetings"]), 0)
 
+    def test_extract_actual_subpage_links_mlit_nested_li_and_sg_url(self):
+        """国交省の個別回URL (*_sg_*.html) と入れ子 <li><p>...（日付）</p><ul><li><a>配布資料</a></li></ul></li> 抽出を検証"""
+        html = """
+        <html><body>
+          <ul>
+            <li>
+              <p>第４回企画・モニタリング専門委員会（2026年12月25日）</p>
+              <ul>
+                <li><a href="https://www.mlit.go.jp/report/press/kokudoseisaku03_hh_000284.html">開催案内</a></li>
+                <li><a href="/policy/shingikai/kokudo03_sg_000334.html">配布資料</a></li>
+              </ul>
+            </li>
+          </ul>
+        </body></html>
+        """
+        parent_url = "https://www.mlit.go.jp/policy/shingikai/s104_kikakumonitoring.html"
+        links, meta = extract_actual_subpage_links(
+            html,
+            parent_url,
+            rule={"template": "tpl-ministry-hybrid-kaisai"},
+            return_meta=True,
+        )
+        expected_url = "https://www.mlit.go.jp/policy/shingikai/kokudo03_sg_000334.html"
+        self.assertIn(expected_url, links)
+        self.assertNotIn("https://www.mlit.go.jp/report/press/kokudoseisaku03_hh_000284.html", links)
+        self.assertEqual(meta[expected_url]["parent_date"], "2026年12月25日")
+        self.assertIn("第４回", meta[expected_url]["anchor_text"])
+        self.assertIn("企画・モニタリング専門委員会", meta[expected_url]["anchor_text"])
+
 
 if __name__ == '__main__':
     unittest.main()
