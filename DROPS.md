@@ -1,8 +1,8 @@
 # PMHub 改善・機能実装（Drop）マスタードキュメント (DROPS.md)
 
-> **最終更新**: 2026-12-26  
-> **最新 Drop**: **Drop 170**（2026-12-26 完了）  
-> **次期予定 Drop**: **Drop 171**（Track [Compliance] 残課題等）  
+> **最終更新**: 2027-01-02  
+> **最新 Drop**: **Drop 173**（2027-01-02 完了）  
+> **次期予定 Drop**: **Drop 174**（Track [Refactoring-v2] RF-7 または Track [Compliance] 残課題等）  
 > 
 > 本ドキュメントは、PMHub の継続的改善ロードマップおよび実装記録を一元管理するマスタードキュメントです。  `
 > 今後の構想テーマは **「Track（トラック）」** として管理し、着手・個別実装単位は最新連番を付与した **「Drop（ドロップ）」** として連番アーカイブします。  `
@@ -27,7 +27,7 @@
 | **Track [Policy-AI]** | **政策分析連携構想**<br>(DB・PMM実資料・LLM統合分析) | **SQLite マスターDB・PMM実資料テキスト・`llm_cache` を統合した省庁横断政策インテリジェンス**<br>1. 省庁横断政策テーマ（GX、AI、経済安保、少子化等）および審議フェーズ（諮問・中間整理・答申等）の自動タギング（`meetings.tags_json` 活用）<br>2. PMM ローカル資料（議事要旨・主要資料）の実本文に基づく構造化AI要約生成（`meetings.summary` & SHA-256 `llm_cache` 活用）<br>3. 上位会議から各省庁審議会への政策波及タイムライン比較と、軽量サマリー/タグのみの公開JSON（`docs/data.json`）への安全な2系統還元（No Leakage 厳守） | **実資料に基づく政策横断的インサイトの創出** | **【長期構想】**<br>（Track [Search] 連携） |
 | **Track [Compliance]** | **コンプライアンス・OSSライセンス監査指摘事項の是正**<br>(2026-12-19 監査・12件) | **リポジトリ・公開サイト・クローラーの権利／プライバシー／機密情報管理の整備**<br>2026-12-19 実施のコンプライアンス監査で検出された12件（高1・中5・低6）を3フェーズで是正する。①`LICENSE`・出典表記・プライバシー文面の整備（高・中）、②クローラーの識別UA／`robots.txt` 方針と外部データ利用条件の整理、③依存関係・フォント・Actions・内部文書公開方針の棚卸し。詳細は 1-2「Track: Compliance」を参照。 | **公開リポジトリとして権利関係・公開文面・機密保護が一貫した状態** | **【進行中】**<br>（残10件） |
 | **Track [Stale-Zero-Audit]** | **長期未更新・配付資料0件の省庁・会議体精査**<br>（`admin/check.xlsx` 更新・精査） | **長期未更新および開催回0件／配付資料0件のまま残存する省庁・会議体の棚卸しと原因別是正**<br>ローカル点検ワークブック `admin/check.xlsx` を最新 DB（`admin/pmhub.db`）の状態へ更新し、公式ページと突合して「廃止・終了」「URL移転」「スクレイピングルール不適合」「誤登録ノイズ」「正常（一時休止・非公開等）」へ分類・精査の上、是正と再発防止ガードへ横展開する。 | **省庁別の取得漏れ・廃止判定・URL不整合を解消し、クロール対象と公開データの網羅性を最新化** | **【未着手】** |
-| **Track [Refactoring-v2]** | **構造衛生・SSoT化・肥大モジュール分割**<br>(RF-1〜RF-7) | **Drop 170 までの機能拡充に伴うモジュール肥大化・重複定義・テスト速度・接続衛生の是正**<br>1. RF-1: 省庁ドメイン逆引き・会議キーワードの `admin/ministry_registry.py` への SSoT 化<br>2. RF-2: DB 4ファイルの行⇔JSON変換の `admin/db/mappers.py` 共通化と巨大関数分割<br>3. RF-3: `docs/app.js` の `docs/js/` 5モジュール分割<br>4. RF-4: クローラー前後処理（`CrawlSession`）・`news_portal.py`・`parent_parser.py` の責務分割<br>5. RF-5: Case 2 リンク検証のホスト別直列・異ホスト並列化<br>6. RF-6: `open_db()` 統一と例外捕捉の具体化・ログ化<br>7. RF-7: インライン `style` の外部 CSS クラス化・CSS 整理 | **保守性・変更局所性・障害追跡性・検証速度を向上させ、後続 Track（Search / Core-Policy-Filter 等）の開発基盤を整備** | **【進行中】** |
+| **Track [Refactoring-v2]** | **構造衛生・SSoT化・肥大モジュール分割**<br>(残: RF-7) | **HTML インライン `style` の外部 CSS クラス化・CSS 整理**<br>・RF-7: HTML インライン `style`（管理画面・公開画面）の外部 CSS クラス化および CSS 整理（RF-1〜RF-6 は Drop 171〜173 にて完了） | **スタイル定義の保守性・CSP 整合性をさらに向上** | **【進行中】**<br>（残1件: RF-7） |
 
 ### 1-2. 各Trackの詳細
 
@@ -131,18 +131,12 @@
 
 ---
 
-#### 【Track: Refactoring-v2】構造衛生・SSoT化・肥大モジュール分割（RF-1〜RF-7）
+#### 【Track: Refactoring-v2】構造衛生・SSoT化・肥大モジュール分割（残: RF-7）
 
 - **背景と課題**:
-  Drop 162〜167 で旧 `Track [Refactoring]`（R-1〜R-8）を完遂した後も、Drop 170 までの機能拡充に伴い、`docs/app.js`（2,680行）、`admin/crawler.py`（2,010行）、`parent_parser.py`（1,282行）、`news_portal.py`（1,015行）、`db_manager.py`（1,048行）等の肥大化、省庁ドメイン・キーワード定義の分散、DB 4ファイルでの行⇔JSON変換重複、生 `sqlite3.connect()` / 無音例外の残存、および大量追加時の Case 2 リンク検証時間（約15分）が課題として確認された。
-- **対象と作業スコープ（RF-1〜RF-7）**:
-  - **RF-1（優先度：高）**: `admin/ministry_registry.py` を新設し、省庁ドメイン逆引き・外局パス優先解決・共有ドメイン関連省庁・共通会議キーワードを SSoT 化。
-  - **RF-2（優先度：高）**: `admin/db/mappers.py` を新設し、DB 4ファイル（`db_manager.py`, `export_data.py`, `sync_from_json.py`, `seed_db.py`）の双方向変換重複と巨大関数を解消。
-  - **RF-3（優先度：高）**: `docs/app.js` をビルド不要・CSP 準拠のまま `docs/js/` 配下の4モジュール＋スリム `docs/app.js` へ分割。
-  - **RF-4（優先度：中）**: `CrawlSession`（`session.py`）抽出、`news_portal.py` パーサー分割、`parent_parser.py` からの `date_parser.py` 分離。
-  - **RF-5（優先度：中）**: `testing/suites/syntax_and_links.py` Case 2 のホスト別直列×異ホスト並列ワーカー化と `docs/js/*.js` 構文検査対応。
-  - **RF-6（優先度：低）**: `open_db()` 統一と無音例外捕捉の具体化・デバッグログ付与。
-  - **RF-7（優先度：低）**: HTML インライン `style`（管理画面43箇所・公開画面5箇所）の外部 CSS クラス化および CSS 整理。
+  Drop 171〜173 にて RF-1〜RF-6（省庁/キーワード SSoT 化・DB マッパー共通化・`docs/app.js` 分割・クローラー/パーサー責務分離・Case 2 異ホスト並列化・DB 接続統一/例外絞り込み）を完了した。残課題として HTML 内のインライン `style` 属性の外部 CSS クラス化および CSS 整理を残す。
+- **残作業スコープ**:
+  - **RF-7（優先度：低）**: HTML インライン `style`（管理画面・公開画面）の外部 CSS クラス化および CSS 整理。
 
 ---
 
@@ -383,6 +377,9 @@ GitHub Actions で自動更新・push されたリモートの最新データ（
 | **Drop 168** | **`Track [Compliance]` C-02 / C-07: Chart.js 自社同梱・欧文/等幅システムフォント化・`Noto Sans JP` CDN 維持 & ローカル配信修正** | **Chart.js 同梱（MIT）＋軽量フォント方針（欧文/等幅 OS 標準・日本語 `Noto Sans JP` Google Fonts 維持）＋ローカルサーバー `/` 解決**<br>1. **Chart.js 4.4.8 自社同梱（`docs/vendor/chartjs/`）**: `chart.umd.min.js`（206,553 bytes / SHA-384 一致確認済）・`LICENSE.txt`（MIT 全文）・`docs/vendor/THIRD_PARTY_LICENSES.txt` を配置し、`<script src="/vendor/chartjs/chart.umd.min.js">` へ切替。<br>2. **フォント方針整合**: `docs/index.html`・`admin/admin_dashboard.html` の Google Fonts 読込を `Noto Sans JP` のみへ整理（`Inter`・`JetBrains Mono` 削除）。`docs/styles.css`・`admin/admin_dashboard.css` の欧文/等幅を OS 標準システムフォントスタックへ置換（`docs/styles.css` 本文のみ `'Noto Sans JP'` 維持）。<br>3. **CSP・文面・キャッシュ・ガード・ローカル配信**: CSP の `script-src`/`connect-src` を `'self'` 基準へ厳格化（`style-src`/`font-src` のみ Google Fonts 許可）。プライバシー方針を実態に整合し `/vendor/THIRD_PARTY_LICENSES.txt` をリンク。`docs/_headers` に `/vendor/*` 長期キャッシュ、`.zap/rules.tsv` 更新、`testing/test_js_runtime.js` 検証更新、`admin/server.py` `translate_path()` によるルート資産解決修正と `test_admin_server.py` 回帰テスト追加。 | **jsDelivr 参照 0 件・増分約206 KB・`Noto Sans JP` CDN 維持・ローカル `/` 配信200 OK、統合10/10ケース＋単体14/14種完全合格** |
 | **Drop 169** | **`Track [Compliance]` C-01: リポジトリのライセンス整備（MIT License / CC BY 4.0 分離定義）** | **ソースコード（MIT）と集約メタデータ（CC BY 4.0）・原資料の権利区分を明文化し表記を統一**<br>1. **ルート `LICENSE` 新設 & `package.json` 更新**: 標準 MIT License（`Copyright (c) 2026 Kozzy (sibw.dev)`）を追加し、`package.json` に `"license": "MIT"` を設定。<br>2. **`README.md`・`docs/index.html` 表記整合**: `README.md` に `## ライセンス（License）` セクション（ソースコード MIT / 集約メタデータ CC BY 4.0 / 原資料は各府省庁・原著作者帰属 / 同梱ライブラリ）を追加し、ツリーへ `LICENSE` を追記。`docs/index.html`「二次利用・報道引用ガイド」を CC BY 4.0 / MIT License / 各府省庁利用規約の整合表記へ更新。<br>3. **再発防止ガード追加（`testing/test_js_runtime.js`）**: `LICENSE`・`package.json`・`README.md`・`docs/index.html` のライセンス整合性検証を追加。 | **重大度「高」C-01 解消、統合10/10ケース＋単体14/14種完全合格** |
 | **Drop 170** | **全省庁クロールルール（新着会議体検知・新着開催回検知）のブラウザ実地監査と包括改善** | **実ブラウザ（5バッチ）および HTTP 実測に基づく全36省庁・外局の `newsPortals` / `councilsUrls` 是正と共通抽出・名寄せバグ修正**<br>1. **共通抽出・名寄せエンジンの改善（`admin/crawler_modules/news_portal.py`）**: `deep_portal` 年次・和暦スコア拡張（`index_2026.html`, `kako08.html`）、`jma_press_js` パーサー新設、略式和暦（`R08.12.23`）対応、複数年縦積み見出し・`YYMMDD` URL年推論・年末年始ロールオーバー補正、`<dl><dt>`/`<dd class="article-date">`/改行混入 `<dt>` および掲載日優先抽出（`MIC` `whatsnew` の空 `<dt>` スキップ含む）、`NEWS_MEETING_KEYWORDS` 拡充、外局ドメイン逆引き（`ANRE`/`SMEA`/`JPO` 等）・パス判定（`ISA`/`JSA`/`ATLA`/`JTA`）・親子省庁クロスフォールバック検索を実装。<br>2. **36省庁・外局の設定更新 & 2系統JSON同期**: `admin/pmhub.db` `admin_configs.ministries` を更新（停止RSS除去、`CAS`/`CAA`/`FDMA`/`ISA`/`JSA`/`MOJ`/`METI`/`MOD`/`NPA`/`RA`/`MOFA`/`DIGITAL`/`CFA`/`MEXT`/`MIC`/`PPC`/`NRA`/`FSC`/`MOE`/`ACA`/`JFTC`/`JPO`/`JTA`/`JMA`/`NPSC`/`JCG` 等の実稼働フィード・一覧URL反映）し、`export_data.py` で公開JSON・管理JSONへ同時出力。<br>3. **単体回帰テスト7種追加（`testing/test_crawler_incremental.py`）**: METI/JSA/FDMA型DOM、MIC掲載日優先、複数年見出し・URL年解決、年末年始ロールオーバー、略式和暦・`jma_press_js`、外局・親子クロス名寄せ、`deep_portal` スコアリングのオフライン回帰テストを追加。 | **36省庁更新・2024/2025誤日付0件、統合10/10ケース＋単体14/14種完全合格** |
+| **Drop 171** | **`Track [Refactoring-v2]` 第1ステップ: 省庁/キーワード SSoT 化 & Case 2 異ホスト並列化（RF-1 + RF-5）** | **`admin/ministry_registry.py` 新設による共通定義一元化とリンク疎通検証の並列高速化**<br>1. **RF-1（`admin/ministry_registry.py` 新設・198行）**: `NEWS_MEETING_KEYWORDS` / `NEWS_NAV_EXCLUDES` / `SUB_COUNCIL_KEYWORDS` / `RELATED_MINISTRIES` / ドメイン逆引きマップ・`sync_domain_map_from_ministries()`・`infer_ministry_from_url()` を一元化し、`news_portal.py`・`crawler.py`・`noise_filters.py`・`pipeline_helpers.py` の重複定義を撤去。<br>2. **RF-5（`testing/suites/syntax_and_links.py`）**: Case 1 構文検証対象に `docs/js/*.js` を追加し、Case 2 `check_link_health()` を同一ドメイン直列（0.35秒以上）× 異ホスト並列ワーカー（`ThreadPoolExecutor`、最大6並列）およびスレッドセーフな URL キャッシュへ改修。<br>3. **単体テスト追加（`testing/test_crawler_foundation.py`）**: SSoT 動作・動的マップ同期・並列リンク検証とキャッシュのオフライン単体テスト2件を追加。 | **重複定義解消（`news_portal.py` −100行規模）・Case 2 異ホスト並列化、統合10/10ケース＋単体14/14種完全合格（70.12s）** |
+| **Drop 172** | **`Track [Refactoring-v2]` 第2ステップ: DBマッパー共通化・接続管理統一・例外絞り込み（RF-2 + RF-6）** | **`admin/db/mappers.py` 新設による双方向変換共通化と `admin/` 全域の DB 接続統一・例外具体化**<br>1. **RF-2（`admin/db/mappers.py` 新設・292行）**: 全6テーブル（`crawl_statuses`, `council_materials`, `councils`, `materials`, `meetings`, `rejected_councils`）の純粋な双方向変換関数を集約し、`db_manager.py`（1,048→811行）・`export_data.py`（357行）・`sync_from_json.py`（417行）・`seed_db.py`（354行）の重複変換・巨大関数をテーブル別ヘルパーへ分割。<br>2. **RF-6（`admin/db/io_helpers.py` ほか `admin/` 全域）**: `open_db_connection()` を追加し、`admin/` 配下の生 `sqlite3.connect()` 呼び出しを完全排除（AST/文字列検査テストで再発防止）。無音 `except Exception: pass` を具体的な例外型（`sqlite3.Error`, `OSError` 等）へ絞り込み。<br>3. **単体テスト追加・更新（`testing/test_db_pipeline.py`, `testing/test_crawler_incremental.py`）**: 全6テーブル往復変換検証＆生 `sqlite3.connect(` 0件強制テストを追加。 | **`db_manager.py` −237行・生 `sqlite3.connect()` 0件化（15ファイル +1,574 / −1,674）、統合10/10ケース＋単体14/14種完全合格** |
+| **Drop 173** | **`Track [Refactoring-v2]` 第3ステップ: `docs/app.js` 4モジュール分割 & クローラー/パーサー責務分離（RF-3 + RF-4）** | **公開ポータル JS のビルド不要・CSP 準拠分割およびクローラー前後処理・日付抽出・ニュース抽出の責務分離**<br>1. **RF-3（`docs/js/` 4モジュール新設・`docs/app.js`・`docs/index.html`・`testing/test_js_runtime.js`）**: `docs/js/utils.js`（384行）・`render_cards.js`（489行）・`analytics.js`（286行）・`modal_export.js`（212行）を IIFE＋`window.PMHub*` 名前空間で新設し、`docs/app.js` をコーディネータ専任の 1,214行へスリム化（`app.test.js` CommonJS 互換維持）。`test_js_runtime.js` を全スクリプト順読込＋`docs/js/*.js` インラインイベント検査へ拡張。<br>2. **RF-4（`admin/crawler_modules/session.py`・`date_parser.py`・`news_portal.py`・`parent_parser.py`・`crawler.py`）**: `CrawlSession` & `reset_newly_discovered_flags` を `session.py`（170行）へ、`date_parser.py`（267行）を `parent_parser.py` から分離（互換再エクスポート維持）。`news_portal.py` の `extract_news_items_from_html`（305行）を4種パーサー関数へ分割。<br>3. **単体テスト追加（`testing/test_crawler_foundation.py`）**: シャドーイング検査対象に `date_parser.py`/`session.py` を追加し、分離2モジュールのオフライン単体テストを追加。 | **`docs/app.js` 2,679→1,214行（−54.7%）・`parent_parser.py` 1,281→1,030行・`crawler.py` 2,010→1,867行、統合10/10ケース＋単体14/14種完全合格（86.64s）** |
 
 ---
 
@@ -5760,3 +5757,88 @@ python testing/run_test_suite.py --all-layers : PASSED（統合10ケース＋全
   2. **新着検知・自動更新の挙動**: 36省庁・外局の稼働中フィード（HTML / RSS / `jma_press_js`）と `deep_portal` 年次自動追従（2027年・令和9年対応）により、新着会議体・新着開催回の検知網羅性が向上し、外局会議体の名寄せ精度および年末年始ロールオーバー安全性が改善される。なお、`JCRC` の `information/index.html` はクライアントJS（`/js/load-news.js`）描画のため静的取得時は0件となるが、本委員会の開催実績は静的テーブルの `activity/holding.html` から継続取得される。`ANRE`（`enecho.meti.go.jp`）と `METI` の一部ページは連続アクセス時に AWS WAF 202 が発生し得るが、既存のホスト別インターバルと即時サーキットブレーカーにより過負荷アクセスを防止する。
   3. **クローラー負荷への影響**: 同一ホスト直列化とレートリミット（最低0.35秒以上、METI 8秒、ANRE/SMEA 6秒）を維持。
 - **次回アクション**: `feature/drop170-ministry-crawl-rules-audit` の `main` マージ可否を確認後、**Drop 171** 以降で `Track [Compliance]` 残課題または `Track [Stale-Zero-Audit]` に進む。
+
+### Drop 171: `Track [Refactoring-v2]` 第1ステップ — 省庁/キーワード SSoT 化 & Case 2 異ホスト並列化 (RF-1 + RF-5) (2027-01-02 完了)
+
+#### 1. 背景と目的
+- 省庁ドメイン逆引き・会議関連キーワード・サブ会議キーワードがクローラー（`news_portal.py`）とディスカバリー（`noise_filters.py` / `pipeline_helpers.py`）に重複定義されており、今後の新省庁追加やキーワード改定時のドリフトリスクが存在した。また、統合テスト Case 2（リンク疎通確認）が直列実行であり大量URL追加時の検証時間が課題であったため、共通レジストリへの SSoT 化とホスト別直列×異ホスト並列化を先行実施する。
+
+#### 2. 主要な施策・修正内容
+1. **RF-1: `admin/ministry_registry.py` 新設（198行）**:
+   - `NEWS_MEETING_KEYWORDS`, `NEWS_NAV_EXCLUDES`, `SUB_COUNCIL_KEYWORDS`, `RELATED_MINISTRIES`, `DEFAULT_DOMAIN_TO_MINISTRY`, 可変 `DOMAIN_TO_MINISTRY`, `PATH_PREFIX_TO_MINISTRY`, `build_domain_to_ministry_map()`, `sync_domain_map_from_ministries()`, `infer_ministry_from_url()` を集約。
+   - `admin/crawler_modules/news_portal.py`、`admin/crawler.py`（`load_ministry_and_host_configs_from_db()` から動的同期）、`admin/discovery_modules/noise_filters.py`、`admin/discovery_modules/pipeline_helpers.py` を同モジュール参照へ統一。
+2. **RF-5: `testing/suites/syntax_and_links.py` 改修**:
+   - `check_syntax_errors()` の検査対象に `("docs/js", "*.js")` を追加（後続 RF-3 準備）。
+   - `check_link_health()` を同一ドメイン直列キュー（0.35秒以上の間隔厳守）× `ThreadPoolExecutor(max_workers=min(6, len(domain_queues)))` による異ホスト並列実行へ改修し、スレッドセーフな `url_cache` とカウンタロックを導入。
+3. **オフライン単体テスト追加（`testing/test_crawler_foundation.py`）**:
+   - `test_ministry_registry_ssot_and_dynamic_domain_map` および `test_parallel_link_health_check_and_cache` を追加。
+
+#### 3. 達成された指標・成果
+- **変更規模**: 8ファイル（+366 / −157 行）。`news_portal.py` の重複定義を撤去し、SSoT 化を完了。
+- **統合テストスイート**: `python testing/run_test_suite.py --all-layers` 完全合格（統合 10/10ケース・単体 14/14種・70.12s）。
+- **コミット**: `e7a7716`（ブランチ `feature/track-refactoring-v2`）。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**: 既存定数値・ドメイン逆引き挙動・レートリミット（同一ホスト直列・0.35秒以上）・`manualLock` 保護・`scrapingRules` への非破壊性は完全に維持される。
+- **次回アクション**: 第2ステップ（Drop 172: RF-2 + RF-6）へ進む。
+
+### Drop 172: `Track [Refactoring-v2]` 第2ステップ — DBマッパー共通化・接続管理統一・例外絞り込み (RF-2 + RF-6) (2027-01-02 完了)
+
+#### 1. 背景と目的
+- `admin/db/` の主要4ファイル（`db_manager.py`, `export_data.py`, `sync_from_json.py`, `seed_db.py`）で SQLite 行⇔JSON 辞書変換ロジックが重複・肥大化しており、加えて `admin/` 配下に生の `sqlite3.connect()` 呼び出しや広すぎる `except Exception: pass` が残存していた。共通マッパー層の導入と DB 接続ヘルパー統一・例外捕捉具体化により保守性と障害追跡性を高める。
+
+#### 2. 主要な施策・修正内容
+1. **RF-2: `admin/db/mappers.py` 新設（292行）& DB 4ファイル整理**:
+   - 全6テーブル（`crawl_statuses`, `council_materials`, `councils`, `materials`, `meetings`, `rejected_councils`）の純粋な双方向変換関数を集約。
+   - `admin/db/db_manager.py`（1,048→811行）、`export_data.py`（357行）、`sync_from_json.py`（417行）、`seed_db.py`（354行）をテーブル別ヘルパーへ分割し共通マッパーを利用。
+2. **RF-6: DB 接続統一 & 例外捕捉具体化**:
+   - `admin/db/io_helpers.py` に `open_db_connection()` を追加し、`admin/` 配下全域（`crawler.py`, `discovery_modules/pipeline_helpers.py`, `llm/client.py`, `tools/diagnose_rules.py`, `tools/inspect_auto_crawled.py`, `tools/register_council.py`）の `sqlite3.connect()` を `open_db()` / `open_db_connection()` へ完全統一。
+   - 無音 `except Exception: pass` を具体的な例外型（`sqlite3.Error`, `OSError` 等）へ絞り込み。
+3. **単体テスト追加・整合修正**:
+   - `testing/test_db_pipeline.py` に `test_mappers_roundtrip_and_no_raw_sqlite_connect`（全6テーブル往復変換精度＋`admin/` 配下の生 `sqlite3.connect(` 0件強制検証）を追加。
+   - `testing/test_crawler_incremental.py` の DB スキップモック例外を具体化済みの `sqlite3.OperationalError` へ整合。
+
+#### 3. 達成された指標・成果
+- **変更規模**: 15ファイル（+1,574 / −1,674 行、純減 −100行）。`admin/db/db_manager.py` は 1,048→**811行**（−237行 / −22.6%）。
+- **`admin/` 配下の生 `sqlite3.connect()`**: **0件**（`io_helpers.py` 定義部を除く）。
+- **検証結果**: `testing/run_test_suite.py --all-layers` にて統合 10/10ケース・単体 13/14種合格（47.98s）、モック例外整合後に U4（`test_crawler_incremental.py`）**27/27テスト合格**（10.01s）を確認。
+- **コミット**: `cb51a28`（ブランチ `feature/track-refactoring-v2`）。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**: SQLite マスターDB（`admin/pmhub.db`）・2系統JSON出力仕様・`manualLock` および PMM 資産保護仕様は不変。クローラーによる DB 更新・負荷特性への影響はない。
+- **次回アクション**: 第3ステップ（Drop 173: RF-3 + RF-4）へ進む。
+
+### Drop 173: `Track [Refactoring-v2]` 第3ステップ — `docs/app.js` 4モジュール分割 & クローラー/パーサー責務分離 (RF-3 + RF-4) (2027-01-02 完了)
+
+#### 1. 背景と目的
+- 公開ポータルの `docs/app.js`（2,679行）、およびクローラー本体の `admin/crawler.py`（2,010行）・`admin/crawler_modules/parent_parser.py`（1,281行）・`admin/crawler_modules/news_portal.py`（`extract_news_items_from_html` 305行）の肥大化により変更局所性が低下していた。静的配信・厳格 CSP（ビルド不要）および既存テスト互換を維持したまま機能別モジュール分割を実施する。
+
+#### 2. 主要な施策・修正内容
+1. **RF-3: `docs/app.js` の機能別4モジュール分割（`docs/js/`）**:
+   - `docs/js/utils.js`（384行: 純粋関数・URL状態直列化・ストレージ安全ヘルパー、`window.PMHubUtils` ＋ CommonJS `module.exports`）。
+   - `docs/js/render_cards.js`（489行: 会議体別・会議別カード描画・資料アコーディオン・ウォッチリスト描画、`window.PMHubRender`）。
+   - `docs/js/analytics.js`（286行: Chart.js グラフ初期化・年度切替・指標切替、`window.PMHubAnalytics`）。
+   - `docs/js/modal_export.js`（212行: モーダル制御・CSV/JSON エクスポート・クリップボードコピー・トースト、`window.PMHubModal`）。
+   - `docs/app.js` を状態管理・イベント委譲・初期化専任のコーディネータ（**1,214行**）へスリム化し、`module.exports` を維持して `testing/app.test.js` の無修正互換を確保。
+   - `docs/index.html` のスクリプト読込を `/js/utils.js` → `/js/render_cards.js` → `/js/analytics.js` → `/js/modal_export.js` → `/app.js`（`?v=20270102`）へ更新し、`testing/test_js_runtime.js` を全スクリプト順読込＋`docs/js/*.js` インラインイベント0件検査へ拡張。
+2. **RF-4: クローラー・パーサー責務分離**:
+   - `admin/crawler_modules/session.py`（170行）を新設し、`CrawlSession` コンテキストマネージャ（ログハンドル・WAF遮断状態・条件付きキャッシュのライフサイクル管理）および `reset_newly_discovered_flags()`（メモリ・SQLite DB 両対応、`manualLock`・後続発見保護）を抽出。`admin/crawler.py` の `run_meeting_crawler` および `run_ministry_news_discovery` を同モジュール利用へ簡潔化（`crawler.init_crawler_logfile` のテストパッチ互換は `_resolve_crawler_attr` で維持）。
+   - `admin/crawler_modules/date_parser.py`（267行）を新設し、`parent_parser.py` から日付抽出・正規化・妥当性検証・回次/年抽出関数（`INVALID_DATE_PREFIXES`, `_prioritize_meeting_date`, `clean_html_for_dates`, `validate_and_normalize_date`, `extract_clean_dates_from_html`, `calculate_past_year_count`, `extract_session_numbers`, `extract_years`）を分離。`parent_parser.py` および `crawler_modules/__init__.py` から互換再エクスポートを維持。
+   - `admin/crawler_modules/news_portal.py`（927行）の `extract_news_items_from_html` を `_extract_jma_press_js_items`, `_extract_rss_items`, `_extract_mhlw_shingi_items`, `_extract_html_news_items` の4関数へ分割し、XML パース例外を `ET.ParseError` 等へ具体化。
+3. **単体テスト拡充（`testing/test_crawler_foundation.py`）**:
+   - `test_no_crawler_module_shadowing` の検査対象へ `date_parser.py`・`session.py` を追加し、`test_date_parser_and_session_extracted_modules` を新設。
+
+#### 3. 達成された指標・成果
+- **ファイル行数変化（実測）**:
+  - `docs/app.js`: 2,679行 → **1,214行**（**−54.7%**、`docs/js/` 4モジュール: 384 / 489 / 286 / 212行）
+  - `admin/crawler_modules/parent_parser.py`: 1,281行 → **1,030行**（**−19.6%**、`date_parser.py` 267行へ分離）
+  - `admin/crawler.py`: 2,010行 → **1,867行**（**−7.1%**、`session.py` 170行へ分離）
+- **単体確認（JS）**: `node --test testing/app.test.js` **58/58 PASS**、`node testing/test_js_runtime.js` 全項目合格（外部JS 5本順読込・インラインイベント0件・クラッシュ0件）。
+- **統合テストスイート**: `python testing/run_test_suite.py --all-layers` 完全合格（統合 **10/10ケース**・単体 **14/14種**・所要時間 **86.64秒**）。
+
+#### 4. 次回クロール時の挙動・影響とネクストアクション
+- **次回クロールへの影響**:
+  1. **手動登録データの保護挙動**: `reset_newly_discovered_flags()` を含む全処理で `manualLock: true`（`manual_lock = 1`）および前回クロール時刻以降のディスカバリー新規会議体は保護される。
+  2. **新着検知・自動更新の挙動**: 抽出アルゴリズム・`scrapingRules` 定義・名寄せロジックは不変のため、次回クロール時の新着検知・自動更新挙動は Drop 170 時点と同一。
+  3. **クローラー負荷への影響**: 同一ホスト直列化とレートリミット（0.35秒以上）は変更なし。
+- **次回アクション**: `feature/track-refactoring-v2` の `main` マージ・`origin/main` push 承認を確認。**Drop 174** 以降で `Track [Refactoring-v2]` 残課題 **RF-7**（HTML インライン `style` 外部 CSS 化）または `Track [Compliance]` 残課題へ着手可能。

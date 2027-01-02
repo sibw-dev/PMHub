@@ -208,10 +208,20 @@ function testUiDomStructureAndNoLeakage() {
   }
 
   const appJsText = fs.readFileSync(APP_JS_PATH, 'utf8');
+  const docsJsDir = path.join(PROJECT_ROOT, 'docs', 'js');
+  const docsJsFiles = fs.existsSync(docsJsDir)
+    ? fs.readdirSync(docsJsDir).filter(f => f.endsWith('.js')).map(f => path.join(docsJsDir, f))
+    : [];
   const inlineEventRegex = /\bon(?:click|change|keydown|keyup|keypress|input|submit|load|error)\s*=/i;
   if (inlineEventRegex.test(htmlText) || inlineEventRegex.test(appJsText)) {
     logFail("Security Gate違反: docs/index.html または docs/app.js にインラインイベントハンドラ属性が残存しています");
     return false;
+  }
+  for (const jf of docsJsFiles) {
+    if (inlineEventRegex.test(fs.readFileSync(jf, 'utf8'))) {
+      logFail(`Security Gate違反: ${path.relative(PROJECT_ROOT, jf)} にインラインイベントハンドラ属性が残存しています`);
+      return false;
+    }
   }
 
   const zapRulesPath = path.join(PROJECT_ROOT, '.zap', 'rules.tsv');
@@ -548,9 +558,31 @@ function createMockDOM(sampleData, sampleRejected) {
   return { mockDoc, mockWin, elements };
 }
 
+function getPortalScriptEntries() {
+  const htmlText = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  const matches = [...htmlText.matchAll(/<script\b[^>]*\bsrc=["'](\/[^"'?]+)(?:\?[^"']*)?["'][^>]*>/gi)];
+  const entries = [];
+  for (const m of matches) {
+    const rel = m[1].replace(/^\/+/, '');
+    if (rel.startsWith('vendor/')) continue;
+    const absPath = path.join(PROJECT_ROOT, 'docs', rel);
+    if (!fs.existsSync(absPath)) {
+      throw new Error(`docs/index.html で参照されているスクリプトが存在しません: ${m[1]}`);
+    }
+    entries.push({ src: m[1], code: fs.readFileSync(absPath, 'utf8') });
+  }
+  return entries;
+}
+
+function evalPortalScripts(entries) {
+  for (const entry of entries) {
+    eval(entry.code);
+  }
+}
+
 async function testPublicPortalRuntime(sampleData) {
   console.log("\n--------------------------------------------------");
-  console.log(" [ランタイム検証 2/3] 公開ポータル (docs/app.js) 実行時クラッシュ検証");
+  console.log(" [ランタイム検証 2/3] 公開ポータル (docs/js/* + docs/app.js) 実行時クラッシュ検証");
   console.log("--------------------------------------------------");
 
   const { mockDoc, mockWin, elements } = createMockDOM(sampleData, []);
@@ -563,19 +595,23 @@ async function testPublicPortalRuntime(sampleData) {
   global.confirm = mockWin.confirm;
   global.Chart = mockWin.Chart;
 
-  const appJsCode = fs.readFileSync(APP_JS_PATH, 'utf8');
-
+  let portalScripts;
   let executionError = null;
   try {
-    eval(appJsCode);
+    portalScripts = getPortalScriptEntries();
+    if (portalScripts.length < 2) {
+      throw new Error(`公開ポータルのスクリプト本数が不足しています: ${portalScripts.length}`);
+    }
+    evalPortalScripts(portalScripts);
   } catch (err) {
     executionError = err;
   }
 
   if (executionError) {
-    logFail(`app.js ロード時にスクリプトがクラッシュしました: ${executionError.stack || executionError.message}`);
+    logFail(`公開ポータルJS ロード時にスクリプトがクラッシュしました: ${executionError.stack || executionError.message}`);
     return false;
   }
+  logPass(`公開ポータル外部スクリプト ${portalScripts.length} 本を順番にロード完了 (${portalScripts.map(s => s.src).join(', ')})`);
 
   try {
     await mockDoc.dispatchEvent({ type: 'DOMContentLoaded' });
@@ -727,7 +763,7 @@ async function testPublicPortalRuntime(sampleData) {
     global.fetch = urlWin.fetch;
     global.Chart = urlWin.Chart;
 
-    eval(appJsCode);
+    evalPortalScripts(portalScripts);
     await urlDoc.dispatchEvent({ type: 'DOMContentLoaded' });
     await new Promise(r => setTimeout(r, 40));
 
@@ -763,7 +799,7 @@ async function testPublicPortalRuntime(sampleData) {
     global.fetch = singleWin.fetch;
     global.Chart = singleWin.Chart;
 
-    eval(appJsCode);
+    evalPortalScripts(portalScripts);
     await singleDoc.dispatchEvent({ type: 'DOMContentLoaded' });
     await new Promise(r => setTimeout(r, 40));
 
@@ -807,7 +843,7 @@ async function testPublicPortalRuntime(sampleData) {
     global.fetch = missingWin.fetch;
     global.Chart = missingWin.Chart;
 
-    eval(appJsCode);
+    evalPortalScripts(portalScripts);
     await missingDoc.dispatchEvent({ type: 'DOMContentLoaded' });
     await new Promise(r => setTimeout(r, 40));
 

@@ -182,6 +182,8 @@ from crawler_modules import (
     extract_news_items_from_html,
     match_council_from_news_item,
     _process_unmatched_news_items,
+    CrawlSession,
+    reset_newly_discovered_flags,
 )
 
 
@@ -1121,26 +1123,11 @@ def run_meeting_crawler(
     - CR-27: 中断耐性と安全チェックポイント保存（SIGINT/停止時即時保存 & resume 再開）
     """
     global CRAWL_TARGETS
-    
-    log_f, latest_f, log_filepath, latest_filepath = init_crawler_logfile()
-    register_crawler_logfile(log_f)
-    register_crawler_logfile(latest_f)
-    emit_lock = threading.Lock()
+
     data_lock = threading.Lock()
-
-    def emit(msg, payload=None):
-        with emit_lock:
-            safe_emit_log(msg)
-        if progress_callback:
-            try:
-                progress_callback(msg, payload)
-            except Exception as pe:
-                try:
-                    print(f"[WARN] progress_callback error: {pe}", file=sys.stderr)
-                except Exception:
-                    pass
-
-    try:
+    with CrawlSession(progress_callback=progress_callback, reset_state_on_start=False) as session:
+        emit = session.emit
+        log_filepath = session.log_filepath
         dynamic_targets = load_councils_from_data_json(
             recent_years=recent_years,
             include_closed=include_closed,
@@ -1206,69 +1193,19 @@ def run_meeting_crawler(
         prev_last_crawl = str(data.get("lastCrawlTime") or "").replace("-", "/")
         is_partial_crawl = bool(ministry or resume or new_only or eff_exclude_daily or eff_exclude_weekly or not is_all_mode)
         partial_cids = {t.get("id") for t in CRAWL_TARGETS if t.get("id")} if is_partial_crawl else None
-        reset_m_cnt = 0
-        for m in data.get("meetings", []):
-            if m.get("isNewlyDiscovered"):
-                if partial_cids is not None and m.get("councilId") not in partial_cids:
-                    continue
-                m["isNewlyDiscovered"] = False
-                reset_m_cnt += 1
-        reset_c_cnt = 0
-        for c in data.get("councils", []):
-            if c.get("isNewlyDiscovered"):
-                if partial_cids is not None and c.get("id") not in partial_cids:
-                    continue
-                disc_at = str(c.get("discoveredAt") or "").replace("-", "/")
-                if prev_last_crawl and disc_at and disc_at > prev_last_crawl:
-                    continue
-                c["isNewlyDiscovered"] = False
-                reset_c_cnt += 1
-        if reset_m_cnt > 0 or reset_c_cnt > 0:
-            emit(f"[新着リセット] 前回クロールの新着フラグをリセットしました (開催回: {reset_m_cnt}件, 会議体: {reset_c_cnt}件)")
-        try:
-            import sqlite3
-            db_path = os.path.join(os.path.dirname(__file__), "pmhub.db")
-            if os.path.exists(db_path):
-                from db.io_helpers import open_db_connection
-                conn = open_db_connection(db_path)
-                with conn:
-                    if partial_cids is not None:
-                        if partial_cids:
-                            placeholders = ",".join("?" for _ in partial_cids)
-                            cid_params = tuple(partial_cids)
-                            conn.execute(
-                                f"UPDATE meetings SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND council_id IN ({placeholders});",
-                                cid_params
-                            )
-                            if prev_last_crawl:
-                                conn.execute(
-                                    f"UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND id IN ({placeholders}) AND (discovered_at IS NULL OR discovered_at = '' OR REPLACE(discovered_at, '-', '/') <= ?);",
-                                    cid_params + (prev_last_crawl,)
-                                )
-                            else:
-                                conn.execute(
-                                    f"UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND id IN ({placeholders});",
-                                    cid_params
-                                )
-                    else:
-                        conn.execute("UPDATE meetings SET is_newly_discovered = 0 WHERE is_newly_discovered = 1;")
-                        if prev_last_crawl:
-                            conn.execute(
-                                "UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND (discovered_at IS NULL OR discovered_at = '' OR REPLACE(discovered_at, '-', '/') <= ?);",
-                                (prev_last_crawl,)
-                            )
-                        else:
-                            conn.execute("UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1;")
-                conn.close()
-        except sqlite3.Error as e_rst:
-            emit(f"[WARN] 新着フラグリセットDB更新をスキップ: {e_rst}")
+        reset_newly_discovered_flags(
+            data,
+            emit=emit,
+            db_path=os.path.join(os.path.dirname(__file__), "pmhub.db"),
+            partial_cids=partial_cids,
+            prev_last_crawl=prev_last_crawl,
+        )
 
         # クロール開始時に lastCrawlTime を即時更新・バックアップ保存
         data["lastCrawlTime"] = now_str
         save_data_json_with_backup(data)
 
-        reset_waf_blocked_ministries()
-        load_http_conditional_cache()
+        session.prepare_caches()
         rules = load_scraping_rules()
         url_rule_index = build_url_rule_index(rules)
         results = []
@@ -1556,16 +1493,6 @@ def run_meeting_crawler(
         })
         
         return stats
-    finally:
-        save_http_conditional_cache()
-        unregister_crawler_logfile(log_f)
-        unregister_crawler_logfile(latest_f)
-        if log_f:
-            try: log_f.close()
-            except OSError: pass
-        if latest_f:
-            try: latest_f.close()
-            except OSError: pass
 
 
 def run_ministry_news_discovery(progress_callback=None, stop_event=None, ministry=None, skip_download=False):
@@ -1573,19 +1500,9 @@ def run_ministry_news_discovery(progress_callback=None, stop_event=None, ministr
     各府省庁トップページおよび新着情報一覧から最近開催された会議を検知し、
     開催回・配付資料を取得する（Drop 68: --from-ministry-news オプション）
     """
-    log_f, latest_f, log_filepath, latest_filepath = init_crawler_logfile()
-    emit_lock = threading.Lock()
-
-    register_crawler_logfile(log_f)
-    register_crawler_logfile(latest_f)
-    def emit(msg, payload=None):
-        with emit_lock:
-            safe_emit_log(msg)
-        if progress_callback:
-            try: progress_callback(msg, payload)
-            except Exception: pass
-
-    try:
+    with CrawlSession(progress_callback=progress_callback, reset_state_on_start=False) as session:
+        emit = session.emit
+        log_filepath = session.log_filepath
         emit("=" * 65)
         emit(" 政策会議ウォッチ (PM-HUB) 省庁新着お知らせ会議検知ディスカバリー [Drop 68]")
         emit("=" * 65)
@@ -1596,65 +1513,15 @@ def run_ministry_news_discovery(progress_callback=None, stop_event=None, ministr
         prev_last_crawl = str(data.get("lastCrawlTime") or "").replace("-", "/")
         target_mins = {x.strip().upper() for x in ministry.split(",") if x.strip()} if ministry else None
         partial_cids = {c.get("id") for c in data.get("councils", []) if c.get("id") and c.get("ministry", "").upper() in target_mins} if target_mins else None
-        reset_m_cnt = 0
-        for m in data.get("meetings", []):
-            if m.get("isNewlyDiscovered"):
-                if partial_cids is not None and m.get("councilId") not in partial_cids:
-                    continue
-                m["isNewlyDiscovered"] = False
-                reset_m_cnt += 1
-        reset_c_cnt = 0
-        for c in data.get("councils", []):
-            if c.get("isNewlyDiscovered"):
-                if partial_cids is not None and c.get("id") not in partial_cids:
-                    continue
-                disc_at = str(c.get("discoveredAt") or "").replace("-", "/")
-                if prev_last_crawl and disc_at and disc_at > prev_last_crawl:
-                    continue
-                c["isNewlyDiscovered"] = False
-                reset_c_cnt += 1
-        if reset_m_cnt > 0 or reset_c_cnt > 0:
-            emit(f"[新着リセット] 前回クロールの新着フラグをリセットしました (開催回: {reset_m_cnt}件, 会議体: {reset_c_cnt}件)")
-        try:
-            import sqlite3
-            db_path = os.path.join(os.path.dirname(__file__), "pmhub.db")
-            if os.path.exists(db_path):
-                from db.io_helpers import open_db_connection
-                conn = open_db_connection(db_path)
-                with conn:
-                    if partial_cids is not None:
-                        if partial_cids:
-                            placeholders = ",".join("?" for _ in partial_cids)
-                            cid_params = tuple(partial_cids)
-                            conn.execute(
-                                f"UPDATE meetings SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND council_id IN ({placeholders});",
-                                cid_params
-                            )
-                            if prev_last_crawl:
-                                conn.execute(
-                                    f"UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND id IN ({placeholders}) AND (discovered_at IS NULL OR discovered_at = '' OR REPLACE(discovered_at, '-', '/') <= ?);",
-                                    cid_params + (prev_last_crawl,)
-                                )
-                            else:
-                                conn.execute(
-                                    f"UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND id IN ({placeholders});",
-                                    cid_params
-                                )
-                    else:
-                        conn.execute("UPDATE meetings SET is_newly_discovered = 0 WHERE is_newly_discovered = 1;")
-                        if prev_last_crawl:
-                            conn.execute(
-                                "UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1 AND (discovered_at IS NULL OR discovered_at = '' OR REPLACE(discovered_at, '-', '/') <= ?);",
-                                (prev_last_crawl,)
-                            )
-                        else:
-                            conn.execute("UPDATE councils SET is_newly_discovered = 0 WHERE is_newly_discovered = 1;")
-                conn.close()
-        except sqlite3.Error as e_rst:
-            emit(f"[WARN] 新着フラグリセットDB更新をスキップ: {e_rst}")
+        reset_newly_discovered_flags(
+            data,
+            emit=emit,
+            db_path=os.path.join(os.path.dirname(__file__), "pmhub.db"),
+            partial_cids=partial_cids,
+            prev_last_crawl=prev_last_crawl,
+        )
 
-        reset_waf_blocked_ministries()
-        load_http_conditional_cache()
+        session.prepare_caches()
         councils = data.get("councils", [])
         # Drop 133 / Drop 149: 省庁および Daily 対象会議体の最終走査日時を crawlerConfig から取得
         crawler_cfg = data.setdefault("crawlerConfig", {})
@@ -1928,16 +1795,6 @@ def run_ministry_news_discovery(progress_callback=None, stop_event=None, ministr
         emit("=" * 65)
 
         return {"new_meetings": new_meetings_total, "log_file": log_filepath}
-    finally:
-        save_http_conditional_cache()
-        unregister_crawler_logfile(log_f)
-        unregister_crawler_logfile(latest_f)
-        if log_f:
-            try: log_f.close()
-            except OSError: pass
-        if latest_f:
-            try: latest_f.close()
-            except OSError: pass
 
 
 def main():

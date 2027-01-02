@@ -305,7 +305,8 @@ class TestCrawlerFoundation(unittest.TestCase):
         mod_names = set()
         for mod_file in (
             "filters.py", "extractors.py", "host_manager.py",
-            "fetcher.py", "parent_parser.py", "sync_engine.py", "news_portal.py",
+            "fetcher.py", "parent_parser.py", "date_parser.py",
+            "session.py", "sync_engine.py", "news_portal.py",
         ):
             m_src = (root / "admin" / "crawler_modules" / mod_file).read_text(encoding="utf-8")
             m_tree = ast.parse(m_src)
@@ -397,6 +398,42 @@ class TestCrawlerFoundation(unittest.TestCase):
         self.assertTrue(is_junk)
         is_junk_ok, _ = is_junk_meeting({"name": "第1回 テスト会議", "councilId": "fsa-test", "date": "2026/01/01"})
         self.assertFalse(is_junk_ok)
+
+    def test_date_parser_and_session_extracted_modules(self):
+        """RF-4: 分離された date_parser.py および session.py が単独で動作し互換再エクスポートされること"""
+        from crawler_modules import date_parser, parent_parser, session
+        self.assertIs(parent_parser.extract_clean_dates_from_html, date_parser.extract_clean_dates_from_html)
+        self.assertIs(parent_parser.validate_and_normalize_date, date_parser.validate_and_normalize_date)
+        self.assertIs(parent_parser.extract_session_numbers, date_parser.extract_session_numbers)
+        self.assertEqual(date_parser.validate_and_normalize_date("2026/12/01"), "2026/12/01")
+        self.assertIsNone(date_parser.validate_and_normalize_date("2099/01/01"))
+        self.assertIn(12, date_parser.extract_session_numbers("第１２回 会議資料"))
+        dates = date_parser.extract_clean_dates_from_html(
+            "<main><p>更新日: 2024年1月1日</p><p>開催日: 令和8年12月15日</p></main>"
+        )
+        self.assertEqual(dates, ["令和8年12月15日"])
+
+        mock_data = {
+            "councils": [
+                {"id": "c-old", "isNewlyDiscovered": True, "discoveredAt": "2026/12/01 00:00"},
+                {"id": "c-keep", "isNewlyDiscovered": True, "discoveredAt": "2026/12/20 00:00"},
+            ],
+            "meetings": [
+                {"id": "m-old", "councilId": "c-old", "isNewlyDiscovered": True},
+                {"id": "m-other", "councilId": "c-other", "isNewlyDiscovered": True},
+            ],
+        }
+        rm, rc = session.reset_newly_discovered_flags(
+            mock_data,
+            db_path="nonexistent_test.db",
+            partial_cids={"c-old", "c-keep"},
+            prev_last_crawl="2026/12/10 00:00",
+        )
+        self.assertEqual((rm, rc), (1, 1))
+        self.assertFalse(mock_data["councils"][0]["isNewlyDiscovered"])
+        self.assertTrue(mock_data["councils"][1]["isNewlyDiscovered"])
+        self.assertFalse(mock_data["meetings"][0]["isNewlyDiscovered"])
+        self.assertTrue(mock_data["meetings"][1]["isNewlyDiscovered"])
 
     def test_ministry_registry_ssot_and_dynamic_domain_map(self):
         """RF-1: ministry_registry の動的ドメイン逆引き（外局優先・パス判定）および共通キーワード SSoT 検証"""

@@ -144,8 +144,18 @@ from .fetcher import (
     fetch_url,
 )
 
-from .parent_parser import (
+from .date_parser import (
     INVALID_DATE_PREFIXES,
+    _prioritize_meeting_date,
+    clean_html_for_dates,
+    validate_and_normalize_date,
+    extract_clean_dates_from_html,
+    calculate_past_year_count,
+    extract_session_numbers,
+    extract_years,
+)
+
+from .parent_parser import (
     EXCLUDE_MATERIAL_NAMES,
     ROUND_OR_DATE_TEXT_PATTERN,
     DEFAULT_SUBPAGE_URL_REGEX,
@@ -159,16 +169,14 @@ from .parent_parser import (
     _passes_rule_url_filters,
     _is_other_digital_council_url,
     extract_actual_subpage_links,
-    _prioritize_meeting_date,
     _extract_meetings_from_parent_table,
     _extract_meetings_from_parent_sections,
-    clean_html_for_dates,
-    validate_and_normalize_date,
-    extract_clean_dates_from_html,
-    calculate_past_year_count,
     discover_subpage_links,
-    extract_session_numbers,
-    extract_years,
+)
+
+from .session import (
+    CrawlSession,
+    reset_newly_discovered_flags,
 )
 
 from .sync_engine import (
@@ -341,6 +349,9 @@ __all__ = [
     "deduplicate_data_materials",
     "get_unconfirmed_meetings_count",
     "determine_crawl_result",
+    # session
+    "CrawlSession",
+    "reset_newly_discovered_flags",
     # news_portal
     "resolve_news_portal_urls",
     "extract_news_date_with_year",
