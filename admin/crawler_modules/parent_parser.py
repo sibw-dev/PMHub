@@ -455,8 +455,8 @@ def extract_actual_subpage_links(html, target_url, rule=None, return_meta=False)
         if is_generic_index_url(abs_url, t_clean, rule=rule) or _is_parent_or_nav_url(abs_url, target_url) or _is_other_digital_council_url(abs_url, target_url):
             continue
 
-        # 固有開催回URL（日付8桁やdai\d+など）である場合は、アンカーテキストが「配付資料」「配布資料」「議事要旨」等の一般的名称であっても除外せず探索対象とする
-        is_strong_meeting_url = bool(re.search(r'(?:\b(?:19|20)\d{6}\b|dai\d+|\d+kai|kaisai|session|meeting|r0?\d+-\d+|h\d+-\d+|02tsushin\d+_\d+|councils/[^/]+/[0-9a-f]{8}-)', href_clean, re.I))
+        # 固有開催回URL（日付8桁やdai\d+、国交省_sg_\d+など）である場合は、アンカーテキストが「配付資料」「配布資料」「議事要旨」等の一般的名称であっても除外せず探索対象とする
+        is_strong_meeting_url = bool(re.search(r'(?:\b(?:19|20)\d{6}\b|dai\d+|\d+kai|kaisai|session|meeting|r0?\d+-\d+|h\d+-\d+|02tsushin\d+_\d+|councils/[^/]+/[0-9a-f]{8}-|/policy/shingikai/[a-z0-9_]+_sg_\d+(?:_\d+)?\.html)', href_clean, re.I))
 
         # CR-19 / CR-20: ナビゲーション・広報・組織常設資料の厳格除外
         if t_clean in NAV_EXCLUDE_TEXTS or t_stripped in NAV_EXCLUDE_TEXTS:
@@ -548,7 +548,7 @@ def extract_actual_subpage_links(html, target_url, rule=None, return_meta=False)
         if custom_re:
             is_subpage_by_url = bool(custom_re.search(href) or custom_re.search(abs_url))
         elif DEFAULT_SUBPAGE_URL_REGEX.search(href):
-            has_strong_url_kw = bool(re.search(r'(?:dai\d+|\d+kai|kaisai|gijisidai|gijiroku|session|meeting|bunkakai|r0?\d+_\d+|r\d+kai|h\d+_\d+|r0?\d+-\d+|02tsushin\d+_\d+|proceedings|councils/[^/]+/[0-9a-f]{8}-)', href, re.IGNORECASE))
+            has_strong_url_kw = bool(re.search(r'(?:dai\d+|\d+kai|kaisai|gijisidai|gijiroku|session|meeting|bunkakai|r0?\d+_\d+|r\d+kai|h\d+_\d+|r0?\d+-\d+|02tsushin\d+_\d+|proceedings|councils/[^/]+/[0-9a-f]{8}-|/policy/shingikai/[a-z0-9_]+_sg_\d+(?:_\d+)?\.html)', href, re.IGNORECASE))
             if is_subpage_by_text or has_strong_url_kw:
                 is_subpage_by_url = True
 
@@ -572,6 +572,34 @@ def extract_actual_subpage_links(html, target_url, rule=None, return_meta=False)
                         if prev_dt:
                             c_text = f"{prev_dt.get_text(' ', strip=True)} {c_text}"
                     c_dates = extract_clean_dates_from_html(c_text)
+                    # 国交省等の入れ子リスト (<li><p>第X回...(日付)</p><ul><li><a>配布資料</a></li></ul></li>) 対応
+                    if not c_dates and parent_container.name == 'li':
+                        parent_list = parent_container.find_parent(['ul', 'ol'])
+                        if parent_list:
+                            outer_li = parent_list.find_parent('li')
+                            candidate_texts = []
+                            prev_el = parent_list.find_previous_sibling(['p', 'h2', 'h3', 'h4', 'h5', 'dt', 'div'])
+                            if prev_el and (outer_li is None or prev_el.find_parent('li') == outer_li):
+                                prev_txt = prev_el.get_text(' ', strip=True)
+                                if prev_txt:
+                                    candidate_texts.append(prev_txt)
+                            if outer_li:
+                                direct_parts = []
+                                for ch in outer_li.children:
+                                    if getattr(ch, 'name', None) in ('ul', 'ol'):
+                                        continue
+                                    part = ch.get_text(' ', strip=True) if hasattr(ch, 'get_text') else str(ch).strip()
+                                    if part:
+                                        direct_parts.append(part)
+                                direct_text = ' '.join(direct_parts).strip()
+                                if direct_text:
+                                    candidate_texts.append(direct_text)
+                            for cand_txt in candidate_texts:
+                                cand_dates = extract_clean_dates_from_html(cand_txt)
+                                if cand_dates:
+                                    c_dates = cand_dates
+                                    c_text = cand_txt
+                                    break
                     if c_dates:
                         parent_date = c_dates[0]
                     # 親コンテナに回次や会議名が含まれていればコンテキストとして活用
